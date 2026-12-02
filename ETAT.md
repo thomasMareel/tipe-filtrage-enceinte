@@ -1,9 +1,11 @@
 # ÉTAT DU PROJET — où on en est, ce qui vient
 
 > **Source unique** pour l'état, le calendrier et les prochaines actions. Mis à jour
-> à chaque session (dernière mise à jour : **2 décembre 2026**, audit complet). Les
-> autres documents y renvoient ; ce qui a été *fait* se consigne dans `JOURNAL.md`.
-> Rapport d'audit : `audit/AUDIT-2026-12-02.md`.
+> à chaque session (dernière mise à jour : **2 décembre 2026**, audit complet puis
+> étude d'amélioration). Les autres documents y renvoient ; ce qui a été *fait* se
+> consigne dans `JOURNAL.md`. Rapport d'audit : `audit/AUDIT-2026-12-02.md` ; étude :
+> `audit/ETUDE-AMELIORATION-2026-12.md` (synthèse en deux pages :
+> `audit/ETUDE-SYNTHESE.pdf`).
 
 ## 1. En cinq lignes
 
@@ -19,8 +21,13 @@
   « croisement énergétique » ; le critère de robustesse au niveau fort.
 - **Prochaine échéance officielle** : étape 1 SCEI (titre, MCOT, encadrant), **du
   jeudi 14 janvier 2027 9 h au jeudi 4 février 2027 14 h**.
-- **Décision en attente** : le périmètre du TIPE, après l'étude d'amélioration
-  (`audit/`, à venir). L'étape 1 ci-dessous ne dépend pas de cette décision.
+- **Décision en attente : le périmètre du TIPE.** L'étude d'amélioration est faite
+  et propose trois scénarios ; elle **recommande le B** — recentrer la question
+  sur « tenir la cible : que coûte la fidélité ? » (adapter le filtre ou corriger
+  la charge), tout mesurer chez soi en petit signal, écrire soi-même un calcul de
+  quarante lignes, ≈ 57 h avant mi-mars. **Thomas n'a pas encore choisi** : tant
+  qu'il ne l'a pas fait, le sujet reste celui de `CLAUDE.md`. L'étape 1 ci-dessous
+  ne dépend pas de cette décision.
 
 ## 2. Les dates qui ne bougent pas
 
@@ -77,8 +84,11 @@ livret (groupes A et B).
 11. **Saisie de l'étape 1 SCEI entre le 14 et le 28 janvier** (limite : 4 février
     14 h). Elle ne demande aucune mesure.
 
-La suite (calcul, bobinage, banc, micro) **dépend du périmètre** que tu retiendras
-après l'étude d'amélioration : elle sera écrite ici à ce moment-là.
+La suite (calcul, bobinage, mesures des filtres) **dépend du scénario** que tu
+retiendras : elle sera écrite ici à ce moment-là. Dans le scénario recommandé,
+les jalons sont : **10 janvier**, porte du projet (la bosse du filtre de catalogue,
+calculée sur la courbe mesurée, dépasse-t-elle 5 dB ?) ; fin des vacances d'hiver,
+bobines faites ; **14 mars**, trois filtres mesurés.
 
 ## 4. Ce que tu dois trancher (personne d'autre ne le peut)
 
@@ -90,7 +100,9 @@ après l'étude d'amélioration : elle sera écrite ici à ce moment-là.
    recoupement en janvier ; les courbes de décembre restent « provisoires »
    jusque-là. Sans risque matériel (quelques milliampères), c'est une question de
    rigueur : à décider avec M. Chevalier. Sinon, Z(f) glisse à mi-janvier.
-2. **Le périmètre du TIPE** (après l'étude) : ce qu'on garde, ce qu'on coupe.
+2. **Le scénario du TIPE** : A (resserrer seulement), **B (recentrer, recommandé)**
+   ou C (centrer sur la bobine) — `audit/ETUDE-AMELIORATION-2026-12.md`, section 4.
+   À voir avec M. Chevalier avant de toucher au texte du MCOT.
 3. **Signer les décisions déjà prises** dans `DECISIONS-PHASE-0.md` (D2, option E
    de D5, D6, D9) — aucune ne l'est — ou les amender après l'étude.
 4. **Le niveau fort** : la borne de ≈ 41 V eff tirée de D6 dépasse le plafond de

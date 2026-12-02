@@ -25,6 +25,14 @@
 - **Réorganisation** : état courant dans `ETAT.md` (source unique, importé par
   `CLAUDE.md`), historique dans ce fichier, rapport d'audit dans `audit/`.
 - **Corrections** : voir la liste « corrigé le 02/12 » du rapport d'audit.
+- **Étude d'amélioration** (`audit/ETUDE-AMELIORATION-2026-12.md`, synthèse en deux
+  pages) après quatre réponses de Thomas : l'angle peut bouger si justifié ; 50 à
+  90 h d'ici mi-mars ; priorités « fini à temps » et « vraiment le mien » ; projet
+  validé par les professeurs le 18/11. Résultat calculé sur la charge modélisée :
+  adapter les valeurs du filtre laisse 3,6 dB d'écart de forme (une bobine seule
+  fait aussi bien) ; corriger la charge par un circuit bouchon ramène à 0,7 dB
+  mais avec 27 % de rendement électrique. Recommandation : recentrer la question
+  sur ce compromis fidélité / sobriété (scénario B). **Décision de Thomas en attente.**
 
 ## Entrées antérieures (recopiées de `CLAUDE.md`, § « État actuel » au 25/11/2026)
 

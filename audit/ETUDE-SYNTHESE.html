@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Étude d'amélioration du TIPE — synthèse en deux pages</title>
+<link rel="stylesheet" href="../libs/fonts/fonts.css">
+<style>
+  /* Fiche de route imprimable (A4), dans le style clair de la présentation du projet.
+     Source unique : ce fichier ; le PDF se régénère par impression Chrome (A4, fonds compris). */
+  @page { size: A4; margin: 11mm 12mm 11mm 12mm; }
+  :root {
+    --ink: #13222c; --ink-soft: #5a6b76; --accent: #0d6e87; --accent2: #2e8a52;
+    --warn: #c2680f; --trait: #d6dee4; --carte: #ffffff; --fond: #ffffff;
+    --ombre: 0 4px 14px rgba(19,34,44,.07), 0 1px 3px rgba(19,34,44,.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--fond); color: var(--ink);
+    font-family: Inter, "Segoe UI", sans-serif; font-size: 9.1pt; line-height: 1.33;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { padding: 0; }
+  .saut { break-before: page; }
+  h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; margin: 0; letter-spacing: -.3px; }
+  .entete { background: linear-gradient(120deg, #0d6e87, #0f7d77 60%, #2e8a52); color: #fff;
+    border-radius: 14px; padding: 12px 18px 13px; margin-bottom: 9px; }
+  .entete .kicker { font-family: "JetBrains Mono", monospace; font-size: 7.6pt; letter-spacing: 1.6px;
+    opacity: .9; text-transform: uppercase; }
+  .entete h1 { font-size: 19pt; margin: 3px 0 2px; color: #fff; }
+  .entete .sous { font-size: 9pt; opacity: .92; }
+  .carte { background: var(--carte); border: 1px solid #e1e8ec; border-radius: 12px; box-shadow: var(--ombre); padding: 8px 12px;
+    margin-bottom: 7px; break-inside: avoid; }
+  .carte h2 { font-size: 11pt; margin-bottom: 5px; }
+  .carte h2 .n { display: inline-block; min-width: 1.6em; height: 1.6em; line-height: 1.6em; text-align: center;
+    border-radius: 50%; background: var(--accent); color: #fff; font-size: 8.5pt; margin-right: 6px; }
+  .etiquette { font-family: "JetBrains Mono", monospace; font-size: 7.2pt; letter-spacing: 1.3px;
+    text-transform: uppercase; color: var(--ink-soft); font-weight: 600; margin-bottom: 4px; }
+  .phrase { background: linear-gradient(90deg, rgba(13,110,135,.11), rgba(13,110,135,.03));
+    border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; color: #0a4f61; }
+  .phrase strong { color: #0a4f61; }
+  .trois { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .trois .carte { margin: 0; }
+  ul { margin: 0; padding-left: 14px; }
+  li { margin: 1.5px 0; }
+  .vert { color: var(--accent2); } .ambre { color: var(--warn); } .accent { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; }
+  th { text-align: left; font-family: "Space Grotesk", sans-serif; font-weight: 600; color: #fff;
+    background: linear-gradient(90deg, #0d6e87, #0f7d77); padding: 4px 7px; }
+  th:first-child { border-top-left-radius: 8px; } th:last-child { border-top-right-radius: 8px; }
+  td { padding: 2.6px 7px; border-top: 1px solid #e6ecf0; vertical-align: top; }
+  tr:nth-child(even) td { background: #f6f9fa; }
+  td.q { text-align: center; font-weight: 700; width: 5%; }
+  .petit { font-size: 8.2pt; color: var(--ink-soft); }
+  .route td:first-child { font-family: "Space Grotesk", sans-serif; font-weight: 700; color: var(--accent);
+    white-space: nowrap; width: 7%; }
+  .route td.ou { white-space: nowrap; width: 12%; color: var(--ink-soft); }
+  .route td { padding-top: 2px; padding-bottom: 2px; }
+  .route td.duree { white-space: nowrap; width: 9%; font-family: "JetBrains Mono", monospace; font-size: 8pt; }
+  .route tr.porte td { background: #fbefe2; }
+  .route tr.porte td:first-child { color: var(--warn); }
+  .deux { display: grid; grid-template-columns: 1.05fr 1fr; gap: 8px; }
+  .deux .carte { margin: 0; }
+  .alerte { border-left: 4px solid var(--warn); }
+  .ok { border-left: 4px solid var(--accent2); }
+  .cases li { list-style: none; position: relative; padding-left: 2px; }
+  .cases li::before { content: ""; position: absolute; left: -13px; top: 3px; width: 8px; height: 8px;
+    border: 1.4px solid var(--accent); border-radius: 2px; background: #fff; }
+  .cases { padding-left: 15px; }
+  svg { display: block; width: 100%; height: auto; }
+  .pied { font-size: 7.2pt; color: var(--ink-soft); text-align: center; margin-top: 2px;
+    font-family: "JetBrains Mono", monospace; }
+
+  .gros { font-size: 10pt; }
+  ol.mods { margin: 0; padding-left: 16px; } ol.mods li { margin: 2.2px 0; }
+  .note { font-size: 7.8pt; color: var(--ink-soft); font-style: italic; }
+  td.c, th.c { text-align: center; }
+  .rouge { color: #b00020; } 
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="entete">
+    <div class="kicker">TIPE 2027 · étude d'amélioration · synthèse · 2 décembre 2026</div>
+    <h1>Quoi modifier pour un meilleur TIPE</h1>
+    <div class="sous">Tes deux priorités : fini à temps, et vraiment le tien · 50 à 90 h d'ici mi-mars</div>
+  </div>
+
+  <div class="phrase">
+    <strong>Le verdict :</strong> le projet a un <strong>bon objet et une mauvaise taille</strong>. L'enceinte, la mesure
+    d'impédance et le constat de départ tiennent, et tes professeurs les ont validés. Mais il y a trop d'étapes, trop
+    d'outillage qui n'est pas de toi, et la réponse prévue — optimiser les valeurs du filtre — <strong>ne résout pas le
+    problème</strong>. L'étude propose de <strong>recentrer la question</strong>, sans changer d'enceinte ni de mesures.
+  </div>
+
+  <div class="carte">
+    <h2><span class="n">1</span>La découverte de l'étude</h2>
+    <table>
+      <tr><th style="width:38%">Façon de faire tenir le filtre (côté grave)</th><th class="c">Écart de forme</th><th class="c">Bosse</th><th class="c">Rendement</th><th>Composants</th></tr>
+      <tr><td>Filtre de catalogue, 18 mH / 150 µF</td><td class="c rouge"><strong>4,3 dB</strong></td><td class="c">+10,1 dB</td><td class="c">66 %</td><td>2 ; sous 4 Ω à l'entrée</td></tr>
+      <tr><td><strong>Adapter le filtre</strong> : meilleures valeurs normalisées</td><td class="c"><strong>3,6 dB</strong></td><td class="c">+4,6 dB</td><td class="c vert"><strong>82 %</strong></td><td>2 ; le condensateur disparaît</td></tr>
+      <tr><td><strong>Corriger la charge</strong> : un circuit bouchon, filtre recalculé</td><td class="c vert"><strong>0,7 dB</strong></td><td class="c">+0,5 dB</td><td class="c rouge"><strong>27 %</strong></td><td>5 ; 550 µF ; 9 W dans une résistance sous 10 V</td></tr>
+    </table>
+    <div class="deux" style="margin-top:6px; grid-template-columns: 1.25fr 1fr;">
+      <div><svg viewBox="0 0 470 250" font-family="Inter, sans-serif" aria-label="Courbe de compromis entre fidélité et rendement, calculée sur le modèle">
+<rect x="52" y="16" width="400" height="190" fill="#fbfcfd" stroke="#d6dee4"/>
+<line x1="52.0" y1="16" x2="52.0" y2="206" stroke="#e6ecf0"/>
+<text x="52.0" y="219" text-anchor="middle" font-size="10.5" fill="#5a6b76">0 %</text>
+<line x1="132.0" y1="16" x2="132.0" y2="206" stroke="#e6ecf0"/>
+<text x="132.0" y="219" text-anchor="middle" font-size="10.5" fill="#5a6b76">20 %</text>
+<line x1="212.0" y1="16" x2="212.0" y2="206" stroke="#e6ecf0"/>
+<text x="212.0" y="219" text-anchor="middle" font-size="10.5" fill="#5a6b76">40 %</text>
+<line x1="292.0" y1="16" x2="292.0" y2="206" stroke="#e6ecf0"/>
+<text x="292.0" y="219" text-anchor="middle" font-size="10.5" fill="#5a6b76">60 %</text>
+<line x1="372.0" y1="16" x2="372.0" y2="206" stroke="#e6ecf0"/>
+<text x="372.0" y="219" text-anchor="middle" font-size="10.5" fill="#5a6b76">80 %</text>
+<line x1="452.0" y1="16" x2="452.0" y2="206" stroke="#e6ecf0"/>
+<text x="452.0" y="219" text-anchor="middle" font-size="10.5" fill="#5a6b76">100 %</text>
+<line x1="52" y1="206.0" x2="452" y2="206.0" stroke="#e6ecf0"/>
+<text x="47" y="209.5" text-anchor="end" font-size="10.5" fill="#5a6b76">0 dB</text>
+<line x1="52" y1="168.0" x2="452" y2="168.0" stroke="#e6ecf0"/>
+<text x="47" y="171.5" text-anchor="end" font-size="10.5" fill="#5a6b76">1 dB</text>
+<line x1="52" y1="130.0" x2="452" y2="130.0" stroke="#e6ecf0"/>
+<text x="47" y="133.5" text-anchor="end" font-size="10.5" fill="#5a6b76">2 dB</text>
+<line x1="52" y1="92.0" x2="452" y2="92.0" stroke="#e6ecf0"/>
+<text x="47" y="95.5" text-anchor="end" font-size="10.5" fill="#5a6b76">3 dB</text>
+<line x1="52" y1="54.0" x2="452" y2="54.0" stroke="#e6ecf0"/>
+<text x="47" y="57.5" text-anchor="end" font-size="10.5" fill="#5a6b76">4 dB</text>
+<line x1="52" y1="16.0" x2="452" y2="16.0" stroke="#e6ecf0"/>
+<text x="47" y="19.5" text-anchor="end" font-size="10.5" fill="#5a6b76">5 dB</text>
+<text x="252.0" y="244" text-anchor="middle" font-size="11" fill="#13222c" font-weight="600">rendement : part de la puissance qui atteint le haut-parleur →</text>
+<text transform="translate(13 111.0) rotate(-90)" text-anchor="middle" font-size="11" fill="#13222c" font-weight="600">écart de forme à la cible</text>
+<polyline fill="none" stroke="#c2680f" stroke-width="1.8" stroke-dasharray="5 3" points="384.0,70.7 256.0,106.4 228.0,122.0 196.0,139.1 168.0,158.9 144.0,175.6"/>
+<circle cx="256.0" cy="106.4" r="3.4" fill="#fff" stroke="#c2680f" stroke-width="1.8"/>
+<circle cx="228.0" cy="122.0" r="3.4" fill="#fff" stroke="#c2680f" stroke-width="1.8"/>
+<circle cx="196.0" cy="139.1" r="3.4" fill="#fff" stroke="#c2680f" stroke-width="1.8"/>
+<circle cx="168.0" cy="158.9" r="3.4" fill="#fff" stroke="#c2680f" stroke-width="1.8"/>
+<circle cx="144.0" cy="175.6" r="3.4" fill="#fff" stroke="#c2680f" stroke-width="1.8"/>
+<circle cx="316.0" cy="41.1" r="5" fill="#b00020"/>
+<text x="308.0" y="45.1" text-anchor="end" font-size="11" fill="#b00020" font-weight="700">catalogue</text>
+<circle cx="380.0" cy="68.1" r="5" fill="#0d6e87"/>
+<text x="388.0" y="62.1" text-anchor="start" font-size="11" fill="#0d6e87" font-weight="700">filtre adapté</text>
+<circle cx="160.0" cy="180.9" r="5" fill="#2e8a52"/>
+<text x="170.0" y="184.9" text-anchor="start" font-size="11" fill="#2e8a52" font-weight="700">charge corrigée (bouchon)</text>
+<circle cx="156.0" cy="198.0" r="5" fill="#2e8a52"/>
+<text x="156.0" y="202.0" text-anchor="start" font-size="11" fill="#2e8a52" font-weight="700"></text>
+<text x="252.0" y="139.5" font-size="11" fill="#c2680f">résistance en parallèle :</text><text x="252.0" y="152.5" font-size="11" fill="#c2680f">33, 22, 15, 10 puis 6,8 Ω</text>
+<circle cx="446.0" cy="200.0" r="5" fill="none" stroke="#13222c" stroke-width="1.8"/>
+<text x="437.0" y="203.0" text-anchor="end" font-size="11" fill="#13222c">filtre actif : hors de la courbe</text>
+<text x="447.0" y="28.0" text-anchor="end" font-size="10" fill="#5a6b76" font-style="italic">idéal : en bas à droite</text>
+</svg></div>
+      <div>
+        <ul>
+          <li><strong>Adapter le filtre ne suffit pas.</strong> Aucun couple de valeurs ne fait mieux que 3,6 dB ; une bobine
+            seule fait aussi bien. Près de 90 Hz le haut-parleur est un circuit résonant : changer L et C déplace la
+            résonance, sans l'amortir.</li>
+          <li><strong>Corriger la charge marche, et coûte.</strong> Un circuit bouchon en parallèle du haut-parleur rend
+            l'ensemble presque résistif, mais <strong>les trois quarts de la puissance partent en chaleur</strong>.</li>
+          <li><strong>Entre les deux, un compromis réglable</strong> : chaque décibel de fidélité se paie en rendement.
+            C'est une vraie question de <strong>sobriété</strong>, le thème de l'année.</li>
+        </ul>
+        <p class="note" style="margin:4px 0 0">Calculé deux fois, par deux programmes séparés, sur une charge <strong>modélisée</strong> :
+          une prédiction à vérifier, pas une mesure.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="deux">
+    <div class="carte">
+      <h2><span class="n">2</span>Les sept modifications</h2>
+      <ol class="mods">
+        <li><strong>Recentrer la question</strong> : « tenir la cible : que coûte la fidélité ? »</li>
+        <li><strong>Calculer sur l'impédance mesurée</strong>, sans passer par l'ajustement à huit paramètres.</li>
+        <li><strong>Lire le bass-reflex à la main</strong> : trois fréquences, une mesure évents bouchés, une prédiction au mètre ruban.</li>
+        <li><strong>Tout mesurer chez toi, en petit signal</strong>, avec la carte son : ni ampli, ni tension dangereuse.</li>
+        <li><strong>Écrire toi-même le calcul</strong> : une quarantaine de lignes.</li>
+        <li><strong>Couper</strong> le wattmètre, le niveau fort, le filtre actif à construire, la campagne acoustique.</li>
+        <li><strong>Fabriquer peu</strong> : deux bobines, trois condensateurs, deux résistances.</li>
+      </ol>
+    </div>
+    <div class="carte alerte">
+      <div class="etiquette ambre">Les défauts que cela corrige</div>
+      <ul>
+        <li>aucune mesure après quatre mois</li>
+        <li>130 à 150 h de travail restantes pour 50 à 90 h disponibles</li>
+        <li>20 000 lignes de code qui ne sont pas de toi</li>
+        <li>un gain d'optimisation de 0,7 dB : une conclusion mince</li>
+        <li>un banc électrique qui dépend du lycée et de tensions élevées</li>
+        <li>un argument « sobriété » fondé sur une mesure impossible</li>
+        <li>dix décisions et trente-six rubriques à geler</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="page saut">
+  <div class="carte">
+    <h2><span class="n">3</span>Le projet recentré</h2>
+    <div class="phrase" style="margin-bottom:6px"><strong>La question :</strong> un filtre passif calculé pour une résistance ne tient pas sa
+      cible sur un haut-parleur, dont l'impédance varie fortement avec la fréquence. Peut-on la lui faire tenir en adaptant le
+      filtre, ou faut-il corriger la charge — et que coûte chaque solution en puissance dissipée et en composants ?</div>
+    <table class="route">
+      <tr><th>Temps</th><th>Ce que tu fais</th><th>Expérience</th><th>Durée</th></tr>
+      <tr><td>1</td><td><strong>Mesurer la charge.</strong> Chaîne vérifiée sur des composants connus ; Z(f) du caisson et du bloc médium ;
+        caisson évents bouchés ; f<sub>b</sub> prédit au mètre ruban <em>avant</em> la mesure.</td><td class="ou">E1, E2</td><td class="duree">≈ 11 h</td></tr>
+      <tr><td>2</td><td><strong>Prédire l'échec</strong> du filtre de catalogue à partir de la seule courbe mesurée : bosse, croisements, impédance d'entrée.</td><td class="ou">ton calcul</td><td class="duree">≈ 4 h</td></tr>
+      <tr class="porte"><td>PORTE</td><td><strong>La bosse prédite dépasse-t-elle 5 dB ?</strong> Oui : on continue. Entre 2 et 5 dB : le côté médium devient le cas principal.
+        Moins de 2 dB : on bascule sur la bobine. <strong>Rien ne s'achète pour les filtres avant.</strong></td><td class="ou">10 janvier</td><td class="duree">—</td></tr>
+      <tr><td>3</td><td><strong>Deux remèdes.</strong> Adapter le filtre (énumération des valeurs normalisées) ; corriger la charge (circuit bouchon,
+        démontré puis dimensionné). Fidélité, rendement, courbe de compromis.</td><td class="ou">ton calcul</td><td class="duree">≈ 5 h</td></tr>
+      <tr><td>4</td><td><strong>Vérifier.</strong> Deux bobines bobinées et mesurées ; trois filtres (catalogue, adapté, corrigé) mesurés sur 8 Ω
+        puis sur le haut-parleur : réponse et impédance d'entrée.</td><td class="ou">E3, E4</td><td class="duree">≈ 16 h</td></tr>
+    </table>
+  </div>
+
+  <div class="trois">
+    <div class="carte ok">
+      <div class="etiquette vert">Vraiment le tien</div>
+      <ul>
+        <li>le calcul : <strong>40 lignes</strong> que tu écris ; le gros code ne sert qu'à contrôler tes nombres</li>
+        <li>au tableau : le diviseur chargé, le circuit bouchon, le rendement, la bobine, f<sub>b</sub> en trois fréquences</li>
+        <li>à la main : le montage, deux bobines, trois filtres, une douzaine de courbes</li>
+        <li>l'aide de Claude : dite simplement, à M. Chevalier d'abord</li>
+      </ul>
+    </div>
+    <div class="carte">
+      <div class="etiquette accent">Fini à temps</div>
+      <ul>
+        <li><strong>≈ 57 h avant mi-mars</strong>, 20 h après les écrits</li>
+        <li>3 janvier : Z(f) mesurée</li>
+        <li>10 janvier : porte du projet</li>
+        <li>28 janvier : étape 1 SCEI saisie (limite 4 février)</li>
+        <li>fin des vacances d'hiver : bobines faites</li>
+        <li><strong>14 mars : trois filtres mesurés</strong></li>
+      </ul>
+    </div>
+    <div class="carte">
+      <div class="etiquette ambre">Matériel et budget</div>
+      <ul>
+        <li><strong>150 à 245 €</strong> au total (prix du fil sans devis)</li>
+        <li>une bobine de 18 mH à prise, fil de 1,5 mm ; une de 10 mH en fil fin</li>
+        <li>condensateurs non polarisés ordinaires : tout se mesure à petit signal</li>
+        <li>le lycée ne sert plus qu'à recouper la chaîne, une fois</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="deux">
+    <div class="carte">
+      <div class="etiquette">Ce qui sort du projet</div>
+      <ul>
+        <li>l'ajustement à huit paramètres comme étape obligée (il devient un outil de contrôle)</li>
+        <li>le croisement énergétique au wattmètre, remplacé par le rendement</li>
+        <li>la robustesse au niveau fort ; le banc derrière l'ampli</li>
+        <li>le filtre actif à construire ; la campagne acoustique complète</li>
+        <li>les groupes C et D du livret : abandonnés, pas réécrits</li>
+      </ul>
+    </div>
+    <div class="carte alerte">
+      <div class="etiquette ambre">Ce qui t'appartient</div>
+      <ul class="cases">
+        <li><strong>choisir le scénario</strong> : resserrer seulement, recentrer (recommandé), ou centrer sur la bobine</li>
+        <li><strong>en parler à M. Chevalier</strong> avant de toucher au texte du MCOT</li>
+        <li>le côté médium : calcul seul, ou construction aussi</li>
+        <li>la résistance des bobines (1,5 ou 2 Ω), au vu du devis</li>
+      </ul>
+      <p class="petit" style="margin:4px 0 0"><strong>Rien de cela ne retarde l'étape 1</strong> : la commande et la mesure de Z(f) sont
+        les mêmes dans les trois scénarios.</p>
+    </div>
+  </div>
+  <div class="pied">Synthèse de audit/ETUDE-AMELIORATION-2026-12.md · chiffres calculés sur un modèle, aucune mesure</div>
+</div>
+</body>
+</html>

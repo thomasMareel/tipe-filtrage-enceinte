@@ -45,11 +45,15 @@ tenir à jour à la fin de chaque session de travail.
   **16/09/2026**. Ce n'est plus une inconnue : la décision D8 de
   `DECISIONS-PHASE-0.md` est **répondue**. Restent à relever : dimensions des
   deux évents (diamètre, longueur) et volume interne $V_b$ `[[à mesurer]]`,
-  fréquence d'accord $f_b$ `[[à mesurer]]` en phase 1 — lue au **passage par zéro
-  de la phase** entre les deux pics, ou mieux prise de l'**ajustement**, et **pas** à
-  l'argmin du creux du module, trop plat pour être localisé sous 1 % de bruit
-  (REFERENCE-TECHNIQUE.md § 02.6 ; les deux lectures sont biaisées de quelques
-  pour-cent par les pertes).
+  fréquence d'accord $f_b$ `[[à mesurer]]` en phase 1. **Consigne révisée le
+  02/12/2026 (étude d'amélioration, § 6.5)** : la lecture la plus sûre est la
+  **méthode des trois fréquences, évents bouchés** — $f_b = \sqrt{f_L^2 + f_H^2 - f_C^2}$,
+  où $f_C$ est le pic unique mesuré évents obturés (+1 % sur le modèle). Le
+  **zéro de phase brut**, préconisé jusque-là, est peu dispersé mais **biaisé de
+  −4 %** par l'inductance de la bobine mobile (−0,3 % si on la retranche d'abord) ;
+  le minimum du module est biaisé de −2 % et très dispersé sous bruit. Source
+  primaire : R. H. Small, 1973 (elle recommande les extrema du module et signale
+  la méthode évents bouchés).
 - **Composition réelle de l'enceinte** : le sub 18″, les 2 médiums en série, et
   **2 haut-parleurs d'ultra-aigu (pavillons) câblés EN PARALLÈLE des médiums**.
   Distinguer les deux plans : les pavillons sont **hors périmètre ACOUSTIQUE**
@@ -106,6 +110,12 @@ Détail des phases, portes de validation, critères et calendrier :
 - **audit/AUDIT-2026-12-02.md** — l'audit complet du 02/12/2026 : ce qui est
   vérifié, ce qui a été corrigé, ce qui reste faux ou périmé (document par
   document), la faisabilité (calendrier, budget, mesures).
+- **audit/ETUDE-AMELIORATION-2026-12.md** (+ `ETUDE-SYNTHESE.html` / `.pdf`, deux
+  pages) — l'étude « quoi modifier pour un meilleur TIPE » : défauts, comparaison
+  chiffrée des stratégies (sur modèle), trois scénarios, **recommandation B**
+  (recentrer sur « que coûte la fidélité ? », mesures à petit signal à la maison,
+  calcul de quarante lignes écrit par Thomas). **Proposition, pas décision** : le
+  sujet de ce fichier ne change que lorsque Thomas a choisi.
 - **FEUILLE-DE-ROUTE.md** — **quoi** faire et **quand** : phases, portes de
   validation, critères à geler, calendrier et échéances SCEI.
 - **REFERENCE-TECHNIQUE.md** — **comment** et **pourquoi** : modèles et
@@ -184,7 +194,9 @@ Détail des phases, portes de validation, critères et calendrier :
 ## Matériel
 
 - Pré-ampli **JB Systems SMX SX-801** (2 sorties identiques) — Zs à mesurer.
-- Ampli **t.amp E-800** : 2×350 W/8 Ω, 2×500 W/4 Ω ; Zin 20 k sym / 10 k asym ;
+- Ampli **t.amp E-800** : 2×350 W/8 Ω, 2×500 W/4 Ω (le manuel V7, lu le 02/12/2026,
+  indique **classe H**, 2 × 360 W / 8 Ω et 2 × 490 W / 4 Ω en continu, facteur
+  d'amortissement > 160) ; Zin 20 k sym / 10 k asym ;
   sensibilité 0,775 V / 1,4 V (sélectable). Deux canaux → bi-amp sans achat.
 - Mesure lycée : GBF, oscillo numérique, multimètre. Perso : micro de mesure +
   interface **Focusrite Scarlett Solo 3ᵉ génération** (confirmée le 16 sept. 2026).

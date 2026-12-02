@@ -31,6 +31,15 @@ session à l'autre (tout est **calculé sur modèle**, rien n'est mesuré) :
 - **Les groupes C et D du livret sont à réécrire** (montage voie par voie,
   matériel absent des listes, niveau fort borné par les condensateurs et le
   micro, pas par les selfs).
+- **Étude d'amélioration du 02/12/2026** (`audit/ETUDE-AMELIORATION-2026-12.md`),
+  cadrée par Thomas (angle modifiable si justifié ; 50 à 90 h d'ici mi-mars ;
+  priorités « fini à temps » et « vraiment le mien »). Sur le modèle : **adapter
+  les valeurs du filtre plafonne à 3,6 dB d'écart de forme** (l'optimum retire le
+  condensateur) ; **corriger la charge par un circuit bouchon donne 0,7 dB mais
+  27 % de rendement**. Recommandation : scénario B, « que coûte la fidélité ? »,
+  mesures à petit signal à la carte son, calcul de quarante lignes écrit par
+  Thomas, porte du projet après Z(f) (bosse du catalogue > 5 dB ?). **Ne pas
+  appliquer avant que Thomas ait choisi** ; ne jamais lui faire recopier un code.
 - **Part personnelle** : rien du « noyau réécrit seul » n'est commencé ni planifié.
   Les Attendus 2027 font de l'« appropriation » un critère et demandent les
   listings des programmes « développés par le candidat ».
