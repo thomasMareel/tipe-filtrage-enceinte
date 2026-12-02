@@ -272,8 +272,8 @@ Détail des phases, portes de validation, critères et calendrier :
 - **Dimensions des deux évents** (diamètre et longueur de chacun) et **volume
   interne de la caisse** $V_b$ `[[à mesurer]]` — ils permettent une prédiction
   falsifiable de $f_b$, à confronter au creux d'impédance mesuré.
-- **Fréquence d'accord $f_b$** `[[à mesurer]]` (phase 1 : passage par zéro de la
-  phase entre les deux pics de $|Z|$, ou valeur ajustée — pas l'argmin du creux)
+- **Fréquence d'accord $f_b$** `[[à mesurer]]` (phase 1 : méthode des trois
+  fréquences, évents bouchés — consigne révisée le 02/12/2026, voir § Sujet)
   — elle commande la borne basse de sécurité au niveau fort.
 - Sensibilités (dB/W/m) pour l'égalisation des niveaux.
 - Les 2 niveaux d'écoute de référence à geler (le modèle de carte son est confirmé : voir § Matériel).
