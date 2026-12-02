@@ -71,7 +71,7 @@ sa sortie.
 
 ### Le livrable papier est en **deux parties**, et la règle est écrite ici
 
-Ce dossier fait **plus de 19 000 lignes** (19 407 au 30/09/2026, dont 4 253 de tests). À 55 lignes par page cela représente
+Ce dossier fait **environ 20 000 lignes** (20 103 au 02/12/2026, dont 4 542 de tests ; 19 407 au 30/09/2026). À 55 lignes par page cela représente
 environ **300 pages**, soit **600 en double exemplaire** : matériellement
 indéposable en annexe, et hors de portée de l'oral — aucun jury n'ouvre 300 pages
 en 15 minutes, et Thomas ne peut pas soutenir 500 fonctions. Une annexe illisible
@@ -163,7 +163,7 @@ python -m unittest discover -s analyse/tests -v
 
 **Depuis la racine du dépôt**, sans `-t .`, et sans créer de `__init__.py` dans
 `tests/` (unittest refuserait le dossier de départ). État au 2026-09-16 :
-**171 tests, tous au vert, en une cinquantaine de secondes** — dont la famille (h)
+**187 tests (171 jusqu'au 02/12/2026), tous au vert, en une trentaine de secondes** — dont la famille (h)
 *figures*, qui n'était jusqu'ici jouée qu'à l'étape 8 de `tout_refaire.py`, donc
 **sautée par `--sans-figures`** et jamais exécutée par la commande gelée. Ce n'était
 pas un test de non-régression, c'était un contrôle d'exécution ; il l'est maintenant.
@@ -186,7 +186,8 @@ coût. Les principaux, tous vérifiés par la dernière exécution :
 | Porte 8 Ω, E12, LR2 | 27 mH / 100 µF, $Q = 0{,}487$ | identique |
 | Pôle du couple catalogue | $f_0 = 96{,}86$ Hz | 96,86 Hz |
 | $u(f_0)/f_0$, convention GUM ($u = a/\sqrt3$) | **4,08 %** | 4,08 % (Monte-Carlo : 4,10 %) |
-| $u(f_0)/f_0$, borne au pire cas | **7,07 %** | 7,07 % |
+| $u(f_0)/f_0$, somme quadratique des demi-largeurs (ni borne ni incertitude-type) | 7,07 % | 7,07 % |
+| $f_0$, borne au pire cas (L et C tous deux à ∓10 %) | **+11,11 % / −9,09 %** | +11,11 % / −9,09 % |
 | $u(f_0)/f_0$, même lot ($\rho = +1$) | 10,00 % | 10,00 % |
 | Énumération E12 | $24^4 = 331\,776$ combinaisons, sans doublon | identique |
 | Ajustement sur l'exemple synthétique | $\chi^2$ réduit dans $[0{,}5\,;2]$ | 0,974 (modèle `bassreflex8`) |
@@ -262,8 +263,8 @@ qui sera recopié, cité et retenu.
 **(c) Les pavillons d'ultra-aigu sont dans la charge, même s'ils ne rayonnent
 rien à 100 Hz.** Ils sont câblés **en parallèle** du bloc médium : hors périmètre
 *acoustique*, dans le périmètre *électrique*. Le $Z_m$ de l'étape 6 les ignore
-encore — il le faut bien, on ne sait pas s'il y a un condensateur en série avec
-eux — mais **taire l'enjeu serait pire que le chiffrer**, alors le journal le
+encore (le condensateur en série est **présent**, constat du 16/09/2026 ; sa
+valeur reste à mesurer) — mais **taire l'enjeu serait pire que le chiffrer**, alors le journal le
 chiffre : sur les ordres de grandeur étiquetés, \|Z\| du bloc à 100 Hz passe de
 29,3 Ω à 23,7 Ω (−19 %) **avec** un condensateur de 6,8 µF, et à 3,7 Ω (−87 %)
 **sans** — sous le minimum de 4 Ω du t.amp E-800. `[[à vérifier]]` reste ouvert ;

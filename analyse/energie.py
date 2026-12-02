@@ -11,6 +11,27 @@ fidelite ; celui-ci parle de kilowattheures. Le § 09.2 le gele sous le nom
     pertes_joule(design, Z, P_ref)           -> W dissipes dans les DCR du passif
     croisement(P_repos_actif, design, Z)     -> niveau d'ecoute P* de croisement
 
+MISE EN GARDE DE L'AUDIT DU 02/12/2026 -- MODULE A REPRENDRE, CHIFFRES NON CITABLES
+---------------------------------------------------------------------------------
+Trois reserves, dont deux de fond. Tant qu'elles ne sont pas levees, rien de ce que
+rend ce module ne doit etre cite comme un resultat :
+(a) PHYSIQUE. Le facteur 1/eta suppose que la chaleur dissipee dans les DCR se paie
+    au compteur. Pour un amplificateur a rails fixes (classe B, AB ou H, le cas du
+    E-800), la puissance tiree au secteur depend du COURANT de sortie, pas de la
+    tension aux bornes de la charge : a niveau acoustique egal, une resistance en
+    serie ne change presque rien au compteur. Ce qui y pese, c'est le courant
+    supplementaire tire par C1 et L2 -- que ce module ne calcule pas. P* est donc un
+    bilan de chaleur en SORTIE d'ampli, pas un croisement au compteur.
+(b) MONTAGE. Depuis la decision du 15/11/2026 (D5, option E), le passif utilise lui
+    aussi les deux canaux du E-800 : la comparaison "un canal en passif / deux en
+    actif" qui fondait le croisement n'existe plus.
+(c) DOCSTRINGS. fraction_pertes() ne vaut PAS r/(R+r) sur 8 ohm resistifs pour un
+    filtre complet (0,0944 pour r = 1 ohm, et non 0,1111) : la moyenne sur la bande
+    inclut les zones ou la voie est attenuee. Les phrases qui disent "exactement"
+    sont fausses.
+La question de fond -- garder, refaire ou abandonner ce satellite -- est posee dans
+audit/AUDIT-2026-12-02.md.
+
 CE QU'IL NE FAUT PAS SE RACONTER
 --------------------------------
 1. CADRAGE, a dire EN PREMIER a l'oral (§ 06.9). Le haut-parleur lui-meme dissipe

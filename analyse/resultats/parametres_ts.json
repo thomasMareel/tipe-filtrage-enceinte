@@ -289,19 +289,19 @@
     300.0
   ],
   "diagnostic_caisse": {
-    "n_pics": 3,
+    "n_pics": 2,
     "n_pics_proeminence": 2,
-    "n_pics_lisses": 3,
+    "n_pics_lisses": 2,
     "f_pics": [
-      16.505043,
-      85.7627191
+      16.0346999,
+      84.1395142
     ],
     "z_pics": [
-      52.9922686,
-      63.5823645
+      52.12966219999999,
+      60.65594136666665
     ],
     "f_creux": [
-      33.4965439
+      34.0026075
     ],
     "type_caisse": "bass-reflex",
     "modele_conseille": "bassreflex8",
@@ -309,7 +309,7 @@
     "compatible": true,
     "message": "",
     "avertissements": [
-      "2 pics detectes (16.5, 85.8 Hz) et un creux vers 33.5 Hz : la caisse se comporte en BASS-REFLEX. Un modele a 5 parametres est INADAPTE (paragraphes 01.6 et 01.10) -- il convergera quand meme, sur des valeurs fausses."
+      "2 pics detectes (16.0, 84.1 Hz) et un creux vers 34.0 Hz : la caisse se comporte en BASS-REFLEX. Un modele a 5 parametres est INADAPTE (paragraphes 01.6 et 01.10) -- il convergera quand meme, sur des valeurs fausses."
     ]
   },
   "u_relative_moyenne_module": 0.019798989875916866,
@@ -814,13 +814,13 @@
     }
   ],
   "provenance": {
-    "date": "2026-12-02T08:13:39",
+    "date": "2026-12-02T13:03:11",
     "python": "3.13.18",
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "moteur_disponible": "scipy",
     "graine": 20260914,
-    "commit_git": "90b64564e575e515b6e2c66cd4aa14e649d80246",
+    "commit_git": "62a3ba57309b79417ca3c22d744c703b79aacce8",
     "module": "analyse/ts_fit.py",
     "fichier": "/home/user/tipe-filtrage-enceinte/analyse/mesures/exemple_synthetique_sub.csv",
     "sha256_entree": "0e0cf70a0ec68a283f7db564ea089c9437c809ef1f74e533ff45a0dd0c22c6a5"
@@ -829,7 +829,7 @@
     "0_aiguillage": {
       "critere": "aiguillage clos / bass-reflex",
       "ok": true,
-      "valeur": 3,
+      "valeur": 2,
       "seuil": "1 pic -> 5 param., >= 2 -> 8 param.",
       "message": "modele coherent avec le nombre de pics"
     },

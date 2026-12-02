@@ -172,7 +172,8 @@ Trois choses, toutes à préparer **avant** la séance :
 L'enceinte porte deux pavillons d'ultra-aigu **en parallèle des médiums**. Ils
 sont hors périmètre **acoustique** — ils ne rayonnent rien à 100 Hz — mais ils
 sont **dans la charge électrique** que voit le passe-haut. La question ouverte
-est : *y a-t-il un condensateur en série avec eux ?* **[[à vérifier]]**.
+n'est plus *y a-t-il un condensateur en série avec eux ?* — **il est présent**
+(constat de Thomas du 16/09/2026) — mais **quelle est sa valeur** `[[à mesurer]]`.
 
 | Câblage | \|Z\| du bloc à 100 Hz (modèle, `MED_TYP` + 2 × 8 Ω) | Conséquence |
 |---|---|---|
@@ -192,24 +193,52 @@ change ce qu'on aura le droit d'en dire — et, dans le second cas, elle impose 
 
 ## 4. Formats importés
 
-### 4.1 Export texte REW — `lire_rew(chemin)`
+### 4.1 Export texte REW — la chaîne PRINCIPALE (refait le 02/12/2026)
 
-En-tête préfixée par `*`, puis trois colonnes fréquence / module / phase. Le
-séparateur dépend de la version et des réglages régionaux : il est
-**auto-détecté** (`,` `;` tabulation, espaces), et la virgule décimale n'est
-convertie que si le séparateur de colonnes n'est pas la virgule.
-**[[à vérifier sur un export réel]]** — séparateur exact, unité de la colonne 2
-(ohm et non dB SPL), convention de signe de la phase.
+Depuis l'arbitrage du 23/09/2026, **la mesure principale du projet est l'export
+REW de la carte son** (des centaines de points) ; l'oscilloscope n'apporte qu'une
+dizaine de points de recoupement. Jusqu'au 02/12/2026 la chaîne ne savait
+pourtant lire que le relevé d'oscilloscope : un export REW n'avait **aucun
+chemin** vers l'ajustement. C'est corrigé :
 
-REW donne des centaines de points **sans incertitude** : on leur *affecte*
-l'incertitude de chaîne issue des calibrations, jamais une valeur inventée.
-Un import REW **n'est pas** convertible en fichier maison — il n'a pas de
-lectures brutes. Il se range dans `rew/` et sert de **vérification
-indépendante** de la série à l'oscilloscope.
+```
+python analyse/importer_rew.py analyse/mesures/rew/2026-12-20_sub.txt \
+    --dipole "sub 18 pouces en caisse" --date 2026-12-20 \
+    --u-module-pct 2 --u-phase-deg 2 \
+    --origine "A7 du 20/12/2026 : biais moyen 1,2 %, |dphi| max 1,5 deg"
+```
+
+- L'export se range **tel quel** dans `rew/` ; le script écrit à côté un CSV au
+  **format 2** (cinq colonnes : `f_Hz, module_Z_ohm, phase_deg,
+  u_module_alea_ohm, u_phase_deg`) qui porte le nom et l'empreinte SHA-256 de
+  l'export. Le format 1 (huit colonnes, lectures brutes) reste celui de
+  l'oscilloscope.
+- **Les incertitudes ne s'inventent pas** : REW n'en donne aucune. Elles viennent
+  de la porte d'étalonnage (livret, A2 à A7) et se passent au script avec leur
+  origine ; sans elles, l'import refuse.
+- Séparateur et décimale sont détectés **ligne par ligne** ; tout ce qui est
+  ambigu ou irrégulier lève une erreur au lieu d'être deviné. L'ancien lecteur
+  prenait « 20,5 54,3 -3,5 » (décimale virgule, séparateur espace) pour un
+  fichier à séparateur virgule.
+- La série importée est prise par `tout_refaire.py` dès que son `dipole`
+  contient « sub » ou « grave » : **une mesure réelle passe devant l'exemple
+  synthétique** (`io_mesures.choisir_serie_principale`).
+- **[[à vérifier sur le premier export réel]]** : l'unité de la colonne 2 (ohm, et
+  non dB SPL — contrôlé) et la convention de signe de la phase (positive pour
+  une charge inductive : se vérifie sur le condensateur étalon, phase −90°).
 
 ### 4.2 CSV d'oscilloscope — `lire_scope(chemin)` puis `depouiller_scope(...)`
 
-Convention imposée : **CH1 = V_dipole, CH2 = V_Rref**.
+Deux conventions, à déclarer (corrigé le 02/12/2026 — le code ne connaissait que
+la première alors que le livret câble la seconde) :
+- `ch2='Rref'` — montage C, GBF flottant : CH1 = V_dipole, CH2 = V_Rref ;
+- `ch2='total'` — **montage A du livret (A6, B4)**, dipôle à la masse :
+  CH1 = V_dipole, CH2 = **V_tot**. La tension de la résistance étalon n'est pas
+  lue : elle se déduit par soustraction de **phaseurs**, V_R = V_tot − V_dipole.
+  Pour un relevé aux curseurs (V_dipole, V_tot, Δt entre les deux),
+  `io_mesures.convertir_montage_A` rend V_Rref et Δt au sens du format 1.
+  **Ne jamais recopier V_tot dans la colonne `V_Rref_V`** : on obtiendrait
+  R·V_d/V_tot, faux de 30 % et plus au pic.
 **[[format du modèle du lycée à relever]]** — le lecteur est tolérant (en-tête
 quelconque, séparateur auto-détecté, temps reconstruit depuis un `Increment` si
 l'appareil n'exporte pas de colonne de temps) et consigne ses hypothèses dans

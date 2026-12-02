@@ -70,6 +70,12 @@ import numpy as np
 # ---------------------------------------------------------------------------
 
 VERSION_FORMAT = 1
+#: Format 2 (audit du 02/12/2026) : serie d'IMPEDANCE sans lectures brutes, issue
+#: de la chaine carte son + REW. REW ne livre que f, |Z| et la phase : il n'y a ni
+#: V_dipole ni V_Rref a consigner. Depuis l'arbitrage du 23/09/2026 c'est la chaine
+#: PRINCIPALE du projet ; le format 1 (oscilloscope, point par point) reste celui
+#: de la chaine de recoupement.
+VERSION_FORMAT_IMPEDANCE = 2
 
 #: colonnes de LECTURE (ce que la manip produit reellement)
 COLONNES_BRUTES = ('f_Hz', 'V_dipole_V', 'V_Rref_V', 'dt_s')
@@ -79,6 +85,14 @@ COLONNES_DERIVEES = ('module_Z_ohm', 'phase_deg')
 COLONNES_INCERTITUDES = ('u_module_alea_ohm', 'u_phase_deg')
 #: les huit colonnes obligatoires, dans l'ordre d'ecriture
 COLONNES = COLONNES_BRUTES + COLONNES_DERIVEES + COLONNES_INCERTITUDES
+#: Colonnes obligatoires du format 2 : ce que l'ajustement consomme, rien d'autre.
+COLONNES_IMPEDANCE = ('f_Hz',) + COLONNES_DERIVEES + COLONNES_INCERTITUDES
+#: Metadonnees obligatoires du format 2.
+META_OBLIGATOIRES_IMPEDANCE = (
+    'version_format', 'date', 'dipole', 'appareil', 'operateur',
+    'fichier_source', 'sha256_source', 'R_sense_ohm',
+    'u_module_relative_pct', 'u_phase_deg_affectee', 'origine_incertitudes',
+)
 
 #: en-tete : 14 cles obligatoires (§ 02.12, "en-tete de serie")
 META_ORDRE = (
@@ -193,10 +207,28 @@ def meta_flottant(meta, cle, defaut=None):
             "metadonnee '%s' : '%s' n est pas un nombre" % (cle, meta[cle]))
 
 
-def verifier_metadonnees(meta, obligatoires=META_OBLIGATOIRES):
+def version_de(meta):
+    """Version de format declaree dans les metadonnees (1 par defaut)."""
+    try:
+        return int(float(str(meta.get('version_format', VERSION_FORMAT)).strip()))
+    except ValueError:
+        return VERSION_FORMAT
+
+
+def colonnes_obligatoires(meta):
+    """Colonnes exigees selon la version : les 8 du format 1 (oscilloscope), ou les
+    5 du format 2 (serie d'impedance carte son + REW)."""
+    return COLONNES_IMPEDANCE if version_de(meta) == VERSION_FORMAT_IMPEDANCE else COLONNES
+
+
+def verifier_metadonnees(meta, obligatoires=None):
     """Retourne la liste des metadonnees obligatoires manquantes (vide si tout
     est la). Garde-fou du § 09.3 : "metadonnees obligatoires refusees
     si absentes"."""
+    if obligatoires is None:
+        obligatoires = (META_OBLIGATOIRES_IMPEDANCE
+                        if version_de(meta) == VERSION_FORMAT_IMPEDANCE
+                        else META_OBLIGATOIRES)
     return [c for c in obligatoires
             if c not in meta or str(meta[c]).strip() == '']
 
@@ -238,15 +270,15 @@ def lire_mesure(chemin, valider=False):
                                  % os.path.basename(chemin))
     d = np.atleast_1d(np.genfromtxt(io.StringIO(''.join(corps)),
                                     delimiter=',', names=True, dtype=float))
-    absentes = [c for c in COLONNES if c not in (d.dtype.names or ())]
+    if 'version_format' not in meta:
+        raise ErreurFormatMesure('%s : version_format absent -> fichier hors format'
+                                 % os.path.basename(chemin))
+    absentes = [c for c in colonnes_obligatoires(meta) if c not in (d.dtype.names or ())]
     if absentes:
         raise ErreurFormatMesure(
             '%s : colonnes absentes : %s (colonnes lues : %s)'
             % (os.path.basename(chemin), ', '.join(absentes),
                ', '.join(d.dtype.names or ())))
-    if 'version_format' not in meta:
-        raise ErreurFormatMesure('%s : version_format absent -> fichier hors format'
-                                 % os.path.basename(chemin))
     if valider:
         erreurs, _ = valider_mesure(d, meta)
         if erreurs:
@@ -269,16 +301,24 @@ def ecrire_mesure(chemin, d, meta, titre=TITRE_DEFAUT, commentaires=()):
     %.9g partout : l'aller-retour ecriture/lecture est exact a 4e-9 en relatif,
     le fichier grossit de 15 %, et il n'y a plus rien a justifier.
     """
-    if isinstance(d, dict):
-        d = tableau_mesure(**d)
-    noms = list(d.dtype.names)
-    absentes = [c for c in COLONNES if c not in noms]
-    if absentes:
-        raise ErreurFormatMesure('colonnes absentes : ' + ', '.join(absentes))
-    ordonnees = list(COLONNES) + [c for c in noms if c not in COLONNES]
-
     meta = dict(meta)
     meta.setdefault('version_format', VERSION_FORMAT)
+    requises = colonnes_obligatoires(meta)
+    if isinstance(d, dict):
+        if version_de(meta) == VERSION_FORMAT_IMPEDANCE:
+            n = len(np.atleast_1d(d['f_Hz']))
+            t = np.zeros(n, dtype=[(c, float) for c in d])
+            for c in d:
+                t[c] = np.asarray(d[c], float)
+            d = t
+        else:
+            d = tableau_mesure(**d)
+    noms = list(d.dtype.names)
+    absentes = [c for c in requises if c not in noms]
+    if absentes:
+        raise ErreurFormatMesure('colonnes absentes : ' + ', '.join(absentes))
+    ordonnees = list(requises) + [c for c in noms if c not in requises]
+
     connues = [c for c in META_ORDRE if c in meta]
     autres = sorted(c for c in meta if c not in META_ORDRE)
 
@@ -391,12 +431,38 @@ def depouiller(d, meta=None, R_ref_ohm=None, eps_relatif=None,
     return e
 
 
-def depouiller_scope(t, v1, v2, f0, R_ref, methode='lstsq'):
+def convertir_montage_A(f, V_dipole, V_tot, dt_tot):
+    """Montage A du livret (dipole a la masse) : CH1 = V_dipole, CH2 = V_tot.
+
+    A l'oscilloscope on lit alors V_dipole, V_tot et dt_tot = t(V_tot) - t(V_dipole)
+    (deux passages par zero montants successifs, avec son signe). La tension aux
+    bornes de R_ref n'est PAS lue : elle se deduit par soustraction de PHASEURS,
+    V_R = V_tot - V_dipole. Recopier V_tot dans la colonne V_Rref_V donnerait
+    |Z| = R.V_d/V_tot, FAUX des que Z n'est pas negligeable devant R_ref (defaut
+    n 5 de l'audit du 15/11/2026, corrige le 02/12/2026).
+
+    Retourne (V_Rref, dt) au sens du format 1 : amplitude de V_R, et
+    dt = t(V_Rref) - t(V_dipole), tel que phase(Z) = 360.f.dt.
+    """
+    f = np.asarray(f, float)
+    Vd = np.asarray(V_dipole, float)
+    Vt = np.asarray(V_tot, float)*np.exp(-2j*np.pi*f*np.asarray(dt_tot, float))
+    VR = Vt - Vd                                   # V_dipole pris comme origine des phases
+    if np.any(np.abs(VR) == 0.0):
+        raise ErreurFormatMesure('V_tot = V_dipole : courant nul, |Z| indetermine')
+    phase_Z = -np.angle(VR)                        # arg(Vd/VR), Vd reel positif
+    return np.abs(VR), phase_Z/(2*np.pi*f)
+
+
+def depouiller_scope(t, v1, v2, f0, R_ref, methode='lstsq', ch2='Rref'):
     """Depouillement d'une acquisition 2 voies a la frequence f0.
 
-    Convention § 02 : CH1 = V_dipole, CH2 = V_Rref ; Z = R_ref*A1/A2,
-    donc arg(Z) > 0 pour une charge inductive.
-    Retourne (|Z|, phase_deg, |A1|, |A2|).
+    ch2='Rref'  (montage C, GBF flottant) : CH1 = V_dipole, CH2 = V_Rref ;
+                Z = R_ref*A1/A2.
+    ch2='total' (montage A du livret, dipole a la masse) : CH1 = V_dipole,
+                CH2 = V_tot ; Z = R_ref*A1/(A2 - A1), soustraction de phaseurs.
+    Dans les deux cas arg(Z) > 0 pour une charge inductive.
+    Retourne (|Z|, phase_deg, |A1|, |A2|), A2 etant le phaseur de V_Rref.
 
     methode='dft'   : projection sur exp(-2j.pi.f0.t) -- EXACTE seulement si la
                       fenetre contient un nombre ENTIER de periodes de f0 ; on
@@ -429,6 +495,10 @@ def depouiller_scope(t, v1, v2, f0, R_ref, methode='lstsq'):
         A1, A2 = a1[0] - 1j*a1[1], a2[0] - 1j*a2[1]
     else:
         raise ValueError("methode inconnue : '%s' (attendu 'lstsq' ou 'dft')" % methode)
+    if ch2 == 'total':
+        A2 = A2 - A1                               # V_Rref = V_tot - V_dipole
+    elif ch2 != 'Rref':
+        raise ValueError("ch2 inconnu : '%s' (attendu 'Rref' ou 'total')" % ch2)
     Z = float(R_ref)*A1/A2
     return abs(Z), np.degrees(np.angle(Z)), abs(A1), abs(A2)
 
@@ -610,7 +680,8 @@ def valider_mesure(d, meta, points_min_pic=5, tolerance_derivees=1e-6,
     erreurs, avertissements = [], []
     noms = d.dtype.names or ()
 
-    absentes = [c for c in COLONNES if c not in noms]
+    brut = version_de(meta) != VERSION_FORMAT_IMPEDANCE
+    absentes = [c for c in colonnes_obligatoires(meta) if c not in noms]
     if absentes:
         erreurs.append('colonnes absentes : ' + ', '.join(absentes))
         if strict:
@@ -636,7 +707,7 @@ def valider_mesure(d, meta, points_min_pic=5, tolerance_derivees=1e-6,
         if np.any(d[c] <= 0):
             erreurs.append('colonne %s : incertitude nulle ou negative -- elle '
                            'sert de poids 1/u^2 au fit de l acte 2' % c)
-    for c in ('V_dipole_V', 'V_Rref_V'):
+    for c in (('V_dipole_V', 'V_Rref_V') if brut else ()):
         if np.any(d[c] <= 0):
             erreurs.append('colonne %s : tension nulle ou negative (amplitude '
                            'attendue, pas une grandeur signee)' % c)
@@ -653,7 +724,10 @@ def valider_mesure(d, meta, points_min_pic=5, tolerance_derivees=1e-6,
         return erreurs, avertissements
 
     # --- avertissements (seulement si les donnees sont exploitables)
-    if 'R_ref_mesuree_ohm' in meta:
+    if not brut and np.any(np.abs(d['phase_deg']) > 180.0):
+        avertissements.append('phase_deg sort de [-180 ; 180] : phase deroulee, ou '
+                              'colonne mal identifiee a l import')
+    if brut and 'R_ref_mesuree_ohm' in meta:
         R_ref = meta_flottant(meta, 'R_ref_mesuree_ohm')
         mod = R_ref*d['V_dipole_V']/d['V_Rref_V']
         phi = 360.0*d['f_Hz']*d['dt_s']
@@ -685,23 +759,63 @@ def valider_mesure(d, meta, points_min_pic=5, tolerance_derivees=1e-6,
 # Imports exterieurs : REW et oscilloscope
 # ---------------------------------------------------------------------------
 
-def _separateur(lignes):
-    """Detecte le separateur de colonnes parmi ';', tabulation, ',' (dans cet
-    ordre) et, a defaut, les espaces.
+_NOMBRE = re.compile(r'[-+]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][-+]?\d+)?')
 
-    Retourne (separateur, lignes_corrigees). Le separateur decimal virgule
-    n'est converti en point QUE si le separateur de colonnes n'est pas la
-    virgule : un fichier a separateur virgule n'est donc pas corrompu
-    silencieusement.
+
+def _decouper(ligne):
+    """Une ligne de donnees -> (champs, separateur). Ordre de decision : ';' ou
+    tabulation (sans ambiguite possible avec la decimale) ; sinon les espaces ;
+    sinon la virgule."""
+    s = ligne.strip()
+    for sep in (';', '\t'):
+        if sep in s:
+            return [c.strip() for c in s.split(sep) if c.strip() != ''], sep
+    if re.search(r'\s', s):
+        return [c[:-1] if c.endswith(',') else c for c in s.split()], ' '
+    return s.split(','), ','
+
+
+def _tableau_numerique(lignes, nom='?'):
+    """Lignes de texte -> (tableau 2-D de flottants, separateur detecte).
+
+    Remplace l'ancien _separateur (defaut n 7 de l'audit du 15/11/2026) : celui-ci
+    comptait les virgules par ligne, si bien qu'un export a decimale virgule et
+    separateur espace passait pour un fichier a separateur virgule. Ici chaque
+    ligne est decoupee, la virgule decimale est convertie champ par champ, et tout
+    ce qui est ambigu ou irregulier LEVE une erreur au lieu d'etre devine.
+
+    Seul cas reconstruit, et il est DIT dans le separateur rendu : virgule a la fois
+    decimale et separatrice ("20,000,5,432,12,3"), reconnue a ses colonnes doublees
+    (4 ou 6 champs entiers).
     """
-    echantillon = lignes[:20]
-    for sep in (';', '\t', ','):
-        n = [ligne.count(sep) for ligne in echantillon]
-        if min(n) >= 1 and len(set(n)) == 1:
-            if sep != ',':
-                lignes = [re.sub(r'(?<=\d),(?=\d)', '.', l) for l in lignes]
-            return sep, lignes
-    return None, [re.sub(r'(?<=\d),(?=\d)', '.', l) for l in lignes]
+    lus, seps = [], set()
+    for ligne in lignes:
+        champs, sep = _decouper(ligne)
+        seps.add(sep)
+        lus.append(champs)
+    if len(seps) != 1:
+        raise ErreurFormatMesure('%s : separateurs de colonnes melanges (%s)'
+                                 % (nom, ', '.join(repr(x) for x in sorted(seps))))
+    sep = seps.pop()
+    largeurs = sorted({len(c) for c in lus})
+    if len(largeurs) != 1:
+        raise ErreurFormatMesure('%s : nombre de colonnes variable d une ligne a l autre %s'
+                                 % (nom, largeurs))
+    n = largeurs[0]
+    if sep == ',' and n in (4, 6) and all(re.fullmatch(r'[-+]?\d+', c)
+                                          for ch in lus for c in ch):
+        lus = [[ch[i] + '.' + ch[i + 1] for i in range(0, n, 2)] for ch in lus]
+        sep = ', (decimale ET separateur : colonnes reconstituees par paires)'
+    try:
+        data = np.array([[float(c.replace(',', '.')) if _NOMBRE.fullmatch(c) else _refus(c)
+                          for c in ch] for ch in lus], float)
+    except ValueError as exc:
+        raise ErreurFormatMesure('%s : champ non numerique %s' % (nom, exc))
+    return data, sep
+
+
+def _refus(champ):
+    raise ValueError(repr(champ))
 
 
 def lire_rew(chemin, u_module_relative=None, u_phase_deg=None):
@@ -744,8 +858,7 @@ def lire_rew(chemin, u_module_relative=None, u_phase_deg=None):
         raise ErreurFormatMesure(
             '%s : aucune ligne de donnees reconnue (en-tete seule ? separateur '
             'decimal ?)' % os.path.basename(chemin))
-    sep, lignes = _separateur(lignes)
-    data = np.loadtxt(io.StringIO(''.join(lignes)), delimiter=sep, ndmin=2)
+    data, sep = _tableau_numerique(lignes, os.path.basename(chemin))
     if data.shape[1] < 2:
         raise ErreurFormatMesure(
             '%s : %d colonne(s), 2 au minimum attendues (separateur de colonnes ? '
@@ -753,12 +866,20 @@ def lire_rew(chemin, u_module_relative=None, u_phase_deg=None):
 
     f, mod = data[:, 0], data[:, 1]
     phi = data[:, 2] if data.shape[1] > 2 else np.zeros_like(f)
+    if np.any(f <= 0) or np.any(np.diff(f) <= 0):
+        raise ErreurFormatMesure(
+            '%s : la premiere colonne n est pas une frequence strictement croissante '
+            '(colonnes mal decoupees ? separateur %r)' % (os.path.basename(chemin), sep))
+    if np.any(mod <= 0):
+        raise ErreurFormatMesure('%s : module nul ou negatif en colonne 2'
+                                 % os.path.basename(chemin))
     meta = {
         'source': 'REW (export texte)',
         'fichier': os.path.basename(chemin),
         'separateur': repr(sep),
         'entete_brute': entete,
         'n_points': int(len(f)),
+        'phase_presente': bool(data.shape[1] > 2),
         'hypothese': 'colonnes Freq/Z/Phase, phase positive = inductif '
                      '[[a verifier sur un export reel]]',
     }
@@ -774,6 +895,102 @@ def lire_rew(chemin, u_module_relative=None, u_phase_deg=None):
         meta['alerte'] = ('colonne 2 entierement comprise entre 20 et 140 : '
                           'est-ce un niveau en dB SPL plutot qu un module en ohm ?')
     return f, mod, phi, meta
+
+
+def importer_rew(chemin_rew, chemin_csv, dipole, date, u_module_relative_pct,
+                 u_phase_deg, origine_incertitudes, R_sense_ohm=100.0,
+                 operateur='Thomas Mareel',
+                 appareil='Scarlett Solo 3e gen. + REW (jig, R_sense 100 ohm)',
+                 f_min=None, f_max=None, **autres_meta):
+    """Export texte REW -> CSV maison au FORMAT 2, que toute la chaine sait lire.
+
+    C'est la porte d'entree de la chaine PRINCIPALE du projet (carte son + REW,
+    arbitrage du 23/09/2026) ; jusqu'au 02/12/2026 un export REW n'avait aucun
+    chemin vers l'ajustement (audit).
+
+    Les incertitudes ne sont PAS dans l'export : elles viennent de la porte
+    d'etalonnage (manips A2 a A7 du livret) et doivent etre donnees ici, avec leur
+    origine en clair (origine_incertitudes, par exemple "A7 du 20/12/2026 : biais
+    moyen 1,2 %, repetabilite 0,4 %"). Rien n'est fabrique d'office.
+
+    Le fichier source n'est ni modifie ni recopie : son nom et son SHA-256 sont
+    consignes dans l'en-tete. f_min / f_max bornent eventuellement la bande gardee.
+    Retourne (chemin_csv, meta).
+    """
+    import hashlib
+    if u_module_relative_pct is None or u_phase_deg is None or not str(origine_incertitudes).strip():
+        raise ErreurFormatMesure(
+            'importer_rew : les incertitudes de chaine (u_module_relative_pct, '
+            'u_phase_deg) et leur origine sont obligatoires -- elles viennent de '
+            'l etalonnage, elles ne se devinent pas')
+    f, mod, phi, meta_rew = lire_rew(chemin_rew)
+    if not meta_rew['phase_presente']:
+        raise ErreurFormatMesure('%s : pas de colonne de phase -- reexporter depuis REW '
+                                 'avec la phase' % os.path.basename(chemin_rew))
+    if 'alerte' in meta_rew:
+        raise ErreurFormatMesure('%s : %s' % (os.path.basename(chemin_rew), meta_rew['alerte']))
+    m = np.ones(f.size, bool)
+    if f_min is not None:
+        m &= f >= float(f_min)
+    if f_max is not None:
+        m &= f <= float(f_max)
+    f, mod, phi = f[m], mod[m], phi[m]
+    with open(chemin_rew, 'rb') as fh:
+        sha = hashlib.sha256(fh.read()).hexdigest()
+    u_rel = float(u_module_relative_pct)/100.0
+    meta = dict(autres_meta)
+    meta.update({
+        'version_format': VERSION_FORMAT_IMPEDANCE,
+        'date': date, 'dipole': dipole, 'appareil': appareil, 'operateur': operateur,
+        'fichier_source': os.path.basename(chemin_rew), 'sha256_source': sha,
+        'R_sense_ohm': '%g' % float(R_sense_ohm),
+        'u_module_relative_pct': '%g' % float(u_module_relative_pct),
+        'u_phase_deg_affectee': '%g' % float(u_phase_deg),
+        'origine_incertitudes': origine_incertitudes,
+        'separateur_detecte': meta_rew['separateur'],
+        'n_points': int(f.size),
+    })
+    d = {'f_Hz': f, 'module_Z_ohm': mod, 'phase_deg': phi,
+         'u_module_alea_ohm': u_rel*mod, 'u_phase_deg': np.full(f.size, float(u_phase_deg))}
+    ecrire_mesure(chemin_csv, d, meta,
+                  titre='TIPE filtrage enceinte -- serie d impedance (carte son + REW)',
+                  commentaires=('Import de %s par io_mesures.importer_rew. Les lectures '
+                                'brutes n existent pas dans cette chaine : format 2.'
+                                % os.path.basename(chemin_rew),))
+    return chemin_csv, meta
+
+
+def choisir_serie_principale(dossier=None):
+    """Quelle serie du dossier mesures/ nourrit le recit (acte 2) ? -> (chemin, motif).
+
+    Regle (defaut n 6 de l'audit du 15/11/2026 : la chaine prenait TOUJOURS
+    l'exemple synthetique tant qu'il existait, meme avec une vraie mesure a cote) :
+      1. les series REELLES du grave -- metadonnee dipole contenant "sub" ou
+         "grave", fichier non declare synthetique ;
+      2. parmi elles, la plus recente (metadonnee date, puis nom de fichier) ;
+      3. a defaut seulement, l'exemple synthetique, et le motif le dit.
+    """
+    dossier = DOSSIER_MESURES if dossier is None else dossier
+    reelles = []
+    for nom in sorted(n for n in os.listdir(dossier) if n.endswith('.csv')):
+        chemin = os.path.join(dossier, nom)
+        try:
+            _, meta = lire_mesure(chemin)
+        except (ErreurFormatMesure, ValueError):
+            continue
+        texte = ' '.join(str(v) for v in meta.values()).upper()
+        dipole = str(meta.get('dipole', '')).lower()
+        if 'SYNTHET' in texte or 'synthet' in nom.lower():
+            continue
+        if 'sub' in dipole or 'grave' in dipole:
+            reelles.append((str(meta.get('date', '')), nom, chemin))
+    if reelles:
+        date, nom, chemin = max(reelles)
+        return chemin, ('serie REELLE du grave la plus recente (%s, %d candidate(s))'
+                        % (date or 'date non renseignee', len(reelles)))
+    if os.path.isfile(CHEMIN_EXEMPLE) and os.path.dirname(CHEMIN_EXEMPLE) == os.path.abspath(dossier):
+        return CHEMIN_EXEMPLE, 'AUCUNE serie reelle du grave : exemple SYNTHETIQUE'
+    raise ErreurFormatMesure('aucune serie du grave dans %s' % dossier)
 
 
 def lire_scope(chemin, colonnes=(0, 1, 2), increment_s=None, t0_s=0.0):
@@ -806,8 +1023,7 @@ def lire_scope(chemin, colonnes=(0, 1, 2), increment_s=None, t0_s=0.0):
     if not lignes:
         raise ErreurFormatMesure('%s : aucune ligne de donnees reconnue'
                                  % os.path.basename(chemin))
-    sep, lignes = _separateur(lignes)
-    data = np.loadtxt(io.StringIO(''.join(lignes)), delimiter=sep, ndmin=2)
+    data, sep = _tableau_numerique(lignes, os.path.basename(chemin))
 
     meta = {'source': 'oscilloscope (export CSV)',
             'fichier': os.path.basename(chemin),

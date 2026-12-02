@@ -9,7 +9,7 @@ CE QUE FAIT CE MODULE
 ---------------------
 1. Convertir une TOLERANCE de catalogue (une demi-largeur, loi rectangulaire) en
    INCERTITUDE-TYPE : u = a / racine(3). C'est cette seule conversion qui separe
-   les deux chiffres du couple (7,1 % borne au pire cas ; 4,1 % incertitude-type)
+   les chiffres du budget (4,1 % incertitude-type ; +11,1 % / -9,1 % au pire cas)
    pour des composants a +/- 10 %.
 2. Propager, par deux chemins independants qui doivent se confirmer :
    - propagation LINEAIRE (derivees partielles, GUM chapitre 5) ;
@@ -45,7 +45,8 @@ CONVENTIONS GELEES
   declare elargi avec k = 2 (fonction elargir()), niveau de confiance ~ 95 %.
 - Une tolerance de composant << +/- 10 % >> est une loi RECTANGULAIRE : u = a/racine(3)
   = 5,77 %. La combinaison des demi-largeurs en quadrature (7,07 % sur f0) reste
-  citable mais TOUJOURS etiquetee << borne au pire cas >>, jamais incertitude-type.
+  citable mais TOUJOURS etiquetee << somme quadratique des demi-largeurs >> : ce n'est
+  NI une incertitude-type NI une borne (la vraie borne est pire_cas_f0, audit du 02/12/2026).
 - f0 designe le POLE 1/(2 pi racine(LC)), jamais la frequence de croisement des deux
   voies, qui s'appelle f_x dans tout le code (§ 09.4). La formule de f0 porte
   un facteur 1/2 : u(f0)/f0 = (1/2) racine((u_L/L)^2 + (u_C/C)^2). La meme formule
@@ -105,8 +106,28 @@ Propagation = namedtuple(
 #: Objet rendu par u_f0() : jamais un nombre seul, toujours le couple.
 CoupleF0 = namedtuple(
     "CoupleF0",
-    "borne_pire_cas incertitude_type f0_Hz u_borne_Hz u_type_Hz rho",
+    "quadrature_demi_largeurs incertitude_type f0_Hz u_quadrature_Hz u_type_Hz rho "
+    "pire_cas_haut pire_cas_bas",
 )
+
+
+def pire_cas_f0(tol_L, tol_C):
+    """VRAIE borne au pire cas sur f0 = 1/(2 pi racine(LC)), relative, exacte.
+
+    f0 est decroissante en L et en C : le pire cas haut est atteint quand L ET C
+    sont tous deux au bas de leur tolerance, le pire cas bas quand ils sont tous
+    deux en haut. Pour +/-10 % et +/-10 % : +11,11 % (1/0,9 - 1) et -9,09 %
+    (1/1,1 - 1), soit +/-10 % au premier ordre -- et NON 7,07 %, qui n'est que la
+    somme quadratique des demi-largeurs (erreur d'etiquette corrigee le 02/12/2026).
+
+    Retourne (haut, bas) : haut > 0, bas < 0.
+    """
+    tol_L, tol_C = float(tol_L), float(tol_C)
+    if not (0.0 <= tol_L < 1.0 and 0.0 <= tol_C < 1.0):
+        raise ValueError("pire_cas_f0 : tolerances relatives attendues dans [0, 1[")
+    haut = 1.0 / np.sqrt((1.0 - tol_L) * (1.0 - tol_C)) - 1.0
+    bas = 1.0 / np.sqrt((1.0 + tol_L) * (1.0 + tol_C)) - 1.0
+    return float(haut), float(bas)
 
 #: Objet rendu par type_a_repetabilite().
 Repetabilite = namedtuple(
@@ -497,9 +518,13 @@ def u_f0(L, C, tol_L, tol_C, rho=0.0):
     parce que le nombre seul est precisement ce qui a produit les confusions de la
     v1. Elle rend les deux lectures de la meme tolerance, chacune etiquetee :
 
-    - borne_pire_cas    : demi-largeurs combinees en quadrature. Repond a << de
-      combien f0 peut-elle etre fausse au pire ? >>. 7,07 % pour L et C a +/- 10 %.
-      A citer TOUJOURS avec l'etiquette << borne au pire cas >>.
+    - quadrature_demi_largeurs : demi-largeurs combinees en quadrature, 7,07 % pour
+      L et C a +/- 10 %. Ce n'est NI une borne NI une incertitude-type : c'est
+      racine(3) fois l'incertitude-type. (Ce champ s'appelait << borne_pire_cas >>
+      jusqu'au 02/12/2026 : l'etiquette etait fausse.)
+    - pire_cas_haut, pire_cas_bas : la VRAIE borne (pire_cas_f0), +11,11 % et
+      -9,09 % pour +/- 10 %. Repond a << de combien f0 peut-elle etre fausse au
+      pire ? >>.
     - incertitude_type  : convention GUM retenue pour tout le TIPE. Chaque tolerance
       est lue comme une loi rectangulaire (u = a/racine(3)) avant propagation.
       4,08 % pour L et C a +/- 10 %. C'est ce chiffre qui se compare a un
@@ -523,16 +548,18 @@ def u_f0(L, C, tol_L, tol_C, rho=0.0):
 
     Retour
     ------
-    CoupleF0(borne_pire_cas, incertitude_type, f0_Hz, u_borne_Hz, u_type_Hz, rho)
-        Les deux premiers champs sont RELATIFS (sans dimension), les deux suivants
-        en Hz. Le deballage naturel << borne, u_type = u_f0(...)[:2] >> rend le couple.
+    CoupleF0(quadrature_demi_largeurs, incertitude_type, f0_Hz, u_quadrature_Hz,
+             u_type_Hz, rho, pire_cas_haut, pire_cas_bas)
+        Champs relatifs (sans dimension) sauf ceux en _Hz.
     """
     borne = u_f0_relative(tol_L, tol_C, rho)
     type_gum = u_f0_relative(
         type_b_rectangulaire(tol_L), type_b_rectangulaire(tol_C), rho
     )
     f0 = float(f0_lc(L, C))
-    return CoupleF0(borne, type_gum, f0, borne * f0, type_gum * f0, float(rho))
+    haut, bas = pire_cas_f0(tol_L, tol_C)
+    return CoupleF0(borne, type_gum, f0, borne * f0, type_gum * f0, float(rho),
+                    haut, bas)
 
 
 def mc_f0(L, C, uL_rel, uC_rel, n=N_MC_DEFAUT, loi="normale", graine=0, rho=0.0):
@@ -544,7 +571,7 @@ def mc_f0(L, C, uL_rel, uC_rel, n=N_MC_DEFAUT, loi="normale", graine=0, rho=0.0)
         effectivement tire vaut a/racine(3).
     C'est pour cela que mc_f0(L, C, 0.10, 0.10, loi='uniforme') rend 4,09 % (a
     comparer a la convention GUM, 4,08 %) tandis que loi='normale' rend 7,24 % (a
-    comparer a la borne au pire cas, 7,07 %).
+    comparer a la somme quadratique des demi-largeurs, 7,07 %).
 
     La MOYENNE rendue n'est pas f0(L, C) : f0 est convexe en L et en C, donc
     E[f0] > f0(E[L], E[C]). A 10 %/10 % en loi normale, le biais vaut +0,77 %,
@@ -1108,23 +1135,25 @@ def _autotest(n=N_MC_DEFAUT):
     print("incertitudes.py -- autotest (donnees SYNTHETIQUES, aucune mesure)")
     print("=" * 78)
 
-    # --- (c1) convention GUM contre borne au pire cas -------------------------
+    # --- (c1) convention GUM, somme quadratique, et vraie borne au pire cas ----
     a = 0.10
     u = type_b_rectangulaire(a)
     print("\n1. Tolerance +/- 10 %% -> incertitude-type %.4f %% (a/racine(3))" % (100 * u))
     verifier("u_f0_relative (incertitudes-types, GUM)", u_f0_relative(u, u), 0.0408, 5e-4)
-    verifier("u_f0_relative (demi-largeurs, pire cas)", u_f0_relative(a, a), 0.0707, 5e-4)
+    verifier("u_f0_relative (demi-largeurs en quadrature)", u_f0_relative(a, a), 0.0707, 5e-4)
+    verifier("pire cas haut (+11,11 %)", pire_cas_f0(a, a)[0], 1.0 / 0.9 - 1.0, 1e-12)
+    verifier("pire cas bas  (-9,09 %)", pire_cas_f0(a, a)[1], 1.0 / 1.1 - 1.0, 1e-12)
     verifier("u_f0_relative, rho = +1 (meme lot)", u_f0_relative(a, a, rho=1.0), 0.1000, 1e-6)
     verifier("u_f0_relative, rho = -1 (compensation)", u_f0_relative(a, a, rho=-1.0), 0.0, 1e-9)
 
     c = u_f0(18e-3, 150e-6, 0.10, 0.10)
     print("\n2. u_f0(18 mH, 150 uF, +/-10 %, +/-10 %) : le COUPLE, jamais un nombre seul")
-    print("   f0 = %.3f Hz ; borne au pire cas %.2f %% (%.2f Hz) ; "
+    print("   f0 = %.3f Hz ; quadrature des demi-largeurs %.2f %% (%.2f Hz) ; "
           "incertitude-type %.2f %% (%.2f Hz)"
-          % (c.f0_Hz, 100 * c.borne_pire_cas, c.u_borne_Hz,
+          % (c.f0_Hz, 100 * c.quadrature_demi_largeurs, c.u_quadrature_Hz,
              100 * c.incertitude_type, c.u_type_Hz))
     verifier("rapport borne / incertitude-type = racine(3)",
-             c.borne_pire_cas / c.incertitude_type, RACINE_3, 1e-9)
+             c.quadrature_demi_largeurs / c.incertitude_type, RACINE_3, 1e-9)
     verifier("f0 du filtre catalogue (18 mH, 150 uF)", c.f0_Hz, 96.859, 1e-2)
 
     # --- (c2) Monte-Carlo contre propagation lineaire -------------------------
@@ -1132,7 +1161,7 @@ def _autotest(n=N_MC_DEFAUT):
     moy_u, u_mc_u = mc_f0(18e-3, 150e-6, a, a, n=n, loi="uniforme", graine=7)
     verifier("MC loi uniforme (demi-largeurs) <-> GUM", u_mc_u, 0.0409, 1e-3)
     moy_n, u_mc_n = mc_f0(18e-3, 150e-6, a, a, n=n, loi="normale", graine=7)
-    verifier("MC loi normale (ecarts-types) <-> pire cas", u_mc_n, 0.0724, 3e-3)
+    verifier("MC loi normale (ecarts-types) <-> quadrature", u_mc_n, 0.0724, 3e-3)
     _, u_mc_r = mc_f0(18e-3, 150e-6, a, a, n=n, loi="normale", graine=7, rho=1.0)
     verifier("MC rho = +1 (meme lot)", u_mc_r, 0.1000, 1e-2)
     f0_nom = float(f0_lc(18e-3, 150e-6))

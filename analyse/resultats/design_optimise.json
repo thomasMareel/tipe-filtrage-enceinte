@@ -2,20 +2,20 @@
   "_lisez_moi": "Design optimise par enumeration exhaustive E12 sur la charge IDENTIFIEE. Regenerable par : python analyse/tout_refaire.py",
   "statut_donnees": "SYNTHETIQUES -- aucune mesure de l enceinte du projet",
   "provenance": {
-    "date": "2026-12-02T08:13:44",
+    "date": "2026-12-02T13:03:16",
     "python": "3.13.18",
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "moteur_disponible": "scipy",
     "graine": 20260914,
-    "commit_git": "90b64564e575e515b6e2c66cd4aa14e649d80246",
+    "commit_git": "62a3ba57309b79417ca3c22d744c703b79aacce8",
     "module": "analyse/ts_fit.py"
   },
   "entrees": {
     "parametres_ts_json": "parametres_ts.json",
-    "sha256_parametres_ts": "c960e08fd67c4eae1ae3df3a287b69049f88bf92a20cf0d392b165067318349f",
+    "sha256_parametres_ts": "45aa3eac94de08429f92db8d2f0ffdc0d172d37c3f010d8ea18c67d50f260292",
     "criteres_geles_json": "criteres_geles.json",
-    "sha256_criteres": "27584490d04ad923346944dee45c6ed34631aea8dd1c465db62f6c5a4ffa90dd",
+    "sha256_criteres": "59d6103aa60b67d5db4fbf5c10a1a6b7d5569d103fa4846487e764810594288c",
     "decisions_non_gelees": [
       "meta.date_gel",
       "meta.commit_gel",
@@ -138,7 +138,7 @@
     "r1_ohm": 1.6368387652753655,
     "r2_ohm": 1.150382850636159,
     "n_combinaisons": 331776,
-    "duree_s": 1.1914470195770264,
+    "duree_s": 1.2658727169036865,
     "termes": {
       "J": 12.609454708859346,
       "somme_dB": 3.7449375627883406,
@@ -288,15 +288,15 @@
     "C1_F": 0.00015,
     "C2_F": 0.00015,
     "L2_H": 0.018,
-    "J": 14.943966448233652,
+    "J": 2014.9439664482336,
     "termes": {
-      "J": 14.943966448233652,
+      "J": 2014.9439664482336,
       "somme_dB": 4.603235664184213,
       "voies_dB": 9.603851120873008,
       "phase_deg": 14.737593263528629,
       "prix_EUR": 0.0,
       "pertes_W": 0.0,
-      "penalite": 0.0,
+      "penalite": 2000.0,
       "zin_min": 3.2882855248380105,
       "voie_grave_dB": 4.257453168127692,
       "voie_medium_dB": 5.346397952745316,
@@ -392,10 +392,10 @@
     "avertissements": []
   },
   "plateau": {
-    "n_dans_plateau": 30,
+    "n_dans_plateau": 20,
     "seuil_pct": 1.0,
     "ecart_2e_pct": 0.054293014720641075,
-    "verdict": "l'optimum est PLAT : 30 designs de la grille sont a moins de 1.0 % de J (le 2e meilleur n'est qu'a 0.05 %). Il faut donc parler d'une FAMILLE de designs equivalents et choisir dans cette famille sur la disponibilite, le prix ou la DCR mesuree -- pas sur la troisieme decimale de J.",
+    "verdict": "l'optimum est PLAT : 20 designs de la grille sont a moins de 1.0 % de J (le 2e meilleur n'est qu'a 0.05 %). Il faut donc parler d'une FAMILLE de designs equivalents et choisir dans cette famille sur la disponibilite, le prix ou la DCR mesuree -- pas sur la troisieme decimale de J.",
     "classement": [
       {
         "rang": 1,
@@ -470,6 +470,10 @@
       "Zin_min_medium": 3.530843471999444,
       "Zin_min_parallele": 1.7667018000782952
     }
+  },
+  "fc_croisement_electrique_Hz": {
+    "optimise": 108.97388934388292,
+    "catalogue": 79.44405052716529
   },
   "energie": {
     "_lisez_moi": "Satellite SOBRIETE (§ 06). w_W = 0 : ces watts n entrent PAS dans J, mais ils existent physiquement. La fraction est evaluee SPECTRALEMENT sur Z(f), pas lue sur 8 ohm resistifs.",

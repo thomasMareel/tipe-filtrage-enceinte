@@ -19,7 +19,8 @@ racine(u_L^2 + u_C^2). C'est elle qui, a 5 % et 10 %, donne les 11,18 % de la v1
 Trois lectures a ne pas melanger, toutes trois figees ici :
 
     convention GUM retenue (loi rectangulaire, u = a/racine 3) ...  4,08 %
-    borne au pire cas (demi-largeurs combinees en quadrature) ...   7,07 %
+    demi-largeurs combinees en quadrature (ni borne ni u-type) ..   7,07 %
+    borne au pire cas (L et C du meme cote) ...........  +11,11 % / -9,09 %
     memes composants correles (rho = +1, meme lot) ..............  10,00 %
 
 Une tolerance catalogue "+/- 10 %" est une DEMI-LARGEUR de loi rectangulaire :
@@ -72,15 +73,36 @@ class TestFormuleAnalytique(unittest.TestCase):
                                delta=5e-4)
 
     def test_c_borne_au_pire_cas(self):
-        """Demi-largeurs combinees en quadrature : 7,07 %, et c'est une BORNE.
+        """La VRAIE borne au pire cas : +11,11 % / -9,09 % pour +/-10 %.
 
-        Chiffre citable, mais jamais comme incertitude-type. L'etiquette compte
-        autant que le nombre : c'est la difference entre "mon filtre est a
-        100 Hz +/- 4 %" et "au pire, 100 Hz +/- 7 %".
+        Correction de l'audit du 02/12/2026 : 7,07 % etait etiquete "borne au pire
+        cas" alors que c'est la somme QUADRATIQUE des demi-largeurs. Le pire cas est
+        atteint quand L et C sont du meme cote : f0 varie comme 1/racine(LC), donc
+        1/0,9 - 1 = +11,11 % et 1/1,1 - 1 = -9,09 % (reference analytique
+        independante du code).
         """
+        haut, bas = N.pire_cas_f0(TOLERANCE, TOLERANCE)
+        self.assertAlmostEqual(haut, 1.0 / 0.9 - 1.0, delta=1e-12)
+        self.assertAlmostEqual(bas, 1.0 / 1.1 - 1.0, delta=1e-12)
+        self.assertAlmostEqual(
+            100 * haut, contexte.critere('c_incertitudes', 'f0_pire_cas_haut_pct'), delta=5e-3)
+        self.assertAlmostEqual(
+            100 * bas, contexte.critere('c_incertitudes', 'f0_pire_cas_bas_pct'), delta=5e-3)
+        # la borne contient la quadrature, qui contient l'incertitude-type
+        couple = N.u_f0(L_CATALOGUE, C_CATALOGUE, TOLERANCE, TOLERANCE)
+        self.assertGreater(couple.pire_cas_haut, couple.quadrature_demi_largeurs)
+        self.assertGreater(-couple.pire_cas_bas, couple.quadrature_demi_largeurs)
+        # verification par force brute sur les quatre coins
+        coins = [1.0 / np.sqrt((1 + sl * TOLERANCE) * (1 + sc * TOLERANCE)) - 1.0
+                 for sl in (-1, 1) for sc in (-1, 1)]
+        self.assertAlmostEqual(max(coins), haut, delta=1e-12)
+        self.assertAlmostEqual(min(coins), bas, delta=1e-12)
+
+    def test_c_somme_quadratique_des_demi_largeurs(self):
+        """7,07 % : demi-largeurs en quadrature. Ni une borne, ni une incertitude-type."""
         self.assertAlmostEqual(
             N.u_f0_relative(TOLERANCE, TOLERANCE),
-            contexte.critere('c_incertitudes', 'u_f0_borne_pire_cas_pct') / 100.,
+            contexte.critere('c_incertitudes', 'u_f0_quadrature_demi_largeurs_pct') / 100.,
             delta=5e-4)
         self.assertAlmostEqual(N.u_f0_relative(TOLERANCE, TOLERANCE),
                                0.5 * np.sqrt(2.0) * TOLERANCE, delta=1e-12)
@@ -90,16 +112,16 @@ class TestFormuleAnalytique(unittest.TestCase):
 
         Une fonction qui rendrait un seul nombre obligerait l'appelant a se
         souvenir de quelle convention il a demande. En rendant le couple
-        (borne au pire cas, incertitude-type), la structure du resultat empeche
+        (quadrature des demi-largeurs, incertitude-type, vraie borne), la structure empeche
         la confusion -- c'est de la conception, pas de la documentation.
         """
         couple = N.u_f0(L_CATALOGUE, C_CATALOGUE, TOLERANCE, TOLERANCE)
-        self.assertAlmostEqual(couple.borne_pire_cas, 0.0707, delta=5e-4)
+        self.assertAlmostEqual(couple.quadrature_demi_largeurs, 0.0707, delta=5e-4)
         self.assertAlmostEqual(couple.incertitude_type, 0.0408, delta=5e-4)
         self.assertAlmostEqual(couple.f0_Hz, 96.8586, delta=1e-3)
         self.assertAlmostEqual(couple.u_type_Hz, couple.incertitude_type * couple.f0_Hz,
                                delta=1e-9)
-        self.assertGreater(couple.borne_pire_cas, couple.incertitude_type)
+        self.assertGreater(couple.quadrature_demi_largeurs, couple.incertitude_type)
 
     def test_c_correlation_meme_lot(self):
         """rho = +1 (deux composants du meme lot) : 10,0 %, pas 7,07 %.
@@ -249,8 +271,8 @@ class TestGardeFouAntiFormuleDuPremierOrdre(unittest.TestCase):
         produits.append(N.u_f0_relative(0.05, 0.10, rho=1.0))
         couple_a = N.u_f0(L_CATALOGUE, C_CATALOGUE, 0.05, 0.10)
         couple_b = N.u_f0(L_CATALOGUE, C_CATALOGUE, 0.10, 0.10)
-        produits.extend([couple_a.borne_pire_cas, couple_a.incertitude_type,
-                         couple_b.borne_pire_cas, couple_b.incertitude_type])
+        produits.extend([couple_a.quadrature_demi_largeurs, couple_a.incertitude_type,
+                         couple_b.quadrature_demi_largeurs, couple_b.incertitude_type])
         for u_L, u_C in [(0.05, 0.10), (0.10, 0.10)]:
             _, u_mc = N.mc_f0(L_CATALOGUE, C_CATALOGUE, u_L, u_C,
                               n=N.N_MC_RAPIDE, loi='normale', graine=GRAINE)

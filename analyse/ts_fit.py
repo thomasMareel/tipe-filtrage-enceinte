@@ -97,7 +97,8 @@ BANDE_AJUSTEMENT = (10.0, 500.0)
 BANDE_VALIDATION = (20.0, 300.0)
 
 #: bande de l'AIGUILLAGE clos / bass-reflex (critere 0, § 03.7).
-BANDE_AIGUILLAGE = (10.0, 100.0)
+BANDE_AIGUILLAGE = (10.0, 200.0)   # 100 Hz jusqu'au 02/12/2026 : un pic haut f_H > 100 Hz
+                                   # (alpha eleve, § 01.10 : jusqu'a 111 Hz) passait inapercu
 
 #: critere 1 : chi2 reduit acceptable. Fourchette volontairement large -- pour
 #: 2N - p = 133 degres de liberte la dispersion purement statistique de s^2 n'est que
@@ -583,14 +584,11 @@ def garde_fou_caisse(f, mod, modele='clos', bande=BANDE_AIGUILLAGE,
     trahissent, APRES COUP. Un modele inadapte ne se signale donc pas par une exception :
     il faut le detecter AVANT, en comptant les pics. C'est le critere 0 du § 03.7.
 
-    DEUX AVIS INDEPENDANTS, et c'est voulu :
-      * io_mesures.diagnostiquer_caisse : maxima locaux filtres par PROEMINENCE
-        relative (>= 5 %), ce qui distingue un vrai second pic d'une dentelure de bruit ;
-      * modele_hp.compter_pics : maxima locaux sur la courbe LISSEE par moyenne
-        glissante sur 3 points (la formulation litterale du § 03.7).
-    Le critere d'alerte est le MAXIMUM des deux comptages : en cas de doute, on avertit.
-    Sur le jeu synthetique bass-reflex, le comptage lisse rend 3 (dont un parasite) --
-    d'ou un critere ">= 2" et non "exactement 2".
+    UN SEUL COMPTAGE depuis le 02/12/2026 : la courbe est lissee par moyenne glissante
+    sur environ 1/12 d'octave (fenetre adaptee a la grille), puis
+    io_mesures.diagnostiquer_caisse ne garde que les maxima de PROEMINENCE relative
+    >= 5 %, ce qui distingue un vrai second pic d'une dentelure de bruit. Le critere
+    reste ">= 2" et non "exactement 2".
 
     Retour : dict(n_pics, n_pics_lisses, f_pics, z_pics, f_creux, modele_conseille,
                   n_parametres_conseilles, compatible, message, avertissements).
@@ -601,9 +599,18 @@ def garde_fou_caisse(f, mod, modele='clos', bande=BANDE_AIGUILLAGE,
     m = _bande(f, bande)
     if m.sum() < 5:
         m = np.ones(f.size, bool)                    # bande trop etroite : tout garder
-    diag = IO.diagnostiquer_caisse(f[m], mod[m], proeminence_min=proeminence_min)
-    n_lisse = MH.compter_pics(f, mod, lissage=3, bande=bande)
-    n = max(int(diag['n_pics']), int(n_lisse))
+    # Audit du 02/12/2026 : l'ancien critere prenait le MAXIMUM de deux comptages, dont
+    # un (lissage 3 points) sans seuil de proeminence. Sur une grille fine (export REW,
+    # 48 points par octave) et 1 % de bruit, une courbe a UN pic etait classee
+    # bass-reflex 40 fois sur 40. Desormais : un seul comptage, sur la courbe lissee a
+    # environ 1/12 d'octave QUELLE QUE SOIT la grille, puis filtre par proeminence.
+    fb_, mb_ = f[m], mod[m]
+    pas = np.median(np.diff(np.log2(fb_))) if fb_.size > 2 else 1.0
+    lissage = max(3, int(round((1.0 / 12.0) / max(pas, 1e-9)))) | 1
+    lisse = MH._moyenne_glissante(mb_, lissage)
+    diag = IO.diagnostiquer_caisse(fb_, lisse, proeminence_min=proeminence_min)
+    n_lisse = int(diag['n_pics'])
+    n = int(diag['n_pics'])
 
     if n >= 2:
         conseille, p_conseille = 'bassreflex8', 8

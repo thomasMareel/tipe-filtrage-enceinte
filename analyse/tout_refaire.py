@@ -104,6 +104,9 @@ DESIGN_CATALOGUE = dict(L1=18e-3, C1=150e-6, C2=150e-6, L2=18e-3)
 # Tolerances catalogue, DEMI-LARGEURS de loi rectangulaire (convention GUM gelee
 # § 09.6 : u = a/racine(3)).
 TOL_L = 0.10
+#: Contrainte de charge de l'ampli, DANS la fonction de cout (defaut n 3 de l'audit du
+#: 15/11/2026) : min|Zin| >= 4 ohm, lue VOIE PAR VOIE (D5, option E du 15/11/2026).
+CONTRAINTE_AMPLI = dict(zin_min=F.ZIN_MIN_E800, montage='voie')
 TOL_C = 0.20
 
 
@@ -348,13 +351,21 @@ def etape_3_mesures(jrn):
                                f_min=float(d['f_Hz'].min()), f_max=float(d['f_Hz'].max()),
                                statut=statut, avertissements=avertissements))
 
-    # Le fichier du sub est celui sur lequel tourne le recit. Tant qu'il n'y a
-    # qu'une serie, c'est l'exemple synthetique ; le jour de la phase 1, c'est le
-    # CSV du 18 pouces en caisse qui prendra sa place (meme nom de variable).
-    principal = IO.CHEMIN_EXEMPLE if os.path.isfile(IO.CHEMIN_EXEMPLE) else \
-        os.path.join(DOSSIER_MESURES, fichiers[0])
+    # Le fichier du sub est celui sur lequel tourne le recit : la serie REELLE du
+    # grave la plus recente s'il y en a une, l'exemple synthetique sinon (regle
+    # ecrite dans io_mesures.choisir_serie_principale ; jusqu'au 02/12/2026 la
+    # chaine prenait toujours l'exemple synthetique, meme avec une mesure a cote).
+    principal, motif = IO.choisir_serie_principale(DOSSIER_MESURES)
     jrn('')
     jrn('serie retenue pour le recit : %s' % os.path.basename(principal))
+    jrn('  motif : %s' % motif)
+    autres = [e['fichier'] for e in inventaire
+              if e['fichier'] != os.path.basename(principal)
+              and 'SYNTH' not in str(e['statut']).upper()]
+    if autres:
+        jrn('  ATTENTION : serie(s) reelle(s) NON exploitee(s) par la chaine : %s'
+            % ', '.join(autres))
+        jrn('  (la charge medium de l acte 3 est encore le modele MED_TYP, pas une mesure)')
     return dict(inventaire=inventaire, principal=principal,
                 sha256_principal=TS.empreinte(principal))
 
@@ -376,8 +387,8 @@ def etape_4_porte_8ohm(jrn):
     d'une voie a l'autre, ce n'est pas un bug mais une propriete de la grille."
     """
     jrn.titre('4/8', 'Porte de validation 8 ohm resistif -- les DEUX cibles (D2)')
-    jrn('D2 (cible de sommation) est VOLONTAIREMENT reportee : la cible est un')
-    jrn('parametre du code. La porte est donc jouee sur butterworth ET sur lr2.')
+    jrn('D2 (cible de sommation) : Butterworth 2 retenu par Thomas le 15/11/2026 (non')
+    jrn('signe). La cible reste un parametre du code : porte jouee sur butterworth ET lr2.')
     jrn('')
     tampon = io.StringIO()
     sortie_reelle, sys.stdout = sys.stdout, tampon
@@ -428,6 +439,13 @@ def etape_5_ajustement(jrn, mesures, rapide):
               if isinstance(v, dict) and v.get('ok') is False]
     if echecs:
         jrn('criteres de validation en echec : %s' % ', '.join(echecs))
+        jrn('  !!! L AJUSTEMENT N EST PAS VALIDE. La chaine continue pour que le journal')
+        jrn('  !!! soit complet, mais NI les parametres NI le design qui en decoule ne')
+        jrn('  !!! sont citables tant que ces criteres echouent (audit du 02/12/2026 :')
+        jrn('  !!! un modele inadequat converge sans erreur ; il ne se voit qu ici).')
+    alerte = resultat.get('alerte_moteur')
+    if alerte:
+        jrn('alerte du moteur d ajustement : %s' % alerte)
     resultat['provenance']['graine'] = GRAINE
     TS.ecrire_parametres_ts(resultat, JSON_TS)
     jrn('ecrit : %s' % JSON_TS)
@@ -468,8 +486,8 @@ def etape_6_optimisation(jrn, criteres, fit, rapide):
     # Constat du 2026-09-16 : deux pavillons d'ultra-aigu sont cables EN PARALLELE
     # du bloc medium. Hors perimetre ACOUSTIQUE (rien a 100 Hz), DANS le perimetre
     # ELECTRIQUE (c'est ce que le passe-haut entraine). Le Zm ci-dessus les ignore
-    # encore -- il le faut bien, on ne sait pas s'il y a un condensateur en serie
-    # avec eux -- mais taire l'enjeu serait pire que le chiffrer : on le chiffre.
+    # encore (le condensateur en serie est PRESENT, constat du 16/09/2026 ; sa valeur
+    # reste a mesurer) -- mais taire l'enjeu serait pire que le chiffrer : on le chiffre.
     th_med = [MH.MED_UNITAIRE_TYP[c] for c in ('Re', 'Le', 'Res', 'fs', 'Qms')]
     ea = MH.effet_branche_aigu(th_med, f_ref=100.0, R_aigu=8.0, C_aigu=6.8e-6,
                                n_aigu=2)
@@ -481,9 +499,9 @@ def etape_6_optimisation(jrn, criteres, fit, rapide):
         'condensateur' % (ea['module_avec_condensateur'], ea['ecart_avec_pct']))
     jrn('                %.2f ohm (%+.0f %%), sous le minimum de 4 ohm du E-800.'
         % (ea['module_sans_condensateur'], ea['ecart_sans_pct']))
-    jrn('                [[a verifier]] : y a-t-il ce condensateur ? La mesure de')
-    jrn('                phase 1 se fait pavillons CONNECTES dans les deux cas.')
-    jrn('bande du critere : %.4g-%.4g Hz, %d points ; cible = %s (D2 non gelee)'
+    jrn('                Le condensateur est PRESENT (constat du 16/09/2026), sa valeur')
+    jrn('                reste a mesurer. La mesure de phase 1 se fait pavillons CONNECTES.')
+    jrn('bande du critere : %.4g-%.4g Hz, %d points ; cible = %s (D2 : retenue le 15/11/2026)'
         % (f[0], f[-1], f.size, cible_nom))
     jrn('rapport max/min de |Z| du grave sur la bande : %.2f'
         % (np.abs(Zs).max() / np.abs(Zs).min()))
@@ -515,7 +533,7 @@ def etape_6_optimisation(jrn, criteres, fit, rapide):
     for nom_v, modele_dcr in variantes_dcr.items():
         t0 = time.time()
         r_v = O.enumere_e12(f, Zs, Zm, cible_nom=cible_nom, w=w, dcr=modele_dcr,
-                            bavard=False)
+                            bavard=False, **CONTRAINTE_AMPLI)
         r_v['duree_s'] = time.time() - t0
         r_v['dcr'] = modele_dcr
         resultats_dcr[nom_v] = r_v
@@ -530,7 +548,11 @@ def etape_6_optimisation(jrn, criteres, fit, rapide):
     dcr = resultat['dcr']
     duree = resultat['duree_s']
     design = O.design_de(resultat)
-    kw_cout = dict(cible_nom=cible_nom, w=w, dcr=dcr)
+    kw_cout = dict(cible_nom=cible_nom, w=w, dcr=dcr, **CONTRAINTE_AMPLI)
+    jrn('contrainte de charge dans J : min|Zin| >= %g ohm, montage %r (D5, option E du'
+        % (CONTRAINTE_AMPLI['zin_min'], CONTRAINTE_AMPLI['montage']))
+    jrn('  15/11/2026 : un canal du E-800 par filtre). Avant le 02/12/2026 l enumeration')
+    jrn('  tournait SANS cette contrainte : elle n etait verifiee qu apres coup.')
 
     # L'ecart entre les deux variantes EST le resultat du couplage : on le chiffre.
     ideal = resultats_dcr['selfs ideales (r = 0)']
@@ -557,6 +579,27 @@ def etape_6_optimisation(jrn, criteres, fit, rapide):
     jrn('CATALOGUE : ' + O.resume_design(DESIGN_CATALOGUE, f, Zs, Zm, **kw_cout))
     termes_opt = O.termes_du_design(design, f, Zs, Zm, **kw_cout)
     termes_cat = O.termes_du_design(DESIGN_CATALOGUE, f, Zs, Zm, **kw_cout)
+
+    # --- f_c AU SENS DU § 04.1 : le croisement des deux voies ---------------------
+    # Defaut n 2 de l'audit du 15/11/2026 : la definition officielle de f_c etait
+    # ecrite partout et calculee nulle part dans la chaine. Les sensibilites
+    # acoustiques G_sub et G_med ne sont pas mesurees : elles valent 1 ici, et ce
+    # croisement est donc ELECTRIQUE -- a refaire avec les sensibilites de la phase 1.
+    fc_croisement = {}
+    for nom, d in (('optimise', design), ('catalogue', DESIGN_CATALOGUE)):
+        H1 = F.H_pb(f, d['L1'], d['C1'], Zs, r=float(dcr(d['L1'])))
+        H2 = F.H_ph(f, d['C2'], d['L2'], Zm, r=float(dcr(d['L2'])))
+        try:
+            fc = float(F.frequence_croisement(f, H1, H2))
+        except Exception as exc:                    # pas de croisement unique dans la bande
+            fc = float('nan')
+            jrn('f_c (croisement) %-9s : INDETERMINEE (%s)' % (nom, exc))
+        else:
+            jrn('f_c (croisement des deux voies, § 04.1) %-9s : %.1f Hz, soit %+.1f %% '
+                'de la cible 100 Hz' % (nom, fc, fc - 100.0))
+        fc_croisement[nom] = fc
+    jrn('  (croisement ELECTRIQUE : G_sub = G_med = 1 tant que les sensibilites en champ')
+    jrn('   proche ne sont pas mesurees ; la somme acoustique reelle en depend.)')
 
     ok_bord, avertissements = O.verifier_optimum_interieur(resultat)
     jrn('')
@@ -668,14 +711,14 @@ def etape_6_optimisation(jrn, criteres, fit, rapide):
     # recit reste CIBLE_DEFAUT, seul le tableau comparatif s'ajoute. Cout : deux
     # enumerations de quelques secondes.
     jrn('')
-    jrn('COMPARAISON DES TROIS CIBLES (D2 NON GELEE -- aucune n est choisie)')
+    jrn('COMPARAISON DES TROIS CIBLES (D2 : butterworth retenue le 15/11/2026, non signee)')
     comparaison_cibles = OrderedDict()
     for nom_cible in F.CIBLES:
         if nom_cible == cible_nom:
             r_c = resultat
         else:
             r_c = O.enumere_e12(f, Zs, Zm, cible_nom=nom_cible, w=w, dcr=dcr,
-                                bavard=False)
+                                bavard=False, **CONTRAINTE_AMPLI)
         d_c = O.design_de(r_c)
         pole = F.pole_et_q(d_c['L1'], d_c['C1'], R=F.R_NOM,
                            r=float(dcr(d_c['L1'])))[0]
@@ -772,6 +815,7 @@ def etape_6_optimisation(jrn, criteres, fit, rapide):
             ('classement', plateau['classement'][:5]),
         ])),
         ('contraintes', contraintes),
+        ('fc_croisement_electrique_Hz', fc_croisement),
         ('energie', OrderedDict([
             ('_lisez_moi',
              'Satellite SOBRIETE (§ 06). w_W = 0 : ces watts n entrent PAS dans J, '
@@ -861,8 +905,11 @@ def etape_7_incertitudes(jrn, optimum, fit, rapide):
         % (100 * gum))
     jrn('  Monte-Carlo uniforme, memes tolerances               : %.2f %%'
         % (100 * mc_unif))
-    jrn('  borne au pire cas (demi-largeurs en quadrature)      : %.2f %%'
+    jrn('  demi-largeurs en quadrature (ni borne ni u-type)     : %.2f %%'
         % (100 * pire))
+    _haut, _bas = N.pire_cas_f0(a, a)
+    jrn('  borne au pire cas (L et C du meme cote)              : %+.2f %% / %+.2f %%'
+        % (100 * _haut, 100 * _bas))
     jrn('  meme lot (rho = +1), reponse toute prete au jury     : %.2f %%'
         % (100 * meme_lot))
     jrn('  formule du RC 1er ordre (INTERDITE, v1)              : %.2f %% -- elle'
@@ -926,7 +973,9 @@ def etape_7_incertitudes(jrn, optimum, fit, rapide):
             ('tolerances_demi_largeur', a),
             ('u_f0_relative_GUM', float(gum)),
             ('u_f0_relative_mc_uniforme', float(mc_unif)),
-            ('u_f0_relative_borne_pire_cas', float(pire)),
+            ('u_f0_relative_quadrature_demi_largeurs', float(pire)),
+            ('f0_pire_cas_relatif_haut', float(_haut)),
+            ('f0_pire_cas_relatif_bas', float(_bas)),
             ('u_f0_relative_meme_lot_rho1', float(meme_lot)),
         ])),
         ('f0_nominal_Hz', float(f0_nom)),
@@ -1141,7 +1190,7 @@ def principal(arguments=None):
            ('' if c_cat.get('ok', True)
             else ' -- DISQUALIFIE (min|Zin| %.2f ohm < %.0f)'
                  % (c_cat.get('Zin_min', float('nan')), F.ZIN_MIN_E800))))
-    jrn('                   cibles (D2 ouverte) : %s'
+    jrn('                   cibles (D2 : butterworth retenue le 15/11, non signee) : %s'
         % ' | '.join('%s J = %.3f' % (k, v['J'])
                      for k, v in opt['comparaison_cibles'].items()))
     if not opt.get('optimum_interieur', True):

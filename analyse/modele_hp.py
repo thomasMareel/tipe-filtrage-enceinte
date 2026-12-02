@@ -948,7 +948,7 @@ def extrema_locaux(f, Z, lissage=3, bande=None):
                 f_creux=f[i_b], mod_creux=mod[i_b])
 
 
-def compter_pics(f, Z, lissage=3, bande=(10.0, 100.0)):
+def compter_pics(f, Z, lissage=3, bande=(10.0, 200.0)):
     """Nombre de maxima locaux de |Z| dans la bande (critere d'aiguillage § 03.7).
 
     Un seul maximum -> caisse close (modele a 5 parametres). Deux ou plus ->
@@ -959,7 +959,7 @@ def compter_pics(f, Z, lissage=3, bande=(10.0, 100.0)):
     return int(extrema_locaux(f, Z, lissage=lissage, bande=bande)['f_pics'].size)
 
 
-def diagnostic_caisse(f, Z, lissage=3, bande=(10.0, 100.0), bavard=True):
+def diagnostic_caisse(f, Z, lissage=3, bande=(10.0, 200.0), bavard=True):
     """Aiguillage clos / bass-reflex AVANT tout ajustement, et son avertissement.
 
     Pourquoi cette fonction existe, et pourquoi elle crie (§ 03.4, test D) :
