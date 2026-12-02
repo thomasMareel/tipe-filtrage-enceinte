@@ -7,7 +7,7 @@ metadata:
 ---
 
 - **Thomas Mareel**, étudiant en classe prépa : PTSI en 2025-2026, en 2e année
-  depuis la rentrée 2026 (filière PT ou PSI **à confirmer**, décision D9). TIPE
+  depuis la rentrée 2026, en **PT** (confirmé le 15/11/2026, D9), TIPE **individuel**. TIPE
   session 2027, thème national « Sobriété, efficacité, optimisation ».
 - Passionné de son et d'électronique DIY : il a **construit lui-même** son
   enceinte (composition : `CLAUDE.md` § Sujet), la fait fonctionner avec un

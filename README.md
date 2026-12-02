@@ -35,7 +35,13 @@ fidélité de la sommation au raccord, pertes, consommation, coût, matière,
 robustesse au niveau d'écoute. Le travail est centré sur l'**électrique** et
 l'**expérimental** ; l'acoustique sert de confrontation au réel.
 
-## Deux livrables
+> **Où en est le projet ?** Une seule page le dit : [`ETAT.md`](ETAT.md) (état,
+> calendrier recalé, prochaines actions). L'historique daté est dans
+> [`JOURNAL.md`](JOURNAL.md) ; l'audit complet du 2 décembre 2026 dans
+> [`audit/AUDIT-2026-12-02.md`](audit/AUDIT-2026-12-02.md). Au 2 décembre 2026,
+> **aucune mesure n'a encore été faite** et les critères ne sont pas encore signés.
+
+## Les supports
 
 | Fichier | Public | Durée | État |
 |---|---|---|---|
@@ -52,7 +58,12 @@ papier. Le support officiel est un **PDF 4/3 paysage de
 le HTML reveal.js reste un outil de travail et ne sera pas utilisé en salle.
 Les deux présentations sont au gabarit 4/3 (1024×768) depuis la refonte v2.
 
-`index.html` est une page d'accueil qui pointe vers les deux. Identité visuelle
+S'y ajoute `presentation-projet.html` (présentation du projet aux professeurs du
+18/11/2026, 8 min ; PDF et texte dans `oral/`). Les deux présentations ci-dessus
+sont des **maquettes sur données synthétiques** : elles seront reprises quand les
+mesures existeront.
+
+`index.html` est une page d'accueil qui pointe vers ces supports. Identité visuelle
 **« Blueprint »** (`css/blueprint.css`) ; variante claire pour l'impression
 (`css/blueprint-light.css`). Les visuels sont des **schémas SVG** (dont les courbes de
 Bode et d'impédance **calculées**) : en v2, les figures sont produites par
@@ -61,15 +72,22 @@ l'héritage v1. Tout fonctionne **hors-ligne** :
 reveal.js, MathJax (SVG) et les polices sont hébergés dans `libs/`. Les **PDF
 vectoriels** (sombre) et **PDF clairs** (impression) du dépôt ont été régénérés
 le **23/09/2026** : présentation finale 50 pages, **1,80 Mo** pour 5 Mo
-autorisés ; pré-soutenance 10 pages, 0,51 Mo (`EXPORT-PDF.md`). Le PDF du
-livret, `protocole/PROTOCOLE-EXPERIENCES.pdf` (90 pages A4, 1,80 Mo), porte le
-câblage arbitré du jig et la mention « Relu le 23 septembre 2026 » : c'est lui
-qu'on imprime.
+autorisés ; pré-soutenance 10 pages, 0,51 Mo (`EXPORT-PDF.md`) — ils sont en
+retard sur le HTML depuis le 30/09/2026. Le PDF du livret,
+`protocole/PROTOCOLE-EXPERIENCES.pdf` (A4), a été **régénéré le 02/12/2026** : il
+porte le câblage arbitré du jig ; **seuls ses groupes A et B s'exécutent en
+l'état** (les groupes C et D portent un bandeau d'avertissement).
 
 ## Structure des dossiers
 
 ```
 TIPE/
+├── ETAT.md                    OÙ ON EN EST : état, calendrier recalé, prochaines actions
+├── JOURNAL.md                 Historique daté (matière du DOT)
+├── audit/                     Audit complet du 02/12/2026
+├── fiches/                    Fiches de route par étape (2 pages A4, HTML + PDF)
+├── oral/                      Présentation du projet du 18/11/2026 : PDF, texte dit
+├── presentation-projet.html   Présentation du projet aux professeurs (8 min)
 ├── index.html                 Page d'accueil (liens présentations + PDF + docs)
 ├── pre-soutenance.html        Pré-soutenance ~5 min (v2 ; la v1 a été présentée en juin 2026)
 ├── presentation-finale.html   Présentation finale (oral 15 min + 15 min) + annexes (v2)
@@ -82,9 +100,9 @@ TIPE/
 ├── assets/                    Photos de l'enceinte, schémas, courbes de mesure
 ├── analyse/                   Code Python d'analyse (lecture des mesures →
 │                              identification Thiele-Small → optimisation sur
-│                              séries E12 → figures) : 19 407 lignes dont 4 253
-│                              de tests, 171 tests au vert ; voir
-│                              analyse/LISEZMOI.md
+│                              séries E12 → figures) : environ 20 000 lignes dont
+│                              4 500 de tests, 187 tests au vert (02/12/2026) ;
+│                              voir analyse/LISEZMOI.md
 ├── protocole/                 Livret de manipulations (PROTOCOLE-EXPERIENCES.html
 │                              et son PDF A4 à imprimer, relus le 23/09/2026)
 ├── archive-v1/                Instantané complet du sujet v1 (gelé, autonome)

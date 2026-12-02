@@ -504,3 +504,13 @@ sans copie temporaire ni `blueprint-light.css` à ajouter, vers `oral/presentati
 - **Le poids** monte à 2,3 Mo (photos, fond dégradé, ombres) : sans enjeu pour cette
   présentation, mais à surveiller si ce style passe un jour sur le PDF du concours (5 Mo).
 
+---
+
+## Note du 2 décembre 2026 — PDF du livret régénéré hors du poste Windows
+
+Le livret (`protocole/protocole.css`) demande les polices « Segoe UI » et
+« Consolas », présentes sous Windows seulement. Régénéré le 02/12/2026 depuis une
+machine Linux (impression Chrome en A4, fonds compris, puis `_alleger_pdf.py`), le
+PDF sort en **Inter** et **DejaVu Sans Mono** : le texte est identique et lisible,
+mais plus large — **91 pages au lieu de 90**, 1,72 Mo. Rien à corriger ; pour
+retrouver la mise en page d'origine, réexporter depuis le poste Windows.

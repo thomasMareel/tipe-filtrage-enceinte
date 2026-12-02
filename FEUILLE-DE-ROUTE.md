@@ -4,6 +4,15 @@
 > charge réelle Z(f) des haut-parleurs**. La v1 (« passif ou actif ? ») est gelée
 > dans `archive-v1/` et survit ici comme référentiel de comparaison.
 
+> **BANDEAU DU 2 DÉCEMBRE 2026.** Les **phases, leurs portes et leurs livrables**
+> décrits ici restent la référence. Les **dates des phases, elles, sont périmées** :
+> ce document plaçait la mesure de Z(f) en septembre-octobre, et au 2 décembre rien
+> n'est commandé ni mesuré. **Le calendrier recalé et l'état courant sont dans
+> `ETAT.md`** (source unique). Les dates SCEI du tableau en fin de document sont
+> désormais les dates **officielles** (Attendus 2026-2027). Le satellite
+> « croisement énergétique » et le critère « coût système » sont **à reprendre**
+> depuis le montage voie par voie (D5, option E) : `audit/AUDIT-2026-12-02.md`.
+
 ## Problématique
 
 > « Comment concevoir le filtre de raccord à 100 Hz d'une enceinte deux voies
@@ -127,7 +136,7 @@ premières mesures comparatives** — c'est ce qui rend la conclusion honnête.
 - [ ] Geler les critères ci-dessus + les 2 niveaux d'écoute (décision étudiant),
       **consignés et datés dans `DECISIONS-PHASE-0.md`**.
 - [x] Trancher la **cible de sommation** (plate / Butterworth) — **Butterworth 2,
-      15/11/2026** (D2) ; restent le motif et la signature dans le registre.
+      15/11/2026** (D2), motif écrit ; reste la signature dans le registre.
 - [ ] Geler **$r_{max}$ de la self** (fenêtre praticable 1,5 à 2 Ω, cf.
       REFERENCE-TECHNIQUE.md § 05.8) : c'est ce choix, et non le budget, qui
       fixe le coût du cuivre. — **Provisoire au 15/11/2026** : 1,5 Ω, 3 A/mm²,
@@ -148,10 +157,9 @@ premières mesures comparatives** — c'est ce qui rend la conclusion honnête.
       convention **demi-puissance (−3,0103 dB, celle de REW)**, ou 99,82 et
       93,99 Hz au seuil littéral −3,000 dB — deux **conventions**, pas un
       arrondi fautif. Toujours citer la convention avec le nombre.
-- [ ] **Harmoniser l'écriture de f_c dans tous les documents** (slides v1 et
-      supports compris) : une seule définition affichée, les repères annoncés
-      comme tels, avec leur convention. La décision est prise, la mise en
-      cohérence reste à faire.
+- [ ] **Signer D1** : la définition est appliquée dans les documents (v2), mais
+      le gel n'est pas signé, et **le code ne calcule pas encore ce croisement**
+      (audit du 02/12/2026).
 - [x] **Professeur encadrant désigné : M. Chevalier, accord explicite obtenu le
       16/09/2026** (D10 de `DECISIONS-PHASE-0.md`). Sans encadrant déclaré à
       l'étape 1 (mi-janvier 2027) et sans sa validation (mi-juin 2027), la note
@@ -202,10 +210,10 @@ Tout le sujet repose sur la capacité à mesurer Z(f) proprement. On ne passe pa
   l'étalonnage open (30 à 76 dB d'écart entre voies). La **10 Ω** n'est donc
   plus une résistance de mesure : c'est le dipôle de validation de cette chaîne
   (manips A2 et A5 du livret) et le recoupement de la chaîne GBF + oscillo.
-  **Le livret HTML (`protocole/PROTOCOLE-EXPERIENCES.html`, relu le 23/09/2026)
-  est conforme ; son PDF, antérieur, ne l'est pas : ne pas imprimer
-  `protocole/PROTOCOLE-EXPERIENCES.pdf` tant qu'il ne porte pas la mention
-  « Relu le 23 septembre 2026 »** (il décrit encore l'ancien câblage).
+  **Le livret (`protocole/PROTOCOLE-EXPERIENCES.html` et son PDF, régénéré le
+  02/12/2026) est conforme pour les groupes A et B** ; ses groupes C et D sont
+  antérieurs aux décisions du 15/11/2026 et portent un bandeau « ne pas exécuter
+  en l'état ».
 - **Étalonnage sur composants CONNUS d'abord** : une résistance de puissance
   (courbe plate attendue), un condensateur connu (\|Z\| = 1/ωC, phase −90°).
   → incertitudes de la chaîne chiffrées.
@@ -295,10 +303,11 @@ recoupement A7 ne pourrait plus détecter une erreur sur cette résistance ;
 possible** (dipôle de validation, résistance connue de A5 et configuration B du
 recoupement ; elle n'est plus résistance de mesure) ; *facultatif* : une 33 Ω
 à 1 % (repli du livret, A1) ; les fiches du jig (XLR mâle, deux jacks 6,35
-TRS), condensateurs étalons 100 µF et 10 µF MKP, pinces/câbles, résistance de
-puissance 8 Ω si absente au lycée, **une résistance de ballast 10 Ω / 5 W**
-(mesures quatre fils, distincte de la 10 Ω de précision), wattmètre de prise
-(~20 €). Liste détaillée : `PARCOURS.md`, action `1-B4`.
+TRS), condensateurs étalons **100 µF électrolytique** et **10 µF film MKP**,
+pinces/câbles. **Ne sont pas à acheter** (état du 15/11/2026) : le wattmètre de
+prise (déjà à Thomas), la résistance de puissance 8 Ω et le ballast 10 Ω / 5 W
+(prêtés par le lycée). Liste détaillée, qui fait foi : `PARCOURS.md`, action
+`1-B4` ; résumé : `fiches/etape-1-mesurer-z.pdf`.
 
 ### Phase 2 — Problème inverse : identification Thiele-Small (nov. 2026)
 
@@ -389,7 +398,7 @@ y a un bug — ne rien acheter avant ce test.
 > 2. **Aucune décision de phase 0 ne doit plus glisser.** Chaque semaine de
 >    retard sur le gel des critères et de la cible de sommation se reporte
 >    intégralement sur cette marge, et la date de clôture SCEI, elle, ne bouge
->    pas (5-6 février, stable depuis des années).
+>    pas (**4 février 2027 à 14 h**, date officielle).
 
 ### Phase 4 — Fabrication et validation expérimentale (déc. 2026 – fév. 2027)
 
@@ -437,8 +446,9 @@ y a un bug — ne rien acheter avant ce test.
 à ±5 % avant de passer à l'acoustique — la prédiction étant faite avec les
 valeurs **mesurées** de L et C, pas avec les valeurs nominales. Avec des
 composants à ±10 %, un filtre LC a en effet
-$u(f_0)/f_0 = \tfrac12\sqrt{(u_L/L)^2 + (u_C/C)^2}$, soit **7,1 % en borne au
-pire cas et 4,1 % en incertitude-type** (loi rectangulaire, GUM) — **toujours
+$u(f_0)/f_0 = \tfrac12\sqrt{(u_L/L)^2 + (u_C/C)^2}$, soit **4,1 % en incertitude-type** (loi rectangulaire, GUM) et **+11,1 % /
+−9,1 % en borne au pire cas** (≈ ±10 % ; le « 7,1 % » écrit ici jusqu'au
+02/12/2026 était une somme quadratique, pas une borne) — **toujours
 écrire le couple, jamais un nombre seul** : la borne au pire cas dépasse la
 porte à ±5 %, l'incertitude-type non. Conclusion inchangée : la porte n'est
 tenable que si L et C sont mesurés d'abord.
@@ -477,9 +487,9 @@ proche ; égalisation des niveaux entre voies ; petites amplitudes d'abord.
   (`PARCOURS.md` 1-A3).
 
 > **Attention au calendrier** : le MCOT ne se saisit **pas** en phase 5 mais à
-> l'**étape 1 SCEI, mi-janvier → début février 2027** (dates 2027
-> [[à vérifier]] à la parution des Attendus 2026-2027 sur
-> scei-concours.fr/tipe.html ; clôtures historiquement stables au 5-6 février).
+> l'**étape 1 SCEI, du 14 janvier 9 h au 4 février 2027 14 h** (dates officielles
+> des Attendus 2026-2027, lues le 02/12/2026 ; le SCEI les dit encore
+> « susceptibles de changer »).
 > Son **texte doit donc être rédigé dès la phase 3 (nov.–déc. 2026)**, avant
 > les mesures acoustiques. Les oraux commencent **fin juin 2027** et le PDF est
 > dû **début juin** : la phase 5 doit être bouclée **fin mai**, pas « en juin ».
@@ -494,17 +504,18 @@ proche ; égalisation des niveaux entre voies ; petites amplitudes d'abord.
 | Nov.–déc. 2026 | 3 — Optimisation | Design validé par le sanity check 8 Ω |
 | Déc. 2026 – févr. 2027 | 4 — Fabrication/mesures | Courbes finales, tableau brut |
 | Déc. 2026 – janv. 2027 | 3-4 (en parallèle) | **Rédaction du MCOT** (biblio 650 mots, problématique, objectifs) |
-| **Mi-janv. → début févr. 2027** | — | **ÉTAPE 1 SCEI** : titre, encadrant, ancrage, motivation, MCOT |
+| **14 janv. 9 h → 4 févr. 2027 14 h** | — | **ÉTAPE 1 SCEI** : titre, encadrant, ancrage, motivation, MCOT |
 | Févr. – **mai** 2027 | 5 — Analyse/supports | Slides v2 **en 4/3**, DOT, listings imprimés, répétitions ; clôture fin mai |
-| **Début juin 2027** | — | **ÉTAPE 2 SCEI** : téléversement du PDF + DOT ; puis **ÉTAPE 3** : validation par l'encadrant (~mi-juin) |
+| **24 févr. 9 h → 8 juin 2027 14 h** | — | **ÉTAPE 2 SCEI** : téléversement du PDF + DOT |
+| **10 juin 9 h → 18 juin 2027 14 h** | — | **ÉTAPE 3 SCEI** : validation par l'encadrant |
 | Fin juin – juillet 2027 | — | Oraux (15 min d'exposé + 15 min d'entretien) |
 
-> Dates 2027 **[[à vérifier]]** : elles sont extrapolées des sessions 2025 et
-> 2026 et ne seront fermes qu'à la parution des Attendus 2026-2027 sur
-> <https://www.scei-concours.fr/tipe.html>. Les **clôtures** sont stables depuis
-> des années (étape 1 : 5-6 févr. ; étape 2 : 9-10 juin ; étape 3 : ~19 juin) ;
-> les **ouvertures** le sont moins (celle de l'étape 2 a avancé de 37 jours
-> entre 2020 et 2026). Tenir l'extrapolation pour robuste à ±2 semaines.
+> **Dates SCEI 2027 : officielles**, lues le 02/12/2026 dans les *Attendus
+> pédagogiques TIPE 2026-2027* (mise à jour du 11 juillet 2026,
+> <https://www.scei-concours.fr/pdf/TIPE_2027_Attendus_Pedagogiques_final.pdf>).
+> Le document précise qu'elles sont « en cours de validation et susceptibles de
+> changer » : les revérifier début janvier. **Les lignes de phases de ce tableau
+> (août 2026 – févr. 2027) sont périmées** : calendrier recalé dans `ETAT.md`.
 
 ## Par où commencer (réponse courte)
 
@@ -537,7 +548,7 @@ monter le jig.
   **212 € à $r_{max} = 1\ \Omega$ ; 116 € à 1,5 Ω ; 75 € à 2 Ω ; 41 € à 3 Ω.**
   La fenêtre praticable étant $r_{max} \approx 1{,}5$ à 2 Ω, **compter 75 à
   116 € de cuivre par filtre**, à doubler pour les deux filtres — sauf à
-  exploiter les **prises intermédiaires** (§ 05.10 : une seule bobine par voie,
+  exploiter les **prises intermédiaires** (§ 05.12 : une seule bobine par voie,
   avec prise, fournit la valeur catalogue *et* la valeur optimisée ; cuivre,
   prix et temps de bobinage divisés par deux, et comparaison sur le **même objet
   physique**, donc sans biais de fabrication). **Le budget ne se fixe donc pas

@@ -5,6 +5,20 @@
 > signé par Thomas. Tant qu'une décision y porte `[[à remplir]]`, elle n'est pas
 > prise — et la porte de validation de la phase 0 reste fermée.
 
+> **Note de l'audit du 02/12/2026.** (1) **Aucune décision de ce registre n'est
+> signée** : D2, l'option E de D5, D6 et D9 sont *tranchées* ou *provisoires*, pas
+> *gelées* au sens de la règle ci-dessous ; les signer coûte quelques minutes.
+> (2) Les dates SCEI sont désormais **officielles** : étape 1 du **14 janvier 9 h au
+> 4 février 2027 14 h** (là où ce document écrit « mi-janvier »). (3) **Deux
+> contradictions internes restent à arbitrer par Thomas** : la borne de niveau fort
+> « ≈ 41 V eff » issue de D6 dépasse le plafond de 20 V eff du livret (à 41 V, un
+> condensateur en dérivation verrait jusqu'à ≈ 320 V crête, au-dessus des 250 V DC
+> exigés) ; et le repli « condensateurs électrolytiques bipolaires » (≈ 32 V AC) est
+> incompatible avec cette même règle des 250 V, sauf au niveau faible. (4) Le
+> critère n° 6 « coût système », le critère n° 8 « robustesse » et le satellite
+> énergie sont **à reprendre** depuis le montage voie par voie. Détail et calculs :
+> `audit/AUDIT-2026-12-02.md`.
+
 ## La règle du jeu
 
 1. **Une décision inscrite ici est gelée.** À partir de sa date de signature,
@@ -133,8 +147,10 @@ aucun n'est « la définition retenue ».
 
 **Rappel d'incertitude à écrire par couple, jamais en nombre seul** (§ 04.9) :
 $u(f_0)/f_0 = \tfrac12\sqrt{(u_L/L)^2 + (u_C/C)^2}$, soit pour $L$ et $C$ à
-±10 % : **7,1 % en borne au pire cas** et **4,1 % en incertitude-type** (loi
-rectangulaire, convention GUM — c'est celle qui se compare au Monte-Carlo).
+±10 % : **4,1 % en incertitude-type** (loi rectangulaire, convention GUM — c'est
+celle qui se compare au Monte-Carlo) et **+11,1 % / −9,1 % en borne au pire cas**
+(≈ ±10 % au premier ordre). *Corrigé le 02/12/2026 : le « 7,1 % en borne au pire
+cas » écrit ici était la somme quadratique des demi-largeurs, pas une borne.*
 
 > **État au 30/09/2026** : la recommandation (option D, demi-puissance) est **déjà
 > appliquée** dans `REFERENCE-TECHNIQUE.md` § 04.1, § 07.0 et § 08.5, dans
@@ -411,7 +427,7 @@ $\alpha = 1$, pic d'impédance dans la bande) :
 Autrement dit : le critère n° 2 bouge de **quelques pour cent** là où le critère
 n° 1 bouge de **plusieurs décibels**. **L'effet étudié vit dans le critère
 n° 1.** Et le résultat est encore plus net en incertitude (§ 04.9) : sur $f_c$,
-la charge (+6,5 %) et les tolérances de composants (7,1 %) pèsent **du même
+la charge (+6,5 %) et les tolérances de composants (4,1 % en incertitude-type, ±10 % en borne) pèsent **du même
 ordre** — il est donc **faux** de dire que $Z(f)$ domine sur ce critère-là. Sur
 la forme, en revanche, l'écart RMS passe de 0,46 dB (8 Ω) à 4,29 dB (charge
 typique), soit +3,8 dB, quand *toutes* les sources d'incertitude réunies ne le
@@ -734,7 +750,7 @@ métrologique** ($N$, $\ell$, $m$, $r$ tous connus et mesurables), (c) la
 > sur 8 Ω). La borne porte sur la valeur **efficace** du signal, celle qui échauffe le
 > fil, et non sur ses crêtes.
 >
-> **La prise intermédiaire, en pratique** (§ 05.10). Une seule bobine par voie fournit
+> **La prise intermédiaire, en pratique** (§ 05.12). Une seule bobine par voie fournit
 > à la fois la valeur du filtre catalogue et celle du filtre optimisé : moitié moins
 > de cuivre et de bobinage, et une comparaison faite **sur le même objet physique**.
 > Trois conséquences :
@@ -1037,7 +1053,7 @@ soit **200 à 400** mots.
 >
 > **Reste ouvert** : **positionnement 1 : [[à remplir]]** · **2 : [[à remplir]]** ·
 > **3 : [[à remplir]]** · **titre retenu : [[à remplir]]** — avant l'étape 1 SCEI
-> (mi-janvier 2027) — signé : `[[TM]]`
+> (du 14 janvier au 4 février 2027 14 h) — signé : `[[TM]]`
 
 ---
 
@@ -1114,7 +1130,7 @@ source est une **interprétation prudente**, pas une exigence.
       (illustrations Butterworth) est **levée**, dans un sens ou dans l'autre ;
       le *sanity check* de la phase 3 vise la bonne cible. — **Butterworth 2,
       15/11/2026** : la feuille de route est amendée, le *sanity check* vise
-      18 mH / 150 µF ; restent le motif et la signature de Thomas.
+      18 mH / 150 µF ; le motif est écrit (15/11/2026), reste la signature de Thomas.
 - [ ] **D3** — Deux niveaux d'écoute gelés (tension aux bornes du HP, puissance
       correspondante, durée de conditionnement) ; tenue en tension des
       condensateurs vérifiée pour ces niveaux ; protections auditives présentes.
@@ -1157,9 +1173,9 @@ source est une **interprétation prudente**, pas une exigence.
       **une 10 Ω, à 0,1 % si possible** — dipôle de validation, résistance
       connue de A5 et configuration B du recoupement, **pas** résistance de
       mesure —, *facultatif* une 33 Ω à 1 % (repli du livret, A1), fiches du
-      jig (XLR mâle, deux jacks 6,35 TRS), **condensateurs étalons 100 µF et
-      10 µF MKP**, pinces et câbles, résistance de puissance 8 Ω (si absente
-      au lycée), wattmètre de prise. Détail : `PARCOURS.md`, action `1-B4`.
+      jig (XLR mâle, deux jacks 6,35 TRS), **condensateurs étalons 100 µF
+      (électrolytique) et 10 µF (film MKP)**, pinces et câbles. Détail, qui fait
+      foi : `PARCOURS.md`, action `1-B4`.
       **Au 15/11/2026** : le wattmètre est déjà en possession de Thomas, le lycée
       prête la résistance de puissance 8 Ω et le ballast 10 Ω / 5 W ; rien
       d'autre n'est commandé.

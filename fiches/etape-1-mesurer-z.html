@@ -52,6 +52,7 @@
   .route td:first-child { font-family: "Space Grotesk", sans-serif; font-weight: 700; color: var(--accent);
     white-space: nowrap; width: 7%; }
   .route td.ou { white-space: nowrap; width: 12%; color: var(--ink-soft); }
+  .route td { padding-top: 2px; padding-bottom: 2px; }
   .route td.duree { white-space: nowrap; width: 9%; font-family: "JetBrains Mono", monospace; font-size: 8pt; }
   .route tr.porte td { background: #fbefe2; }
   .route tr.porte td:first-child { color: var(--warn); }
@@ -64,7 +65,7 @@
     border: 1.4px solid var(--accent); border-radius: 2px; background: #fff; }
   .cases { padding-left: 15px; }
   svg { display: block; width: 100%; height: auto; }
-  .pied { font-size: 7.4pt; color: var(--ink-soft); text-align: center; margin-top: 4px;
+  .pied { font-size: 7.2pt; color: var(--ink-soft); text-align: center; margin-top: 2px;
     font-family: "JetBrains Mono", monospace; }
 </style>
 </head>
@@ -75,11 +76,11 @@
   <div class="entete">
     <div class="kicker">TIPE 2027 · fiche de route · étape 1 sur 4</div>
     <h1>Mesurer l'impédance Z(f) de l'enceinte</h1>
-    <div class="sous">Le but, ce qu'il te faut, et l'ordre des opérations · état au 25 novembre 2026</div>
+    <div class="sous">Le but, ce qu'il te faut, et l'ordre des opérations · mise à jour du 2 décembre 2026</div>
   </div>
 
   <div class="phrase">
-    <strong>Le but en une phrase :</strong> obtenir les courbes d'impédance (module et phase, de 10 Hz à 1 kHz)
+    <strong>Le but en une phrase :</strong> obtenir les courbes d'impédance (module et phase, de 10 Hz à 1 kHz ; jusqu'à 2 kHz pour les médiums)
     du <strong>caisson dans sa caisse</strong> et du <strong>bloc médiums tel qu'il est câblé</strong>
     (pavillons connectés), avec une chaîne de mesure <strong>d'abord vérifiée sur des composants connus</strong>.
     Tout le reste du TIPE (modèle du haut-parleur, optimisation, filtres) se calcule sur ces courbes.
@@ -108,6 +109,7 @@
     <div class="carte">
       <div class="etiquette ambre">À vérifier chez toi</div>
       <ul>
+        <li>un <strong>multimètre à toi</strong> (ohmmètre) : le livret le suppose sous la main à la maison</li>
         <li>fer à souder, étain, ruban adhésif (pour bloquer le gain)</li>
         <li>mètre ruban rigide, réglet, lampe, une tige graduée (pour sonder les évents)</li>
         <li>un cahier de laboratoire, pour dater chaque séance</li>
@@ -151,8 +153,8 @@
         d'étalonnage, 7 h sur l'enceinte), en séances de 30 min à 3 h, plus la livraison (3 à 10 jours).</p>
       <div class="etiquette" style="margin-top:6px">En parallèle, à ne pas oublier</div>
       <ul>
-        <li>demander le <strong>devis du fil émaillé</strong> avant la commande du 15 décembre</li>
-        <li>vérifier le compte SCEI de M. Chevalier (saisie mi-janvier)</li>
+        <li>demander le <strong>devis du fil émaillé</strong> (la commande, elle, attend la mesure)</li>
+        <li>vérifier le compte SCEI de M. Chevalier (saisie du 14 janvier au 4 février)</li>
       </ul>
     </div>
   </div>
@@ -179,7 +181,7 @@
       <tr class="porte"><td>PORTE</td><td><strong>On ne branche le haut-parleur que si</strong> les deux chaînes donnent la même chose
         sur les étalons : écart moyen ≤ 3 % (repli fixé d'avance : 5 %), écart de phase ≤ 3° et E<sub>n</sub> ≤ 2 en chaque point (écart rapporté à l'incertitude, défini en A7).
         Sinon, on répare la chaîne (tableau de diagnostic de A7).</td><td class="ou">—</td><td class="duree">—</td></tr>
-      <tr><td>B1</td><td>Résistance continue Re du caisson et du bloc médiums, et contrôle du condensateur des pavillons.</td><td class="ou">chez toi</td><td class="duree">30 à 40 min</td></tr>
+      <tr><td>B1</td><td>Résistance continue Re du caisson et du bloc médiums ; contrôle du condensateur des pavillons. À l'ohmmètre si tu n'as pas d'alimentation limitée en courant (méthode quatre fils du livret).</td><td class="ou">chez toi</td><td class="duree">30 à 40 min</td></tr>
       <tr><td>B2</td><td><strong>Z(f) du caisson dans sa caisse</strong> : reconnaissance, test de linéarité, balayage de
         référence exporté. Lire les deux pics et le creux.</td><td class="ou">chez toi</td><td class="duree">2 h 30 à 3 h</td></tr>
       <tr><td>B3</td><td><strong>Z(f) du bloc médiums tel qu'il est câblé</strong>, pavillons connectés.</td><td class="ou">chez toi</td><td class="duree">1 h 30</td></tr>
@@ -187,7 +189,8 @@
         emprunter le matériel ou apporter l'enceinte.</td><td class="ou">à voir avec M. Chevalier</td><td class="duree">1 h 30</td></tr>
     </table>
     <div class="petit" style="margin-top:4px">Le détail de chaque manip (réglages, tableaux à remplir) est dans le livret
-      <strong>protocole/PROTOCOLE-EXPERIENCES</strong>, groupes A et B.</div>
+      <strong>protocole/PROTOCOLE-EXPERIENCES</strong>, groupes A et B. <strong>Juste après</strong> : un relevé au micro,
+      en champ proche, de chaque haut-parleur (manip à réécrire : le groupe D du livret n'est pas à jour).</div>
   </div>
 
   <div class="deux">
@@ -247,12 +250,12 @@
           <li>les exports REW et les fichiers de l'oscilloscope, nommés et datés</li>
           <li>des photos du montage et les tableaux du livret remplis</li>
         </ul>
-        <p class="petit" style="margin:4px 0 0">Avant de les dépouiller, je corrige deux points du code repérés à l'audit :
-          la lecture des exports REW et l'ordre des voies de l'oscilloscope.</p>
+        <p class="petit" style="margin:3px 0 0">Envoie-moi <strong>le tout premier export REW</strong> (même sur la
+          résistance) : je contrôle sa lecture sur un vrai fichier.</p>
       </div>
     </div>
   </div>
-  <div class="pied">Tirée de PARCOURS.md (1-B1 à 1-B4) et du livret (groupes A et B) · 25/11/2026 · aucune mesure encore faite</div>
+  <div class="pied">Tirée de PARCOURS.md (1-B1 à 1-B4) et du livret (groupes A et B) · 02/12/2026 · aucune mesure encore faite</div>
 </div>
 
 </body>

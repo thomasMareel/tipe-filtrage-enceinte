@@ -257,8 +257,8 @@
       carte injecte 48&nbsp;V par ses resistances de polarisation dans le jig, dans
       R<sub>sense</sub> et dans le haut-parleur (au plus 7&nbsp;mA continus dans
       le haut-parleur selon le modele).</li>
-    <li><strong>Avant tout signal vers l'E-800 : potentiometre du canal A au
-      MINIMUM, source au minimum</strong> (GBF a 0&nbsp;V, REW a &minus;40&nbsp;dBFS).
+    <li><strong>Avant tout signal vers l'E-800 : potentiometres des DEUX canaux
+      (A et B) au MINIMUM, source au minimum</strong> (GBF a 0&nbsp;V, REW a &minus;40&nbsp;dBFS).
       Le niveau se regle sur un <strong>sinus de 100&nbsp;Hz</strong>, en montant
       progressivement, lu au <strong>multimetre RMS aux bornes de la
       charge</strong>. On ne descend en frequence qu'une fois le niveau gele
@@ -2438,8 +2438,13 @@
   </ul>
 
   <h3>9. Ce qu'on en fait ensuite</h3>
-  <p>Les lectures brutes partent dans le CSV (colonnes <code>f_Hz, V_dipole_V, V_Rref_V,
-  dt_s</code> + l'en-tête de série) ; le dépouillement calcule |Z|, u(|Z|), φ, u(φ). Le ε
+  <p>Les lectures brutes partent dans le CSV. <strong>En configuration A (dipôle à la masse),
+  la voie 2 lit V<sub>tot</sub>, pas la tension de R<sub>ref</sub></strong> : note donc
+  <code>f_Hz, V_dipole_V, V_tot_V, dt_tot_s</code> (Δt entre V<sub>tot</sub> et V<sub>dipôle</sub>,
+  avec son signe) + l'en-tête de série, et <strong>ne recopie jamais V<sub>tot</sub> dans une colonne
+  « V_Rref »</strong> : la tension de R<sub>ref</sub> se déduit par soustraction de phaseurs, c'est le
+  dépouillement qui la calcule (<code>io_mesures.convertir_montage_A</code>, corrigé le 02/12/2026).
+  Le dépouillement calcule ensuite |Z|, u(|Z|), φ, u(φ). Le ε
   mesuré en type A <strong>remplace</strong> l'estimation à « environ 1 % » du tableau
   théorique d'incertitudes : à partir de là, le budget d'incertitude du projet contient enfin
   une composante mesurée. Et ces mêmes composants, mesurés par cette chaîne-ci, sont la moitié
@@ -4109,8 +4114,13 @@
     diamètres), leurs corrections de bout se recouvrent, la masse d'air effective augmente et
     <em>f</em><sub>b</sub> descend : effet non chiffre ici, mais borne par la ligne &laquo;&nbsp;deux
     bouts bridés&nbsp;&raquo;. Note-le.</li>
-    <li><strong>Volumes à retrancher</strong> : saladier + aimant du 18&quot; (estimé par
-    déplacement d'eau si tu peux le démonter, sinon par le volume d'un cône + un cylindre),
+    <li><strong>Volumes à retrancher</strong> : saladier + aimant du 18&quot;, estimés <strong>par la géométrie</strong> (un cône
+    tronqué pour le saladier + un cylindre pour l'aimant) si la caisse est ouverte pour le relevé des cotes ;
+    sinon pris à <strong>5 à 10 L</strong> (ordre de grandeur des catalogues pour un 18&quot; de sono), en l'écrivant
+    comme une <em>estimation</em>. <strong>Ne démonte pas le haut-parleur pour cela et ne le mets jamais dans
+    l'eau</strong> : une erreur de 3 L sur ce volume pèse moins de 2 % sur <em>f</em><sub>b</sub> dès que
+    <em>V</em><sub>b</sub> dépasse 80 L (<em>f</em><sub>b</sub> varie comme 1/&radic;<em>V</em><sub>b</sub>).</li>
+    <li>Suite des volumes à retrancher :
     renforts, tubes d'évent. <strong>Les tubes comptent</strong> : on les oublié une fois sur
     deux.</li>
     <li><strong>Calculé <em>f</em><sub>b</sub></strong> trois fois : avec
@@ -4267,6 +4277,25 @@
 </style>
 
 <h2>Groupe C &mdash; Le banc electrique et la fabrication</h2>
+
+<div style="border:3px solid #b00020;background:#fdecee;color:#5a0010;padding:3mm 4mm;margin:3mm 0 4mm;border-radius:2mm;font-size:.95rem;break-inside:avoid">
+<p style="margin:0 0 1.5mm"><strong>BANDEAU DU 2 DECEMBRE 2026 &mdash; GROUPE C A NE PAS EXECUTER EN L'ETAT.</strong>
+Ce groupe a ete ecrit AVANT les decisions du 15 novembre 2026 et l'audit du 2 decembre l'a trouve en defaut.
+Il sera reecrit avant la phase 3 ; d'ici la, ne cable rien d'apres ces pages.</p>
+<ul style="margin:0 0 0 5mm">
+<li><strong>Montage.</strong> Ces pages mettent les deux filtres en parallele sur le seul &laquo;&nbsp;canal A&nbsp;&raquo;.
+La decision retenue (D5, option E) est <strong>un canal du E-800 par filtre</strong> : passe-bas et sub sur un canal,
+passe-haut et mediums sur l'autre. Le critere &ge;&nbsp;4&nbsp;&Omega; de C4 se lit donc <strong>voie par voie</strong>, pas sur l'ensemble.
+Le potentiometre du <strong>canal B</strong> (mediums et pavillons) se met au minimum comme celui du canal A.</li>
+<li><strong>Materiel absent de toute liste d'achats :</strong> alimentation limitee en courant (C1, C3), commutateur
+a coupure avant fermeture &ge;&nbsp;10&nbsp;A (C5), shunt 1&nbsp;&Omega; &ge;&nbsp;10&nbsp;W, multimetre personnel.</li>
+<li><strong>Trois chiffres faux :</strong> la &laquo;&nbsp;borne au pire cas&nbsp;&raquo; de 7,1&nbsp;% (corrigee plus bas) ;
+le raccordement &laquo;&nbsp;a quelques dixiemes de dB&nbsp;&raquo; de C3 (1,5 a 1,8&nbsp;dB sur le modele) ;
+la resistance de self &laquo;&nbsp;montee de 16&nbsp;%&nbsp;&raquo; apres 5&nbsp;min en C5 (+0,3&nbsp;% calcule pour une self de 2,3&nbsp;kg).</li>
+<li>C1 ne prevoit pas les <strong>prises intermediaires</strong> (D6), et la reference active n'a aucune manipulation.</li>
+</ul>
+<p style="margin:1.5mm 0 0">Detail, ligne par ligne : <code>audit/AUDIT-2026-12-02.md</code>, section 4.</p>
+</div>
 
 <p><strong>On passe a la puissance.</strong> Jusqu'ici tu mesurais des dipoles avec quelques
 dizaines de millivolts. A partir d'ici, l'amplificateur est dans le circuit, les tensions se
@@ -5081,8 +5110,8 @@ on diagnostique (tableau ci-dessous), on ne continue pas.</p>
 <p style="margin:.4rem 0 .2rem"><strong>Porte n&deg; 2 &mdash; contre le NOMINAL (18 mH / 150 &micro;F de catalogue).</strong>
 La porte est a <strong>&plusmn;15 %</strong>, pas &plusmn;5 %. Motif :
 u(f<sub>0</sub>)/f<sub>0</sub>&nbsp;=&nbsp;&frac12;&radic;[(u<sub>L</sub>/L)<sup>2</sup>+(u<sub>C</sub>/C)<sup>2</sup>],
-soit pour L et C a &plusmn;10 % <strong>7,1 % en borne au pire cas et 4,1 % en incertitude-type</strong>
-(loi rectangulaire, GUM). <em>Toujours citer le couple, jamais un seul des deux nombres.</em> Une
+soit pour L et C a &plusmn;10 % <strong>4,1 % en incertitude-type</strong> (loi rectangulaire, GUM) et
+<strong>+11,1 % / &minus;9,1 % en borne au pire cas</strong> (corrige le 02/12/2026 : le &laquo;&nbsp;7,1 %&nbsp;&raquo; ecrit ici etait une somme quadratique, pas une borne). <em>Toujours citer le couple, jamais un seul des deux nombres.</em> Une
 porte a &plusmn;5 % face au nominal recalerait <strong>25 %</strong> de filtres pourtant conformes
 avec L et C tires uniformement a &plusmn;10 %, et <strong>50 %</strong> si C est a &plusmn;20 %
 <span class="odg">[Monte-Carlo, calcule ; meme resultat sur le pole et sur le croisement]</span>.</p>
@@ -6001,7 +6030,7 @@ R<sub>e</sub> monte.</p>
 </table>
 <p style="margin:.4rem 0 .2rem;font-size:.88rem"><strong>Lecture a tenir devant un jury.</strong>
 Une bobine a +100 K decale ce repere de <strong>+21 %</strong>, soit environ <em>trois fois</em> la
-dispersion due aux tolerances sur le pole (7,1 % en borne au pire cas / 4,1 % en incertitude-type)
+dispersion due aux tolerances sur le pole (4,1 % en incertitude-type ; +11,1 % / &minus;9,1 % en borne au pire cas)
 et <em>quatre fois</em> la porte de validation a &plusmn;5 %. Deux reserves a dire dans la meme
 phrase : les deux pourcentages ne portent pas sur le meme repere, et le +21 % suppose 50 W
 dissipes en continu. Sous ces reserves, <strong>la derive thermique est le premier poste d'erreur
@@ -6073,6 +6102,26 @@ quantitatif.</li>
 
 <section class="groupe" id="groupe-D">
   <h1>Groupe D — Les mesures acoustiques et énergétiques</h1>
+
+  <div style="border:3px solid #b00020;background:#fdecee;color:#5a0010;padding:3mm 4mm;margin:3mm 0 4mm;border-radius:2mm;font-size:.95rem;break-inside:avoid">
+    <p style="margin:0 0 1.5mm"><strong>BANDEAU DU 2 DÉCEMBRE 2026 — GROUPE D À NE PAS EXÉCUTER EN L'ÉTAT.</strong>
+    Ce groupe a été écrit AVANT les décisions du 15 novembre 2026 et l'audit du 2 décembre l'a trouvé en défaut.
+    Il sera réécrit avant la phase 4 ; d'ici là, ne câble rien d'après ces pages.</p>
+    <ul style="margin:0 0 0 5mm">
+    <li><strong>Montage.</strong> D1 à D6 alimentent tout par le « canal A » ; la décision retenue (D5, option E)
+    est <strong>un canal du E-800 par filtre</strong>. Rien ici ne règle ni ne vérifie l'égalité de gain des deux
+    canaux : 1 dB d'écart déplace le croisement de près de 6 %.</li>
+    <li><strong>Niveau fort.</strong> Vers 9 V efficaces le champ proche d'un 18″ est déjà vers 125 dB SPL : le SPL maximal
+    du micro est inconnu, et aucun moyen d'étalonner le niveau absolu n'est au matériel.</li>
+    <li><strong>D2.</strong> Chaque évent se pondère par √(S<sub>P</sub>/S<sub>D</sub>) ; le « 2·√ » ne vaut que pour un relevé
+    unique supposé représenter les deux (sinon +6 dB).</li>
+    <li><strong>D6.</strong> Le bilan « un ampli en passif contre deux en actif » ne tient plus : les deux montages
+    utilisent les deux mêmes canaux. L'écart cherché (quelques dixièmes de watt) est sous la résolution d'un wattmètre de prise.</li>
+    <li><strong>Page S.</strong> La case « 48 V coupé » vaut pour le jig d'impédance ; un micro de mesure XLR a besoin
+    du 48 V : jamais le jig et le micro branchés en même temps.</li>
+    </ul>
+    <p style="margin:1.5mm 0 0">Détail, ligne par ligne : <code>audit/AUDIT-2026-12-02.md</code>, section 4.</p>
+  </div>
 
   <p class="chapo">Dernier échelon, le plus exposé. Tout le reste du TIPE
   (impédance, ajustement, optimisation) est du petit signal ou du calcul :
@@ -7313,8 +7362,8 @@ quantitatif.</li>
   ferait un filtre qui ne voit jamais Z(f) — et non de concurrent : un passif qui
   s'en approche à moins de 2,3·s est un succès complet. Il faut aussi afficher la
   barre d'erreur <em>de conception</em> : avec L à ±10 % et C à ±10–20 %, le filtre
-  réellement bobiné n'est pas au pôle nominal mais à ±7 % de celui-ci (borne au pire
-  cas ; 4,1 % en incertitude-type, GUM) — d'où la règle : recalculer le critère
+  réellement bobiné n'est pas au pôle nominal mais à +11 % / −9 % de celui-ci au pire (4,1 % en
+  incertitude-type, GUM) — d'où la règle : recalculer le critère
   prédit avec les L et C <em>mesurés</em> des exemplaires montés, pas avec le
   nominal.</p>
 </section>

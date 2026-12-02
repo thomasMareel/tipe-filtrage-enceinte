@@ -1,0 +1,139 @@
+# ÉTAT DU PROJET — où on en est, ce qui vient
+
+> **Source unique** pour l'état, le calendrier et les prochaines actions. Mis à jour
+> à chaque session (dernière mise à jour : **2 décembre 2026**, audit complet). Les
+> autres documents y renvoient ; ce qui a été *fait* se consigne dans `JOURNAL.md`.
+> Rapport d'audit : `audit/AUDIT-2026-12-02.md`.
+
+## 1. En cinq lignes
+
+- **Aucune mesure n'a encore été faite, rien n'est commandé.** Le plan d'origine
+  plaçait la mesure de Z(f) en septembre-octobre : le retard est d'environ dix
+  semaines.
+- **Ce qui existe et tient** : le sujet et son récit, le livret pour l'étape 1
+  (groupes A et B), la fiche de route de l'étape 1, la chaîne de calcul (187 tests
+  au vert, formules recoupées de façon indépendante), la présentation du projet
+  faite le 18/11/2026.
+- **Ce qui ne tient pas en l'état** : le plan complet dans le temps restant ; les
+  groupes C et D du livret (antérieurs au montage voie par voie) ; le satellite
+  « croisement énergétique » ; le critère de robustesse au niveau fort.
+- **Prochaine échéance officielle** : étape 1 SCEI (titre, MCOT, encadrant), **du
+  jeudi 14 janvier 2027 9 h au jeudi 4 février 2027 14 h**.
+- **Décision en attente** : le périmètre du TIPE, après l'étude d'amélioration
+  (`audit/`, à venir). L'étape 1 ci-dessous ne dépend pas de cette décision.
+
+## 2. Les dates qui ne bougent pas
+
+| Date | Quoi | Source |
+|---|---|---|
+| **14 janv. 2027 9 h → 4 févr. 2027 14 h** | Étape 1 SCEI : titre, encadrant, motivation (50 mots), ancrage (50), MCOT (bibliographie 650, problématique 50, objectifs 100, 2 à 10 références, 5 mots-clés FR + EN, positionnements) | Attendus pédagogiques TIPE 2026-2027, lus le 02/12/2026 |
+| **24 févr. 2027 9 h → 8 juin 2027 14 h** | Étape 2 : PDF de la présentation (4/3, ≤ 5 Mo) et DOT | idem |
+| **10 juin 2027 9 h → 18 juin 2027 14 h** | Étape 3 : validation par M. Chevalier (8 jours) | idem |
+| fin juin – juillet 2027 | Oraux (15 min + 15 min) | sessions précédentes |
+| 19 déc. 2026 → 3 janv. 2027 | Vacances de Noël : **lycée fermé** (GBF, oscilloscope, multimètre du lycée inaccessibles) | calendrier scolaire national — à confirmer pour ton lycée |
+| fin avril – début mai 2027 | Écrits de la banque PT | **à confirmer** (dates 2027 non lues à la source) |
+
+Le SCEI précise que ses dates sont « en cours de validation et susceptibles de
+changer » : à revérifier début janvier.
+
+## 3. Les prochaines actions (dans l'ordre)
+
+Elles valent quel que soit le périmètre retenu ensuite : tout scénario commence
+par mesurer Z(f). Détail des gestes : `fiches/etape-1-mesurer-z.pdf`, puis le
+livret (groupes A et B).
+
+**Cette semaine (avant le 6 décembre)**
+
+1. **Passer la commande de l'étape 1** — liste de la fiche (page 1), qui reprend
+   `PARCOURS.md` 1-B4. Vérifier d'abord chez toi : **un multimètre à toi** et un
+   fer à souder (le livret les suppose à la maison ; sinon les ajouter à la
+   commande).
+2. **Voir M. Chevalier** : son compte sur `lycees.scei-concours.fr` ; la fenêtre du
+   10 au 18 juin ; un créneau au lycée **avant le 18 décembre** pour l'inventaire
+   et l'essai d'export de l'oscilloscope ; comment faire la contre-mesure B4
+   (emprunter GBF et oscilloscope, ou apporter l'enceinte).
+3. **Demander un prix pour le fil émaillé** (1,5 mm, 5 à 6 kg) : c'est une demande
+   de prix, pas une commande.
+
+**Avant les vacances (18 décembre)**
+
+4. Inventaire du matériel du lycée et **essai d'export de l'oscilloscope**
+   (`PARCOURS.md` 1-B1, 1-B2).
+5. Si les pièces sont arrivées : étalons au multimètre (A1) et chaîne GBF +
+   oscilloscope sur les étalons (A6), au lycée.
+
+**Pendant les vacances (19 décembre – 3 janvier), à la maison**
+
+6. **Cotes des évents et de la caisse, puis prédiction de f_b, datée et signée,
+   avant toute mesure** (B5).
+7. Jig, étalonnage dans REW, validation sur la 10 Ω et les condensateurs (A2 à A5).
+8. Z(f) du caisson et du bloc médiums (B1 à B3) — **voir la décision 1 ci-dessous**.
+9. Brouillon complet du MCOT (`MCOT.md` : la bibliographie fait 124 mots sur 650,
+   la motivation est vide, l'ancrage et les objectifs dépassent leur limite).
+
+**Janvier**
+
+10. Recoupement des deux chaînes au lycée (A6, A7) s'il n'a pas pu se faire avant.
+11. **Saisie de l'étape 1 SCEI entre le 14 et le 28 janvier** (limite : 4 février
+    14 h). Elle ne demande aucune mesure.
+
+La suite (calcul, bobinage, banc, micro) **dépend du périmètre** que tu retiendras
+après l'étude d'amélioration : elle sera écrite ici à ce moment-là.
+
+## 4. Ce que tu dois trancher (personne d'autre ne le peut)
+
+1. **Mesurer le haut-parleur pendant les vacances avec une seule chaîne validée ?**
+   Le livret interdit de brancher le haut-parleur tant que les *deux* chaînes ne
+   concordent pas (A7), et la seconde est au lycée, fermé jusqu'au 3 janvier.
+   Option proposée : une **porte provisoire** — la chaîne carte son validée sur des
+   composants connus (10 Ω, seconde 100 Ω à 0,1 %, condensateurs) — puis le
+   recoupement en janvier ; les courbes de décembre restent « provisoires »
+   jusque-là. Sans risque matériel (quelques milliampères), c'est une question de
+   rigueur : à décider avec M. Chevalier. Sinon, Z(f) glisse à mi-janvier.
+2. **Le périmètre du TIPE** (après l'étude) : ce qu'on garde, ce qu'on coupe.
+3. **Signer les décisions déjà prises** dans `DECISIONS-PHASE-0.md` (D2, option E
+   de D5, D6, D9) — aucune ne l'est — ou les amender après l'étude.
+4. **Le niveau fort** : la borne de ≈ 41 V eff tirée de D6 dépasse le plafond de
+   20 V eff du livret et la tenue de condensateurs de 250 V ; et dès 9 V le champ
+   proche atteint ≈ 125 dB (calcul du livret, sensibilité supposée), au-dessus du
+   niveau maximal de beaucoup de micros de mesure — celui du tien est inconnu. À
+   refixer.
+
+## 5. État des décisions (résumé — `DECISIONS-PHASE-0.md` fait foi)
+
+| | État au 02/12/2026 |
+|---|---|
+| D1 définition de f_c | appliquée, **non signée** ; calculée par la chaîne depuis le 02/12 |
+| D2 cible de sommation | **Butterworth 2**, médium inversé — tranchée le 15/11, non signée |
+| D3 niveaux d'écoute | ouverte |
+| D4 critères | ouverte (les n° 6 et 8 sont à reprendre) |
+| D5 fonction de coût | ouverte, sauf **option E : un canal d'ampli par filtre** (15/11, non signée) |
+| D6 selfs | **provisoire** : 1,5 Ω, 3 A/mm², deux selfs à prise ; prix sans devis |
+| D7 gabarit 4/3 | appliqué, non signé |
+| D8 type de caisse | répondue : bass-reflex, deux évents |
+| D9 filière, positionnements | PT, individuel ; positionnements et titre ouverts |
+| D10 encadrant | M. Chevalier ; compte SCEI à vérifier |
+
+## 6. Quel document croire pour quoi
+
+| Pour… | Lire | Attention |
+|---|---|---|
+| Où on en est, quoi faire maintenant | **ce fichier** | — |
+| Les gestes de l'étape 1 | `fiches/etape-1-mesurer-z.pdf`, livret groupes **A et B** | à jour au 02/12/2026 |
+| Le banc électrique et l'acoustique | livret groupes **C et D** | **à ne pas exécuter en l'état** (bandeaux) |
+| Une décision | `DECISIONS-PHASE-0.md` | note d'audit en tête |
+| Le détail d'une action | `PARCOURS.md` | calendrier et tableau de bord périmés (bandeau) |
+| Les phases et leurs portes | `FEUILLE-DE-ROUTE.md` | dates de phases périmées (bandeau) |
+| Une démonstration, un modèle | `REFERENCE-TECHNIQUE.md` | non relu le 02/12 ; ignore les décisions du 15/11 |
+| Les questions du jury | `NOTES-TIPE.md` | réponses « énergie » et « coût système » à reprendre |
+| Les présentations « finales » | `pre-soutenance.html`, `presentation-finale.html` | **maquettes** sur données synthétiques ; D2 y est encore « ouverte » |
+
+## 7. Défauts connus, non corrigés
+
+Liste complète et localisée : `audit/AUDIT-2026-12-02.md`, section 4. Les plus
+lourds : groupes C et D du livret à réécrire ; satellite énergie (modèle physique
+contesté, non mesurable au wattmètre) ; l'ajustement de Thiele-Small ne reproduit
+pas une charge plus riche que son modèle (3 à 5 % d'erreur sur Z(f) là où la
+mesure brute fait 1 %) ; la fonction de coût ignore la réponse acoustique des
+haut-parleurs ; `REFERENCE-TECHNIQUE.md`, `NOTES-TIPE.md` et les deux maquettes de
+présentation n'ont pas reçu les décisions du 15/11/2026.

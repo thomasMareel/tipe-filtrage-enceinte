@@ -25,6 +25,14 @@ Prédiction donnée à Thomas le 2026-08-04 (acceptée par lui) :
   gros condensateurs, le passif à 100 Hz est dans sa pire zone). Système /
   scénario stéréo → passif gagne (divise par deux les canaux d'ampli).
   Présenter les deux comptabilités.
+- **RÉSERVE DU 02/12/2026 (audit) — les deux puces « Pertes » et « Coût »
+  ci-dessus sont antérieures au montage voie par voie (D5, option E, 15/11/2026).**
+  Le passif utilise désormais lui aussi les **deux canaux** du E-800 : l'actif ne
+  « double » plus les canaux, et le scénario « système » ne favorise plus le
+  passif. De plus, le croisement énergétique n'est **pas mesurable au wattmètre de
+  prise** (écart de quelques dixièmes de watt) et son modèle physique est contesté
+  (chaleur dans une résistance série ≠ consommation au compteur pour un ampli à
+  rails fixes). Argumentaire **à reconstruire** : voir `audit/AUDIT-2026-12-02.md`.
 - **Méthode** : critères gelés avant les mesures ; conclusion attendue du type
   « le passif optimisé comble X % de l'écart pour Y €, mais bute sur une limite
   physique identifiée et mesurée » — plus forte qu'une victoire.

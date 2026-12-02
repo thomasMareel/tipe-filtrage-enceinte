@@ -29,6 +29,7 @@ l'environnement. Migrée le 15/11/2026 depuis la mémoire locale du premier comp
 - [Vérifier avant de recommander du matériel](feedback-verifier-recommandation-materielle.md) — Thomas câble et achète à la lettre : doc constructeur + toutes les branches d'abord
 - [Conclusion honnête, critères gelés](feedback-conclusion-honnete-criteres-geles.md) — pas de comparaison truquée, deux comptabilités de coût
 - [Archiver avant un pivot](feedback-archiver-avant-pivot.md) — archive-vN/ autonome + tag git, jamais modifiée
+- [Une source par information, documents courts](feedback-source-unique-documents-courts.md) — leçon de l'audit du 02/12/2026 : la redondance a fait dériver cinq à neuf copies
 - Contribution personnelle déclarée honnêtement — règle dans `CLAUDE.md` § Conventions (« Pas de contribution gonflée »)
 
 ## Le projet
@@ -36,6 +37,7 @@ l'environnement. Migrée le 15/11/2026 depuis la mémoire locale du premier comp
 - [Pivot v2 et pistes écartées](project-pivot-v2-pistes-ecartees.md) — chronologie, pourquoi chaque piste a été retenue ou écartée
 - [Issue attendue passif vs actif](project-issue-attendue-passif-vs-actif.md) — l'argumentaire (dérive thermique, coût marginal vs système, croisement énergétique)
 - [Composition de l'enceinte](project-enceinte-composition.md) — résolue le 16/09/2026 ; reste ouvert : le SX-801 marqué « CROSSOVER »
+- [Audit du 02/12/2026](project-audit-2026-12-02.md) — ce qu'il a établi sur le fond : plan trop long, Thiele-Small pas nécessaire à l'optimisation, énergie à abandonner ou refaire
 - [Décisions et questions ouvertes](project-questions-ouvertes-thomas.md) — où elles vivent, et la règle : ne jamais geler à la place de Thomas
 
 ## Organisation et environnement

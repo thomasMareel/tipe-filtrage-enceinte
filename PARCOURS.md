@@ -2,6 +2,23 @@
 
 *Thomas Mareel — document établi le 16 septembre 2026.*
 
+> **BANDEAU DU 2 DÉCEMBRE 2026 — à lire avant tout le reste.** Ce document reste la
+> **référence détaillée** des actions (quoi faire, avec quoi, comment savoir que c'est
+> fini). En revanche **son calendrier est périmé** : il partait du 16 septembre, et au
+> 2 décembre rien n'est encore commandé ni mesuré. Donc :
+> - **où on en est, le calendrier recalé et les prochaines actions** : `ETAT.md`
+>   (source unique) ;
+> - **le terrain** : les fiches de `fiches/` (deux pages par étape) ;
+> - **les dates SCEI** sont désormais **officielles** (Attendus 2026-2027) : étape 1
+>   du **14 janvier 9 h au 4 février 14 h**, étape 2 du 24 février au **8 juin 14 h**,
+>   étape 3 du **10 au 18 juin 14 h** — partout où ce document écrit « 5-6 février »,
+>   « 9-10 juin » ou « ~19 juin », lire ces dates-là ;
+> - les passages qui disent D2 « reportée » ou « non tranchée » sont antérieurs au
+>   15/11/2026 (Butterworth 2 retenu) ; ceux qui comparent « un canal » en passif à
+>   « deux canaux » en actif sont antérieurs au montage voie par voie (D5, option E) ;
+> - les blocs `3-D` à `3-E` s'appuient sur les groupes C et D du livret, **à réécrire**
+>   (bandeaux du livret). Liste complète des écarts : `audit/AUDIT-2026-12-02.md`.
+
 ---
 
 ## À quoi sert ce document
@@ -111,15 +128,12 @@ concours. C'est le vrai point de rupture du calendrier.
 
 ## <a id="ouj"></a>Où j'en suis
 
-> **Dernière revue : 15/11/2026.** Bloc en cours : `1-B` (la commande `1-B4`
-> n'est pas passée ; la porte d'étalonnage de mi-octobre est donc dépassée).
-> Prochaine échéance ferme : **commande du fil et des condensateurs avant le
-> 15/12/2026** (`2-I3`), qui suppose D6 confirmé au devis. D2 (Butterworth), le
-> montage voie par voie, la filière PT et le TIPE individuel sont tranchés depuis le
-> 15/11/2026. Reste `1-A3`.
->
-> *Cette ligne se réécrit à chaque revue mensuelle (`T-D10`) — trois informations,
-> pas plus : la date de la revue, le bloc en cours, la prochaine échéance ferme.*
+> **Dernière revue : 02/12/2026 (audit).** **L'état courant n'est plus tenu ici :
+> voir `ETAT.md`.** Résumé : rien n'est commandé ni mesuré ; blocs en cours `1-A`
+> (cotes de la caisse, `1-A3`) et `1-B` (inventaire du lycée, commande `1-B4`).
+> Prochaine échéance ferme : **étape 1 SCEI, du 14 janvier 9 h au 4 février 2027
+> 14 h**. La « commande du fil avant le 15/12 » est **levée** : elle supposait
+> l'optimisation faite sur la Z(f) mesurée, qui n'existe pas encore (`ETAT.md`).
 
 ## Où en est le projet au 23 septembre 2026
 
@@ -150,13 +164,13 @@ le projet ; celles-ci, non.
 | # | Échéance | Date | Ce qui arrive si elle est manquée |
 |---|---|---|---|
 | 1 | **Obtenir l'accord explicite d'un professeur encadrant** (`1-A2`) — **FAIT le 16/09/2026 : M. Chevalier** ; reste `1-A3` (son compte SCEI, et le prévenir de la fenêtre de 8 jours de mi-juin 2027) | fin septembre 2026 | C'est le seul risque qui annule tout le reste, quelle que soit la qualité du travail. Sans encadrant déclaré à l'étape 1 **et** sans sa validation à l'étape 3, **la note peut être zéro**. Aucun repli n'existe. |
-| 2 | **Franchir la porte d'étalonnage de la chaîne de mesure** (`1-D2`/`1-D4`) | mi-octobre 2026 | Rien ne démarre avant : ni la campagne $Z(f)$, ni l'identification, ni l'optimisation, ni la validation. Tant qu'elle n'est pas franchie, **tout le TIPE est de la théorie**. Une chaîne non qualifiée mesurant un objet inconnu ne produit aucune information. |
-| 3 | **Geler D2 (cible de sommation) et D6 ($r_{max}$)** (`2-F1`, `2-F2`) | avant le premier achat, **début décembre 2026** | Reportées par décision datée du 13/09/2026 avec une échéance ferme : *avant le premier achat et avant le MCOT*. Acheter avant de trancher, c'est trancher sans le dire — et le choix fait varier la self de 18 à 27 mH et le cuivre de 41 à 291 € l'unité. |
-| 4 | **Passer commande du fil et des condensateurs** (`2-I3`) | **avant le 15 décembre 2026** | Décembre-janvier est la pire période de l'année pour les délais. Commander le 20 décembre, c'est recevoir en janvier ; or la période 3 **commence** par le bobinage, qui est le poste le plus long et le plus facile à sous-estimer. |
-| 5 | **Saisir l'étape 1 SCEI** (titre, encadrant, MCOT, mots-clés, positionnements) (`3-B3`) | ouverture mi-janvier, **clôture 5-6 février 2027** `[[à vérifier]]` | La saisie est **automatique, sans bouton « valider »**, et la fenêtre se ferme sans préavis. Pas d'étape 1, pas de TIPE. C'est aussi là que se verrouillent le binôme d'examinateurs et la fenêtre d'oraux. |
+| 2 | **Franchir la porte d'étalonnage de la chaîne de mesure** (`1-D2`/`1-D4`) | mi-octobre 2026 — **dépassée, recalée dans `ETAT.md`** | Rien ne démarre avant : ni la campagne $Z(f)$, ni l'identification, ni l'optimisation, ni la validation. Tant qu'elle n'est pas franchie, **tout le TIPE est de la théorie**. Une chaîne non qualifiée mesurant un objet inconnu ne produit aucune information. |
+| 3 | **Geler D2 (cible de sommation) et D6 ($r_{max}$)** (`2-F1`, `2-F2`) | avant le premier achat de fil — **D2 tranchée le 15/11/2026 (Butterworth 2), D6 provisoire** | Reportées par décision datée du 13/09/2026 avec une échéance ferme : *avant le premier achat et avant le MCOT*. Acheter avant de trancher, c'est trancher sans le dire — et le choix fait varier la self de 18 à 27 mH et le cuivre de 41 à 291 € l'unité. |
+| 4 | **Passer commande du fil et des condensateurs** (`2-I3`) | ~~avant le 15 décembre 2026~~ — **levée le 02/12/2026 : après la mesure de Z(f), voir `ETAT.md`** | Décembre-janvier est la pire période de l'année pour les délais. Commander le 20 décembre, c'est recevoir en janvier ; or la période 3 **commence** par le bobinage, qui est le poste le plus long et le plus facile à sous-estimer. |
+| 5 | **Saisir l'étape 1 SCEI** (titre, encadrant, MCOT, mots-clés, positionnements) (`3-B3`) | **du 14 janvier 9 h au 4 février 2027 14 h** (dates officielles, lues le 02/12/2026 ; le SCEI les dit encore susceptibles de changer) | La saisie est **automatique, sans bouton « valider »**, et la fenêtre se ferme sans préavis. Pas d'étape 1, pas de TIPE. C'est aussi là que se verrouillent le binôme d'examinateurs et la fenêtre d'oraux. |
 | 6 | **Avoir toutes les selfs bobinées et mesurées** (`3-C4` à `3-C7`) | **avant les vacances de février 2027** | Après, le semestre des concours compresse tout contre la clôture du 9-10 juin. Le bobinage est l'estimation la moins fiable du projet (1 à 2 h par self avec outillage, une demi-journée sans) : c'est lui qui déborde. |
-| 7 | **Téléverser le PDF définitif et saisir le DOT — étape 2** (`3-H3`) | ouverture fin février, **clôture 9-10 juin 2027** `[[à vérifier]]` | Sans PDF téléversé, il n'y a **rien à projeter** : le jury projette depuis son ordinateur, et ni clé USB, ni ordinateur, ni objet ne sont admis en salle. La parade est `3-H2` : téléverser une version imparfaite dès qu'elle est présentable. |
-| 8 | **Obtenir la validation de l'encadrant — étape 3** (`3-I1`, `3-I2`) | fenêtre de **8 jours seulement**, mi-juin 2027 (clôture ~19 juin) `[[à vérifier]]` | L'action la plus courte et la plus dangereuse du TIPE. Elle tombe en pleine période de jurys et de corrections, **rien ne te prévient si elle se referme**, et sans validation la note peut être zéro. C'est à toi de relancer, pas à lui d'y penser. |
+| 7 | **Téléverser le PDF définitif et saisir le DOT — étape 2** (`3-H3`) | **du 24 février 9 h au 8 juin 2027 14 h** (dates officielles, lues le 02/12/2026) | Sans PDF téléversé, il n'y a **rien à projeter** : le jury projette depuis son ordinateur, et ni clé USB, ni ordinateur, ni objet ne sont admis en salle. La parade est `3-H2` : téléverser une version imparfaite dès qu'elle est présentable. |
+| 8 | **Obtenir la validation de l'encadrant — étape 3** (`3-I1`, `3-I2`) | fenêtre de **8 jours seulement : du 10 juin 9 h au 18 juin 2027 14 h** (dates officielles, lues le 02/12/2026) | L'action la plus courte et la plus dangereuse du TIPE. Elle tombe en pleine période de jurys et de corrections, **rien ne te prévient si elle se referme**, et sans validation la note peut être zéro. C'est à toi de relancer, pas à lui d'y penser. |
 
 **Charge totale estimée : ~165 h de travail effectif** (fourchette honnête : 145 à
 190 h selon l'export de l'oscilloscope et le temps réel de bobinage — soit 39 à
@@ -179,6 +193,9 @@ seul geste du projet qui puisse détruire mécaniquement le 18″.
 
 *À réécrire à chaque revue mensuelle (`T-D10`) — daté ci-dessous, sinon cette
 liste devient trompeuse dès novembre.*
+
+> **Liste périmée (02/12/2026)** : les actions du moment sont dans `ETAT.md`,
+> § « Les prochaines actions ». Le texte ci-dessous est gardé pour mémoire.
 
 **Au 23/09/2026** (liste du 16/09 mise à jour : `1-A2` est fait, M. Chevalier a
 dit oui le 16/09/2026). Elles ne dépendent de rien ni de personne d'autre que toi,
@@ -510,9 +527,14 @@ parce que `1-A4` ouvre la caisse et que la photo d'avant ne se refait pas.
         courant des mesures quatre fils (livret A1-b et B1-b, 0,1 à 0,2 A). Elle
         est **distincte de la 10 Ω de précision**, qui ne doit jamais chauffer ;
         à ne pas acheter si le lycée en prête une (à vérifier en 1-B1) ;
-      - cordons et pinces, wattmètre de prise (~20 €), **bouchons d'oreilles**,
-        pied à coulisse si tu n'en as pas, et une résistance de puissance 8 Ω
-        **seulement si 1-B1 montre qu'elle manque au lycée**.
+      - cordons et pinces, **bouchons d'oreilles**, pied à coulisse si tu n'en
+        as pas. (Le **wattmètre de prise** est déjà à toi et la **résistance de
+        puissance 8 Ω** est prêtée par le lycée — état du 15/11/2026 ci-dessus :
+        ne pas les acheter.)
+      - **à vérifier chez toi (ajout de l'audit du 02/12/2026)** : un **multimètre
+        à toi** (ohmmètre, voltmètre alternatif) et un **fer à souder**. Le livret
+        les suppose sous la main pour A2, A3, B1, B2 et B3, qui se font à la
+        maison, alors que le multimètre recensé jusqu'ici est celui du lycée.
       *Plus tard, pour le groupe C du livret (banc électrique), pas maintenant* :
       un **shunt de 1 Ω à 1 %, ≥ 5 W** pour la DCR des selfs à 1 A (C1-b), et, faute
       d'alimentation de laboratoire limitée en courant, un ballast **10 Ω / 20 W**.
@@ -728,11 +750,9 @@ seulement pour celle qui est la plus facile à étalonner.
       fiche de relevé, écrire l'ordre des six étapes, préparer le schéma du
       montage (GBF → $R_{ref}$ → dipôle, mesure de **$V_{dipôle}$ ET
       $V_{Rref}$** sur les deux voies, jamais d'hypothèse « courant constant »),
-      et repérer où sont les pinces de masse. **Imprimer le livret depuis
-      `protocole/PROTOCOLE-EXPERIENCES.html`, jamais depuis
-      `protocole/PROTOCOLE-EXPERIENCES.pdf`** tant que ce PDF ne porte pas la
-      mention « Relu le 23 septembre 2026 » : le PDF actuel, antérieur à
-      l'arbitrage, décrit encore l'ancien câblage du jig ($R_{ref}$ de 10 Ω).
+      et repérer où sont les pinces de masse. **Le livret s'imprime depuis son HTML ou depuis son PDF, groupes A et
+      B seulement** : le PDF a été régénéré le 02/12/2026 (il porte le bon câblage
+      du jig et les bandeaux d'avertissement des groupes C et D).
       *Durée : 1 h.*
       *Débloque :* une séance qui tient dans une demi-journée au lieu de deux.
       *Fini quand :* la fiche est imprimée et le schéma dessiné au journal.
@@ -756,10 +776,8 @@ seulement pour celle qui est la plus facile à étalonner.
       puis le valider sur des dipôles connus** — manips **A2, A3 et A5** du livret.
       Le détail geste par geste est là-bas, pas ici ; **le câblage qui fait foi
       est celui de l'arbitrage du 23/09/2026** (`CLAUDE.md` § Matériel, puce
-      « Câblage retenu »). Le livret HTML (relu le 23/09/2026) y est conforme ;
-      **son PDF antérieur ne l'est pas : ne pas imprimer
-      `protocole/PROTOCOLE-EXPERIENCES.pdf` tant qu'il ne porte pas la mention
-      « Relu le 23 septembre 2026 »**. Les étapes, dans cet ordre :
+      « Câblage retenu »). Le livret (HTML et PDF, régénéré le 02/12/2026) y est conforme.
+      Les étapes, dans cet ordre :
       | # | Étape | Attendu |
       |---|---|---|
       | 0 | **Montage standard de REW**, lu en 4 fils : sortie casque (canal gauche) → 33 Ω → nœud A → $R_{sense}$ 100 Ω à 0,1 % → nœud B → dipôle mesuré (plus tard le haut-parleur), au bout du câble du haut-parleur → nœud C → corps du jack casque, **seul retour de masse**. Entrée 1 (XLR) = voie de référence, A–C ; entrée 2 (TRS, LINE) = voie de mesure, B–C. Contrôle à l'ohmmètre **avant** la mise sous tension | câblage conforme au schéma, aucun court-circuit sortie–masse |
@@ -1494,7 +1512,7 @@ réellement disqualifiante de ce projet.
       $L \pm 10$ %, $C \pm 20$ % : où atterrit vraiment $f_c$ ? Rappel de la
       formule qui fait foi, $u(f_0)/f_0 = \frac12\sqrt{(u_L/L)^2 + (u_C/C)^2}$ —
       le facteur ½ vient de $f_0 \propto (LC)^{-1/2}$. Pour ±10 %/±10 % :
-      **7,07 % en borne au pire cas, 4,08 % en incertitude-type GUM**.
+      **+11,1 % / −9,1 % en borne au pire cas, 4,08 % en incertitude-type GUM** (le « 7,07 % » écrit ici jusqu'au 02/12/2026 est la somme quadratique des demi-largeurs, pas une borne).
       **Toujours écrire le couple, jamais un nombre seul** — les deux ne se
       comparent pas aux mêmes seuils. *Fini quand* : la dispersion de $f_c$ du
       design retenu est chiffrée. *Ne jamais reprendre le « ±11 % »* qui traîne
@@ -2038,8 +2056,8 @@ Aucun test ne commence tant que le précédent n'est pas passé.
       $f \in [40;250]$ Hz telle que $|H_{PB}G_{sub}| = |H_{PH}G_{méd}|$) est à
       **±5 % de la prédiction faite avec les valeurs mesurées de $L$ et $C$**. Si
       ça ne passe pas : on diagnostique, on ne continue pas. Rappel d'écriture :
-      l'incertitude d'un LC se cite **par couple** — 7,1 % en borne au pire cas,
-      4,1 % en incertitude-type (GUM) —, jamais en nombre seul.
+      l'incertitude d'un LC se cite **par couple** — +11,1 % / −9,1 % en borne au
+      pire cas, 4,1 % en incertitude-type (GUM) —, jamais en nombre seul.
 
 - [ ] **3-E3. Mesurer les pertes d'insertion en bande passante sur 8 Ω**
       (V et I, à la puissance de référence gelée).

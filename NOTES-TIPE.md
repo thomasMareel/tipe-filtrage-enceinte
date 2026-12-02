@@ -855,9 +855,12 @@ d'inductance faite au banc d'impédance. → § 05.13
 $$f_0=\frac{1}{2\pi\sqrt{LC}}\quad\Longrightarrow\quad
 \frac{u(f_0)}{f_0}=\frac12\sqrt{\left(\frac{u_L}{L}\right)^2+\left(\frac{u_C}{C}\right)^2}$$
 Le facteur $\frac12$ est la **signature de la racine carrée** : c'est lui que la formule du
-RC du premier ordre ignorait. Pour $u_L/L=u_C/C=\pm10$ % : **7,1 % en borne au pire cas**,
+RC du premier ordre ignorait. Pour $L$ et $C$ à ±10 % : **+11,1 % / −9,1 % en borne au pire cas** (les deux
+écarts de même signe : $1/0{,}9$ et $1/1{,}1$ ; ±10 % au premier ordre),
 **4,1 % en incertitude-type** (loi rectangulaire, $u=a/\sqrt3$, convention GUM retenue) ;
-avec un condensateur électrolytique à ±20 % : 11,2 % en borne, 6,5 % en incertitude-type.
+avec un condensateur électrolytique à ±20 % : +17,9 % / −13,0 % en borne, 6,5 % en
+incertitude-type. *(Corrigé le 02/12/2026 : les « 7,1 % » et « 11,2 % » écrits ici comme
+« bornes » étaient les sommes quadratiques des demi-largeurs, ni bornes ni incertitudes-types.)*
 **Ne jamais reprendre le « 11 % » de la version 1** : il venait d'un filtre RC du premier
 ordre abandonné, et il traîne encore dans les diapositives v1 — à purger avant tout
 réemploi. → § 04.9, § 08.6, § 09.5
@@ -943,7 +946,7 @@ Les nommer ici évite d'être pris en défaut sur le critère « rigueur des dé
    `.md` et dans `index.html`, puis dans les deux présentations lors de leur refonte v2. Le
    « ± 11 % » ne subsiste plus qu'en **annexe A3** de `presentation-finale.html`, comme
    contre-exemple explicitement réfuté. Le format est **15 min + 15 min**, et l'incertitude
-   sur $f_0$ s'écrit en couple (7,1 % borne au pire cas / 4,1 % incertitude-type). → § 08.6
+   sur $f_0$ s'écrit en couple (+11,1 % / −9,1 % en borne au pire cas ; 4,1 % en incertitude-type). → § 08.6
 6. ~~**Gabarit 16:9 → 4/3**~~ — **fait** : les deux présentations et les figures de
    `analyse/figures.py` sont en 1024×768 depuis la refonte v2 ; reste seulement à signer D7.
    → § 08.2

@@ -11,9 +11,11 @@
 > au-delà, le texte est coupé. Chaque rubrique ci-dessous porte sa limite en
 > tête, et un commentaire `<!-- ... -->` quand le brouillon la dépasse.
 >
-> **Fenêtre de saisie : mi-janvier → début février 2027** (étape 1 SCEI, dates
-> 2027 [[à vérifier]]), c'est-à-dire pendant la phase 4 — donc **à rédiger dès
-> la phase 3 (nov.–déc. 2026)**. Le MCOT décrit des objectifs et une démarche :
+> **Fenêtre de saisie : du jeudi 14 janvier 2027 à 9 h au jeudi 4 février 2027 à
+> 14 h** (étape 1 SCEI ; dates officielles des Attendus 2026-2027, lues le
+> 02/12/2026, que le SCEI dit encore « susceptibles de changer »). Le texte se
+> rédige donc **en décembre 2026 – début janvier 2027** ; viser une saisie avant
+> le 28 janvier, pas le dernier jour. Le MCOT décrit des objectifs et une démarche :
 > ne pas y promettre de résultats.
 
 ## Titre
@@ -24,7 +26,7 @@ sur sa charge réelle.
 ## Professeur encadrant (étape 1 SCEI)
 
 > **Champ obligatoire du formulaire, pas une rubrique rédigée** : l'étape 1 du
-> SCEI (mi-janvier → début février 2027) saisit, à côté du titre, la
+> SCEI (14 janvier → 4 février 2027) saisit, à côté du titre, la
 > **déclaration du professeur encadrant**. Elle ne consomme aucun des 900 mots
 > du MCOT, mais c'est le seul point du cadre SCEI qui peut coûter la note
 > entière.
