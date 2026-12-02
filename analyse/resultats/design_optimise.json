@@ -2,20 +2,20 @@
   "_lisez_moi": "Design optimise par enumeration exhaustive E12 sur la charge IDENTIFIEE. Regenerable par : python analyse/tout_refaire.py",
   "statut_donnees": "SYNTHETIQUES -- aucune mesure de l enceinte du projet",
   "provenance": {
-    "date": "2026-09-16T14:44:50",
-    "python": "3.13.2",
-    "numpy": "2.4.6",
+    "date": "2026-12-02T08:13:44",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "moteur_disponible": "scipy",
     "graine": 20260914,
-    "commit_git": "78ff097782b80259cae5e496c8f6fafbcc4e8b5b",
+    "commit_git": "90b64564e575e515b6e2c66cd4aa14e649d80246",
     "module": "analyse/ts_fit.py"
   },
   "entrees": {
     "parametres_ts_json": "parametres_ts.json",
-    "sha256_parametres_ts": "0dac5bae97607f26fff39c3d31c3e76f1e36cfca83f03f9bae8ac6ed2e23e2ce",
+    "sha256_parametres_ts": "c960e08fd67c4eae1ae3df3a287b69049f88bf92a20cf0d392b165067318349f",
     "criteres_geles_json": "criteres_geles.json",
-    "sha256_criteres": "67a295e74ac4ab8367bf280a9f18c97609eb5b013dbab78fbf6a05af696be93b",
+    "sha256_criteres": "27584490d04ad923346944dee45c6ed34631aea8dd1c465db62f6c5a4ffa90dd",
     "decisions_non_gelees": [
       "meta.date_gel",
       "meta.commit_gel",
@@ -23,9 +23,6 @@
       "D1_definition_fc.definition",
       "D1_definition_fc.convention_3dB_dB",
       "D1_definition_fc.porte_phase_4_pct",
-      "D2_cible_sommation.cible",
-      "D2_cible_sommation.f_cible_Hz",
-      "D2_cible_sommation.polarite_voie_medium",
       "D3_niveaux_ecoute.grandeur_de_reference",
       "D3_niveaux_ecoute.niveau_faible",
       "D3_niveaux_ecoute.niveau_fort",
@@ -55,9 +52,6 @@
       "D7_figures.format",
       "D7_figures.largeur_px",
       "D7_figures.hauteur_px",
-      "D8_type_caisse.type",
-      "D8_type_caisse.date_du_constat",
-      "D8_type_caisse.n_parametres_fit",
       "tests_non_regression.commit_gel"
     ]
   },
@@ -139,30 +133,30 @@
     "C2_F": 0.00012,
     "L2_H": 0.01,
     "lisible": "18 mH / 27 uF | 120 uF / 10 mH",
-    "J": 12.609454708197573,
+    "J": 12.609454708859346,
     "modele_de_self": "selfs de Brooks, fil 1,4 mm (D6 non gelee)",
     "r1_ohm": 1.6368387652753655,
     "r2_ohm": 1.150382850636159,
     "n_combinaisons": 331776,
-    "duree_s": 3.4513676166534424,
+    "duree_s": 1.1914470195770264,
     "termes": {
-      "J": 12.609454708197571,
-      "somme_dB": 3.7449375623304015,
-      "voies_dB": 8.216375227207829,
-      "phase_deg": 12.962838373186834,
+      "J": 12.609454708859346,
+      "somme_dB": 3.7449375627883406,
+      "voies_dB": 8.216375227813852,
+      "phase_deg": 12.962838365143055,
       "prix_EUR": 0.0,
       "pertes_W": 0.0,
       "penalite": 0.0,
       "zin_min": 5.26820296104464,
-      "voie_grave_dB": 3.782928280511827,
+      "voie_grave_dB": 3.7829282811178517,
       "voie_medium_dB": 4.433446946696002,
       "P_grave": 0.0,
       "P_medium": 0.0,
-      "zin_min_grave": 7.083172126137169,
+      "zin_min_grave": 7.083172121146254,
       "zin_min_medium": 5.26820296104464,
-      "V_C1_crete": 140.26324417733838,
+      "V_C1_crete": 140.2632442606999,
       "V_C2_crete": 170.15896860256703,
-      "I_C1_crete": 2.485633172830462,
+      "I_C1_crete": 2.4856331743077282,
       "I_C2_crete": 14.204681992859296,
       "r1": 1.6368387652753655,
       "r2": 1.150382850636159,
@@ -198,7 +192,7 @@
         90.3201070136682,
         92.98597723186849,
         95.73053274236162,
-        98.5560960045009,
+        98.55609600450089,
         101.46505802688564,
         104.45988039064689,
         107.54309733245191,
@@ -223,7 +217,7 @@
         186.9002348912106,
         192.41674485167516,
         198.09607901705104,
-        203.9430432740119,
+        203.94304327401187,
         209.962585358822,
         216.1597990441393,
         222.5399284493969,
@@ -248,12 +242,12 @@
     "retenue": "selfs de Brooks, fil 1,4 mm (D6 non gelee)",
     "selfs_ideales": {
       "design": "22 mH / 10 uF | 82 uF / 15 mH",
-      "J_avec_selfs_ideales": 14.482300658460144,
-      "J_reevalue_avec_sa_vraie_dcr": 13.364567347006377
+      "J_avec_selfs_ideales": 14.482300659325889,
+      "J_reevalue_avec_sa_vraie_dcr": 13.364567347825053
     },
     "selfs_brooks": {
       "design": "18 mH / 27 uF | 120 uF / 10 mH",
-      "J": 12.609454708197573
+      "J": 12.609454708859346
     }
   },
   "comparaison_cibles": {
@@ -263,7 +257,7 @@
       "C1_F": 2.7000000000000002e-05,
       "C2_F": 0.00012,
       "L2_H": 0.01,
-      "J": 12.609454708197573,
+      "J": 12.609454708859346,
       "pole_Hz": 250.5672461585584,
       "retenue_pour_le_recit": true
     },
@@ -273,7 +267,7 @@
       "C1_F": 1e-05,
       "C2_F": 6.8e-05,
       "L2_H": 0.015,
-      "J": 13.924532029330285,
+      "J": 13.924532031157664,
       "pole_Hz": 343.9446559123063,
       "retenue_pour_le_recit": false
     },
@@ -283,7 +277,7 @@
       "C1_F": 1e-05,
       "C2_F": 6.8e-05,
       "L2_H": 0.015,
-      "J": 13.924532029330285,
+      "J": 13.924532031157664,
       "pole_Hz": 343.9446559123063,
       "retenue_pour_le_recit": false
     }
@@ -294,25 +288,25 @@
     "C1_F": 0.00015,
     "C2_F": 0.00015,
     "L2_H": 0.018,
-    "J": 14.94396644739819,
+    "J": 14.943966448233652,
     "termes": {
-      "J": 14.94396644739819,
-      "somme_dB": 4.603235663928315,
-      "voies_dB": 9.603851119847134,
-      "phase_deg": 14.737593272454808,
+      "J": 14.943966448233652,
+      "somme_dB": 4.603235664184213,
+      "voies_dB": 9.603851120873008,
+      "phase_deg": 14.737593263528629,
       "prix_EUR": 0.0,
       "pertes_W": 0.0,
       "penalite": 0.0,
-      "zin_min": 3.288285526058228,
-      "voie_grave_dB": 4.257453167101818,
+      "zin_min": 3.2882855248380105,
+      "voie_grave_dB": 4.257453168127692,
       "voie_medium_dB": 5.346397952745316,
       "P_grave": 0.0,
       "P_medium": 0.0,
-      "zin_min_grave": 3.288285526058228,
+      "zin_min_grave": 3.2882855248380105,
       "zin_min_medium": 3.530679599951679,
-      "V_C1_crete": 228.59311840802252,
+      "V_C1_crete": 228.593118493675,
       "V_C2_crete": 256.3380938280888,
-      "I_C1_crete": 19.4589195749448,
+      "I_C1_crete": 19.458919582235943,
       "I_C2_crete": 21.19511148406188,
       "r1": 1.6368387652753655,
       "r2": 1.6368387652753655,
@@ -348,7 +342,7 @@
         90.3201070136682,
         92.98597723186849,
         95.73053274236162,
-        98.5560960045009,
+        98.55609600450089,
         101.46505802688564,
         104.45988039064689,
         107.54309733245191,
@@ -373,7 +367,7 @@
         186.9002348912106,
         192.41674485167516,
         198.09607901705104,
-        203.9430432740119,
+        203.94304327401187,
         209.962585358822,
         216.1597990441393,
         222.5399284493969,
@@ -400,7 +394,7 @@
   "plateau": {
     "n_dans_plateau": 30,
     "seuil_pct": 1.0,
-    "ecart_2e_pct": 0.054293015765383146,
+    "ecart_2e_pct": 0.054293014720641075,
     "verdict": "l'optimum est PLAT : 30 designs de la grille sont a moins de 1.0 % de J (le 2e meilleur n'est qu'a 0.05 %). Il faut donc parler d'une FAMILLE de designs equivalents et choisir dans cette famille sur la disponibilite, le prix ou la DCR mesuree -- pas sur la troisieme decimale de J.",
     "classement": [
       {
@@ -409,7 +403,7 @@
         "C1": 2.7000000000000002e-05,
         "C2": 0.00012,
         "L2": 0.01,
-        "J": 12.609454708197573
+        "J": 12.609454708859346
       },
       {
         "rang": 2,
@@ -417,7 +411,7 @@
         "C1": 2.2000000000000003e-05,
         "C2": 0.00012,
         "L2": 0.01,
-        "J": 12.616300761430224
+        "J": 12.61630076196062
       },
       {
         "rang": 3,
@@ -425,7 +419,7 @@
         "C1": 3.3e-05,
         "C2": 0.00012,
         "L2": 0.01,
-        "J": 12.620842603839998
+        "J": 12.620842604707214
       },
       {
         "rang": 4,
@@ -433,7 +427,7 @@
         "C1": 1e-05,
         "C2": 0.00012,
         "L2": 0.01,
-        "J": 12.621163345880607
+        "J": 12.621163347106219
       },
       {
         "rang": 5,
@@ -441,54 +435,54 @@
         "C1": 1.2e-05,
         "C2": 0.00012,
         "L2": 0.01,
-        "J": 12.62426640489781
+        "J": 12.624266406202937
       }
     ]
   },
   "contraintes": {
     "optimise": {
       "V_C_crete": {
-        "C1": 140.2769496952654,
+        "C1": 140.2769497786236,
         "C2": 170.19604507898592
       },
       "I_L_crete": {
-        "L1": 10.563531676860688,
+        "L1": 10.563531684308314,
         "L2": 19.18869962509242
       },
       "Zin_min": 5.2687094036204645,
       "ok": true,
-      "Zin_min_grave": 7.084103122386627,
+      "Zin_min_grave": 7.084103117392108,
       "Zin_min_medium": 5.2687094036204645,
-      "Zin_min_parallele": 3.4809893734867834
+      "Zin_min_parallele": 3.4809893728120564
     },
     "catalogue": {
       "V_C_crete": {
-        "C1": 228.42541244716966,
+        "C1": 228.42541253281755,
         "C2": 256.22273617904835
       },
       "I_L_crete": {
-        "L1": 22.76509133361705,
+        "L1": 22.765091342075188,
         "L2": 23.696342047295808
       },
-      "Zin_min": 3.2871885571999986,
+      "Zin_min": 3.287188555978677,
       "ok": false,
-      "Zin_min_grave": 3.2871885571999986,
+      "Zin_min_grave": 3.287188555978677,
       "Zin_min_medium": 3.530843471999444,
-      "Zin_min_parallele": 1.76670180043258
+      "Zin_min_parallele": 1.7667018000782952
     }
   },
   "energie": {
     "_lisez_moi": "Satellite SOBRIETE (§ 06). w_W = 0 : ces watts n entrent PAS dans J, mais ils existent physiquement. La fraction est evaluee SPECTRALEMENT sur Z(f), pas lue sur 8 ohm resistifs.",
     "pertes_joule_W": {
-      "optimise": 1.9467058769339096,
-      "catalogue": 3.338605480605926
+      "optimise": 1.9467058772753212,
+      "catalogue": 3.3386054810511325
     },
     "fraction_de_P_ref": {
-      "optimise": 0.19467058769339096,
-      "catalogue": 0.3338605480605926
+      "optimise": 0.19467058772753212,
+      "catalogue": 0.33386054810511323
     },
     "fraction_catalogue_8ohm": 0.16985225187884465,
-    "P_etoile_croisement_W": 2.05475313317493,
+    "P_etoile_croisement_W": 2.054753132814569,
     "hypotheses": "ORDRES DE GRANDEUR ETIQUETES -- AUCUNE MESURE. P_0, eta et le profil d usage sont les trois grandeurs qui tranchent (§ 06.8) et elles seront relevees au wattmetre en phase 4."
   },
   "netlists": {
