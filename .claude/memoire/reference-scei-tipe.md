@@ -19,8 +19,11 @@ confirme : exposé de 15 min, PDF 4/3 ≤ 5 Mo, **au grand maximum 10 lignes de 
 par diapositive**, diapositives **numérotées**, nom, prénom et **numéro d'inscription**
 en première page, **ne pas mentionner le nom du lycée**, listings en double exemplaire
 papier **sur fond blanc** et en annexe après la conclusion. Il ne contient **aucune
-règle sur l'usage de l'IA** ; ses six critères incluent « Appropriation et capacité à
-apprendre », et l'encadrant atteste un « travail personnel constaté ».
+règle sur l'usage de l'IA**, mais **une charte IA distincte existe depuis novembre
+2026** (fiche `reference-charte-ia-scei.md`) ; ses six critères incluent
+« Appropriation et capacité à apprendre », et l'encadrant atteste un « travail
+personnel constaté ». Oraux de la filière PT : **du 21 juin au 10 juillet 2027**
+(page TIPE du SCEI, lue le 02/12/2026).
 
 Vérifié le 2026-09-03 sur scei-concours.fr (page TIPE session 2026, Attendus
 pédagogiques 2025-2026 màj 21/11/2025) et au BO ESR n° 5 du 29/01/2026 ;

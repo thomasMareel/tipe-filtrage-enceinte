@@ -44,4 +44,5 @@ l'environnement. Migrée le 15/11/2026 depuis la mémoire locale du premier comp
 
 - [Travailler depuis plusieurs comptes](project-travail-multi-comptes.md) — GitHub seule source de vérité : pull au début, commit + push à la fin, une session à la fois
 - [Environnement Windows d'origine](project-environnement-session.md) — PowerShell 5.1, Python cp1252, fins de ligne, workflows, export PDF
+- [Charte IA du SCEI](reference-charte-ia-scei.md) — novembre 2026 : l'IA se déclare (carnet de bord des requêtes, annexe de prompts) ; Thomas d'abord, Claude ensuite
 - [Cadre SCEI](reference-scei-tipe.md) — oral 15 + 15 min, PDF 4/3 ≤ 5 Mo, MCOT et DOT ; détail dans REFERENCE-TECHNIQUE.md § 08

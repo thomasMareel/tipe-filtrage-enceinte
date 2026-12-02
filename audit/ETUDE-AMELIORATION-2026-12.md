@@ -14,8 +14,8 @@
 
 Trois recherches indépendantes, puis un recoupement :
 
-- **le jury** : Attendus pédagogiques 2026-2027, rapports de l'épreuve, programme
-  officiel de la filière PT (section 1.2 et annexe A) ;
+- **le jury** : Attendus pédagogiques 2026-2027, charte IA du SCEI, rapports de
+  l'épreuve, programme officiel de la filière PT (section 1.2 et annexe A) ;
 - **l'état de l'art** : ce que les ingénieurs font face à ce problème, avec les
   sources citables (section 3.5 et annexe B) ;
 - **les chiffres** : onze stratégies de filtrage comparées sur la charge
@@ -70,6 +70,12 @@ de l'année — et elle n'était pas dans le projet.
    quatre selfs, les huit critères, les trente-six décisions à geler.
 7. **Fabriquer peu, mais tout vérifier** : deux bobines (une à prise, une en fil
    fin), trois condensateurs, deux résistances.
+
+**Un fait nouveau pèse sur tout cela** : le SCEI a publié fin novembre une
+**charte d'usage de l'IA**. L'IA est autorisée, mais chaque requête utile doit
+être consignée dans un carnet de bord, les éléments faits avec l'IA identifiés
+dans la présentation, et rien ne doit être retenu que tu ne puisses expliquer et
+tester (section 6.4). Les modifications 2 et 5 en deviennent presque obligatoires.
 
 **Ce que cela donne** : environ **55 h avant mi-mars** et 20 h après les écrits,
 **150 à 230 €** de composants, quatre expériences faites chez toi, un résultat
@@ -440,14 +446,41 @@ Le montage de mesure et son étalonnage ; les cotes de la caisse et la prédicti
 de f_b ; deux bobines ; trois filtres ; une douzaine de courbes. Tout se passe
 chez toi, avec ton matériel.
 
-### 6.4 Ce que fait Claude, et comment le dire
+### 6.4 Ce que fait Claude, et comment le déclarer : la charte IA du SCEI
 
-- Claude a servi à **préparer** (protocoles, vérification des formules, recherche
-  documentaire) et à **contrôler** (un second calcul, indépendant du tien).
-- Le calcul présenté, les montages, les mesures et les conclusions sont de toi.
-- À dire simplement, sans attendre la question, et à M. Chevalier d'abord : c'est
-  lui qui atteste le travail personnel.
-- Les listings apportés à l'oral sont **les tiens**, pas les 20 000 lignes du dépôt.
+Le SCEI a publié fin novembre 2026 une **charte d'usage de l'IA** (annexe A.1).
+Elle autorise l'IA, et elle impose de la déclarer. Pour ce projet, où l'IA a
+beaucoup servi, cela veut dire cinq choses concrètes :
+
+1. **Signer la charte à l'étape 1** (14 janvier – 4 février), en sachant ce
+   qu'elle engage.
+2. **Tenir un carnet de bord des requêtes** : chaque requête dont le résultat est
+   utilisé, avec l'outil, sa version, le type de licence et la fin poursuivie. Il
+   se saisit à l'étape 2. Un brouillon est ouvert dans le dépôt (`CARNET-IA.md`) ;
+   les textes exacts de tes requêtes de cette conversation t'ont été remis à part.
+   **Les requêtes d'avant le 15 novembre sont à retrouver dans l'historique de tes
+   autres comptes** : c'est le travail le plus ingrat, à faire tôt.
+3. **Identifier dans les diapositives ce qui vient de l'IA**, et mettre en annexe
+   les principaux prompts.
+4. **Dans le MCOT**, signaler le rôle de l'IA à part de la bibliographie, et ne
+   citer que des références que tu as retrouvées et lues toi-même — y compris
+   celles de l'annexe B, qui sont des suggestions.
+5. **Ne garder que ce que tu comprends et peux tester.** C'est la règle qui tranche
+   le sort des 20 000 lignes du dépôt : tu ne peux pas en répondre ligne à ligne,
+   donc elles ne peuvent pas être présentées comme ton programme.
+
+Ce que cela donne dans le scénario B :
+
+- Claude sert à **préparer** (protocoles, recherche documentaire) et à **contrôler**
+  (un second calcul, indépendant du tien) — usages déclarés au carnet.
+- **Le calcul présenté, les montages, les mesures et les conclusions sont de toi** :
+  c'est « la valeur ajoutée exclusive du candidat », la seule chose notée.
+- Les listings apportés à l'oral sont **les tiens**.
+- **En parler à M. Chevalier maintenant** : la charte dit de demander conseil à
+  l'encadrant en cas de doute, et c'est lui qui atteste le travail personnel.
+- Désormais, **tu formules d'abord, l'IA vient ensuite** : la charte demande que le
+  candidat « formule son besoin et engage une réflexion personnelle » avant de
+  solliciter un outil.
 
 ### 6.5 Une bonne source de vérification : la précision de lecture de f_b
 
@@ -578,9 +611,14 @@ ignore encore les pavillons.
 
 1. **Choisir le scénario** — A, B ou C. La recommandation est B.
 2. **En parler à M. Chevalier** avant de changer le texte du MCOT : la question
-   change de formulation, pas d'objet.
-3. **Décider du côté médium** : calcul seul, ou construction aussi.
-4. **Décider de la résistance des bobines** (1,5 ou 2 Ω), au vu du devis.
+   change de formulation, pas d'objet. Lui montrer aussi la charte IA et le carnet
+   de bord (section 6.4).
+3. **Retrouver tes requêtes d'avant le 15 novembre** dans l'historique de tes
+   comptes, pour le carnet de bord.
+4. **Choisir le premier positionnement thématique** : « Électronique » est
+   recommandé (annexe A.3).
+5. **Décider du côté médium** : calcul seul, ou construction aussi.
+6. **Décider de la résistance des bobines** (1,5 ou 2 Ω), au vu du devis.
 
 Rien de tout cela ne retarde l'étape 1 : la commande et la mesure de Z(f) sont
 les mêmes dans les trois scénarios.
@@ -589,8 +627,135 @@ les mêmes dans les trois scénarios.
 
 ## Annexe A — Jury et programme
 
-*À compléter avec le retour de la recherche sur les rapports de l'épreuve et le
-programme officiel de PT (en cours au moment de la rédaction).*
+Recherche rendue le 02/12/2026 au soir. Documents **lus** : la charte IA du SCEI
+(novembre 2026), le règlement de la session 2027 (page TIPE du SCEI), les rapports
+annuels de l'épreuve 2017 et 2021, le bilan 2019, les exemples de MCOT de la filière
+PT (session 2026), les programmes officiels de PTSI et de PT. **Aucun rapport annuel
+de l'épreuve commune n'a été trouvé après 2021.** Deux autres jurys (Saint-Cyr 2024
+et 2025, ENS 2024) ont été lus à titre d'éclairage : ils ne lient pas le jury de la
+banque PT.
+
+### A.1 La charte IA du SCEI — le fait nouveau le plus important
+
+Publiée fin novembre 2026 (annexe 7 de la Notice commune 2026-2027,
+<https://www.scei-concours.fr/tipe/Charte_IA_TIPE.pdf>), **vérifiée par relecture
+directe du document**. Elle ne figure pas dans les Attendus, qui datent de juillet.
+
+- **L'IA est autorisée** : elle « n'est ni ignorée ni proscrite ».
+- **Elle se déclare systématiquement**, pour « générer du code, concevoir une
+  expérience, synthétiser des documents, produire ou analyser des données, générer
+  (totalement ou partiellement) les supports du TIPE ».
+- **Carnet de bord** : « chaque requête (ou prompt) ayant mené à un résultat utilisé
+  dans le projet doit être consignée », avec l'outil, « sa version et son type de
+  licence », et la fin poursuivie. Il se saisit **à l'étape 2** ; « un carnet de
+  bord vide est donc synonyme d'une non-utilisation des outils de l'IA ».
+- **Présentation** : « une annexe en fin de présentation qui recense les principaux
+  prompts », et dans le corps, « les éléments élaborés avec l'aide de l'IA doivent
+  être identifiés explicitement ».
+- **MCOT et bibliographie** : signaler le rôle de l'IA à part des références ; « les
+  références suggérées doivent être retrouvées, consultées et vérifiées avant
+  d'être citées ».
+- **Fond** : « toute donnée, équation ou ligne de code fournie par une IA doit être
+  vérifiée, comprise et, lorsque cela s'y prête, testée par le candidat. Il ne doit
+  pas retenir un résultat dont il ne peut évaluer l'exactitude ou la pertinence. »
+- **Ce qui est noté** : « la valeur ajoutée exclusive du candidat : l'originalité de
+  l'expérimentation (réalisation concrète, modélisation, simulation…), la pertinence
+  de l'analyse critique et la capacité à prendre du recul ».
+- **Ni sanction automatique ni barème distinct**, mais « l'utilisation non déclarée
+  d'une IA pour présenter comme exclusivement personnel un travail qu'elle a
+  produit constitue un manquement à la transparence » et « peut relever d'une fraude ».
+- **Signature** : à l'étape 1 (14 janvier – 4 février 2027), d'après la page TIPE
+  du SCEI.
+- **En cas de doute sur un usage**, le candidat « demande conseil à son enseignant
+  encadrant ».
+
+**Ce que cela change pour ce projet** : voir la section 6.4. En bref, la charte
+rend obligatoire ce que tes deux priorités demandaient déjà, et elle donne raison
+au scénario B : ce qui est noté, c'est l'expérience, l'analyse et un calcul que tu
+maîtrises — pas 20 000 lignes produites avec une IA.
+
+### A.2 Ce que les rapports récompensent et sanctionnent
+
+- **Taille du sujet** — rapport 2021 : « il n'est ni trop élémentaire, ni trop
+  ambitieux ». Saint-Cyr 2024 : gare aux « sujets trop ambitieux qui ne leur
+  permettent pas d'apporter une conclusion à leur problématique ». ENS 2024 : une
+  « question accessible et néanmoins intéressante » traitée avec rigueur « sera
+  toujours favorisée dans la notation par rapport à l'utilisation de gros moyens ».
+- **Modèle et mesure** — rapport 2021 : « des allers-retours entre théorie et
+  expérience ». Saint-Cyr 2024 : « un montage qui fonctionne, même original et
+  complexe, ne suffit pas. Il doit être analysé quantitativement ».
+- **Incertitudes et appareils** — rapport 2021 : « ne pas négliger les incertitudes
+  expérimentales et connaissance des appareils de mesure utilisés ». ENS 2024 : on
+  peut demander « d'expliquer le fonctionnement des appareils de mesure utilisés ou
+  de détailler l'algorithme utilisé par un programme ».
+- **Programmes** — règlement 2027 : le listing des programmes développés est
+  présenté sur papier et annexé ; rapport 2021 : « le candidat doit s'attendre à
+  être interrogé sur certains points de ces programmes ». ENS 2024 : « l'usage de
+  boîtes noires […] n'est pas recommandé ».
+- **Entretien** — Saint-Cyr 2025 : « tout calcul présenté doit pouvoir être
+  justifié. Ceux de niveau CPGE doivent pouvoir être retrouvés rapidement au
+  tableau » ; « il n'est donc pas judicieux d'introduire des concepts non maîtrisés ».
+- **Thème** — rapport 2021 : « le degré d'adéquation au thème […] a en général un
+  impact sur la note finale ».
+- **Authenticité** — Saint-Cyr 2025 : « des photos des expériences en présence des
+  candidats ». Un travail « réalisé précipitamment en fin d'année a toutes les
+  chances d'être rapidement détecté ».
+- **Forme** — rapport 2017 (un examinateur) : « une phrase claire de dix mots au
+  début de la présentation aurait suffi ». Saint-Cyr 2025 : police de 16 points au
+  moins, éviter les fonds sombres.
+- **Barème** : six critères, plus, d'après le rapport 2021, un septième de
+  « valorisation » (originalité, prise de risques) laissé aux examinateurs. Aucune
+  pondération officielle n'a été trouvée.
+
+### A.3 Le premier positionnement thématique
+
+Pour la filière PT, les binômes associent un spécialiste de génie électrique et un
+de génie mécanique (rapport 2017). D'après le bilan 2019, **tous les examinateurs
+de PT couvrent « Électronique »**, contre un tiers pour « Physique ondulatoire »
+(où est rangée l'acoustique). Le libellé officiel d'« Électronique » (Sciences
+industrielles) cite « électroacoustique » et « filtres ». **Recommandation :
+Électronique en premier positionnement.** Ajouter « Informatique » attire un
+examinateur informaticien sur le code : à ne faire que si le calcul est vraiment
+le tien.
+
+### A.4 Ce qui est au programme de PT, et ce qui n'y est pas
+
+| Notion du projet | Statut |
+|---|---|
+| Impédances complexes, régime sinusoïdal forcé, résonance d'un circuit RLC, facteur de qualité | **au programme** (PTSI, physique) |
+| Filtres d'ordre 1 et 2, diagrammes de Bode, fonction de transfert | **au programme**, avec des limites (le passe-haut d'ordre 2 n'est pas listé) |
+| Effet de la charge sur un filtre (impédances d'entrée et de sortie) | **au programme** |
+| Mesure d'une impédance sur un diviseur de tension ; carte d'acquisition | **au programme** (PTSI) |
+| Puissance active en régime sinusoïdal | **au programme** en sciences industrielles |
+| Inductance d'un solénoïde long, énergie d'une bobine, effet Joule | **au programme** |
+| Oscillateur mécanique amorti, analogies électromécaniques | **au programme** (PTSI) |
+| Incertitudes de type A et B, écart normalisé, simulation de Monte-Carlo | **au programme**, Monte-Carlo cité explicitement |
+| Identification d'un modèle à partir d'une réponse fréquentielle | **au programme** en sciences industrielles |
+| Dichotomie, méthode de Newton, régression linéaire | **au programme** |
+| Haut-parleur électrodynamique | **à la marge** (cité une fois comme exemple d'induction) |
+| Ondes sonores, acoustique | **à la marge** en PTSI, absentes en PT |
+| Inductance d'une bobine courte à plusieurs couches | **hors programme** |
+| Butterworth, gabarit | **hors programme** nommément |
+| Paramètres de Thiele et Small, bass-reflex, résonateur de Helmholtz | **hors programme** |
+| Moindres carrés non linéaires, algorithmes d'optimisation | **hors programme** |
+
+**Lecture** : le cœur du scénario B — un diviseur de tension chargé par une
+impédance complexe, une résonance, un circuit bouchon, une puissance active, des
+incertitudes — est **dans le programme**. Ce qui en sort (Thiele et Small, le
+bass-reflex, la bobine de Brooks) doit être soit redémontré avec les outils du
+programme, soit présenté comme un résultat admis et cité, avec ses hypothèses.
+L'ajustement à huit paramètres par moindres carrés non linéaires était à la fois
+hors programme et inutile : une raison de plus de le sortir du chemin.
+
+### A.5 TIPE voisins
+
+Très peu de traces publiques, aucune sous l'angle « filtre sur charge réelle ».
+Les exemples de MCOT publiés par le SCEI pour la filière PT portent sur des objets
+construits et dimensionnés (un appareil à raclette, un viseur astronomique), avec
+des DOT de cinq à huit jalons datés, échecs compris. Sur les forums, les projets
+d'enceinte se voient reprocher leur légèreté scientifique et la faiblesse de leur
+état de l'art : c'est ce que la mesure, le calcul et la bibliographie de l'annexe B
+doivent éviter.
 
 ## Annexe B — Références pour le MCOT
 

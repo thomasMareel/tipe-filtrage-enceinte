@@ -34,6 +34,14 @@
   mais avec 27 % de rendement électrique. Recommandation : recentrer la question
   sur ce compromis fidélité / sobriété (scénario B). **Décision de Thomas en attente.**
 
+- **Charte IA du SCEI découverte et lue** (publiée fin novembre 2026) : l'IA est
+  autorisée mais se déclare — carnet de bord des requêtes à l'étape 2, annexe de
+  prompts dans la présentation, signature à l'étape 1. `CARNET-IA.md` ouvert ; le
+  texte exact des requêtes de Thomas depuis le 15/11 lui a été remis hors dépôt.
+  Annexe A de l'étude complétée (rapports de jury, programme de PT,
+  positionnement « Électronique » recommandé). Mesure « évents bouchés » ajoutée au
+  livret (B2) et à la fiche de l'étape 1.
+
 ## Entrées antérieures (recopiées de `CLAUDE.md`, § « État actuel » au 25/11/2026)
 
 - [x] **Présentation du 18/11 faite** : « très bien passée » (Thomas, 25/11/2026). Il

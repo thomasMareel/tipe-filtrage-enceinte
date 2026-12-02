@@ -33,10 +33,10 @@
 
 | Date | Quoi | Source |
 |---|---|---|
-| **14 janv. 2027 9 h → 4 févr. 2027 14 h** | Étape 1 SCEI : titre, encadrant, motivation (50 mots), ancrage (50), MCOT (bibliographie 650, problématique 50, objectifs 100, 2 à 10 références, 5 mots-clés FR + EN, positionnements) | Attendus pédagogiques TIPE 2026-2027, lus le 02/12/2026 |
-| **24 févr. 2027 9 h → 8 juin 2027 14 h** | Étape 2 : PDF de la présentation (4/3, ≤ 5 Mo) et DOT | idem |
+| **14 janv. 2027 9 h → 4 févr. 2027 14 h** | Étape 1 SCEI : titre, encadrant, motivation (50 mots), ancrage (50), MCOT (bibliographie 650, problématique 50, objectifs 100, 2 à 10 références, 5 mots-clés FR + EN, positionnements), **signature de la charte IA** | Attendus pédagogiques TIPE 2026-2027 et page TIPE du SCEI, lus le 02/12/2026 |
+| **24 févr. 2027 9 h → 8 juin 2027 14 h** | Étape 2 : PDF de la présentation (4/3, ≤ 5 Mo), DOT, **carnet de bord de l'usage de l'IA** | idem ; charte IA du SCEI |
 | **10 juin 2027 9 h → 18 juin 2027 14 h** | Étape 3 : validation par M. Chevalier (8 jours) | idem |
-| fin juin – juillet 2027 | Oraux (15 min + 15 min) | sessions précédentes |
+| **21 juin → 10 juillet 2027** | Oraux de la filière PT (15 min + 15 min) | page TIPE du SCEI, lue le 02/12/2026 |
 | 19 déc. 2026 → 3 janv. 2027 | Vacances de Noël : **lycée fermé** (GBF, oscilloscope, multimètre du lycée inaccessibles) | calendrier scolaire national — à confirmer pour ton lycée |
 | fin avril – début mai 2027 | Écrits de la banque PT | **à confirmer** (dates 2027 non lues à la source) |
 
@@ -58,31 +58,37 @@ livret (groupes A et B).
 2. **Voir M. Chevalier** : son compte sur `lycees.scei-concours.fr` ; la fenêtre du
    10 au 18 juin ; un créneau au lycée **avant le 18 décembre** pour l'inventaire
    et l'essai d'export de l'oscilloscope ; comment faire la contre-mesure B4
-   (emprunter GBF et oscilloscope, ou apporter l'enceinte).
+   (emprunter GBF et oscilloscope, ou apporter l'enceinte) ; **la charte IA du
+   SCEI et la façon dont l'IA a servi dans ce projet** (`CARNET-IA.md`).
 3. **Demander un prix pour le fil émaillé** (1,5 mm, 5 à 6 kg) : c'est une demande
    de prix, pas une commande.
+4. **Retrouver dans l'historique de tes comptes Claude les requêtes d'avant le
+   15 novembre** et les ranger avec le carnet de bord (`CARNET-IA.md`) : la charte
+   IA du SCEI les demande à l'étape 2, et plus on attend, plus c'est pénible.
 
 **Avant les vacances (18 décembre)**
 
-4. Inventaire du matériel du lycée et **essai d'export de l'oscilloscope**
+5. Inventaire du matériel du lycée et **essai d'export de l'oscilloscope**
    (`PARCOURS.md` 1-B1, 1-B2).
-5. Si les pièces sont arrivées : étalons au multimètre (A1) et chaîne GBF +
+6. Si les pièces sont arrivées : étalons au multimètre (A1) et chaîne GBF +
    oscilloscope sur les étalons (A6), au lycée.
 
 **Pendant les vacances (19 décembre – 3 janvier), à la maison**
 
-6. **Cotes des évents et de la caisse, puis prédiction de f_b, datée et signée,
+7. **Cotes des évents et de la caisse, puis prédiction de f_b, datée et signée,
    avant toute mesure** (B5).
-7. Jig, étalonnage dans REW, validation sur la 10 Ω et les condensateurs (A2 à A5).
-8. Z(f) du caisson et du bloc médiums (B1 à B3) — **voir la décision 1 ci-dessous**.
-9. Brouillon complet du MCOT (`MCOT.md` : la bibliographie fait 124 mots sur 650,
+8. Jig, étalonnage dans REW, validation sur la 10 Ω et les condensateurs (A2 à A5).
+9. Z(f) du caisson et du bloc médiums (B1 à B3), dont le balayage évents bouchés —
+   **voir la décision 1 ci-dessous**. **Photographier chaque montage, toi dans le
+   cadre** : les jurys le recommandent comme preuve du travail personnel.
+10. Brouillon complet du MCOT (`MCOT.md` : la bibliographie fait 124 mots sur 650,
    la motivation est vide, l'ancrage et les objectifs dépassent leur limite).
 
 **Janvier**
 
-10. Recoupement des deux chaînes au lycée (A6, A7) s'il n'a pas pu se faire avant.
-11. **Saisie de l'étape 1 SCEI entre le 14 et le 28 janvier** (limite : 4 février
-    14 h). Elle ne demande aucune mesure.
+11. Recoupement des deux chaînes au lycée (A6, A7) s'il n'a pas pu se faire avant.
+12. **Saisie de l'étape 1 SCEI entre le 14 et le 28 janvier** (limite : 4 février
+    14 h), avec la **signature de la charte IA**. Elle ne demande aucune mesure.
 
 La suite (calcul, bobinage, mesures des filtres) **dépend du scénario** que tu
 retiendras : elle sera écrite ici à ce moment-là. Dans le scénario recommandé,
@@ -103,9 +109,12 @@ bobines faites ; **14 mars**, trois filtres mesurés.
 2. **Le scénario du TIPE** : A (resserrer seulement), **B (recentrer, recommandé)**
    ou C (centrer sur la bobine) — `audit/ETUDE-AMELIORATION-2026-12.md`, section 4.
    À voir avec M. Chevalier avant de toucher au texte du MCOT.
-3. **Signer les décisions déjà prises** dans `DECISIONS-PHASE-0.md` (D2, option E
+3. **Le premier positionnement thématique** : « Électronique » (Sciences
+   industrielles) est recommandé — tous les examinateurs de PT le couvrent, et son
+   libellé cite « électroacoustique » et « filtres » (étude, annexe A.3).
+4. **Signer les décisions déjà prises** dans `DECISIONS-PHASE-0.md` (D2, option E
    de D5, D6, D9) — aucune ne l'est — ou les amender après l'étude.
-4. **Le niveau fort** : la borne de ≈ 41 V eff tirée de D6 dépasse le plafond de
+5. **Le niveau fort** : la borne de ≈ 41 V eff tirée de D6 dépasse le plafond de
    20 V eff du livret et la tenue de condensateurs de 250 V ; et dès 9 V le champ
    proche atteint ≈ 125 dB (calcul du livret, sensibilité supposée), au-dessus du
    niveau maximal de beaucoup de micros de mesure — celui du tien est inconnu. À

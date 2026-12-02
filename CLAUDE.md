@@ -107,6 +107,10 @@ Détail des phases, portes de validation, critères et calendrier :
 - **ETAT.md** — **où on en est, le calendrier recalé, les prochaines actions** :
   une page, tenue à jour à chaque session ; les autres documents y renvoient.
 - **JOURNAL.md** — l'historique daté (ce qui a été fait, quand) ; matière du DOT.
+- **CARNET-IA.md** — le **carnet de bord de l'usage de l'IA**, exigé par la charte IA
+  du SCEI (voir § Conventions) : une ligne par requête de Thomas dont le résultat
+  reste dans le projet (date, fin poursuivie, ce qui en est sorti). **À compléter à
+  la fin de chaque session.**
 - **audit/AUDIT-2026-12-02.md** — l'audit complet du 02/12/2026 : ce qui est
   vérifié, ce qui a été corrigé, ce qui reste faux ou périmé (document par
   document), la faisabilité (calendrier, budget, mesures).
@@ -410,6 +414,19 @@ Détail des phases, portes de validation, critères et calendrier :
   (MathJax 3). Ne pas transposer une syntaxe dans l'autre format.
 - **Pas d'invention de résultats** : tout chiffre non mesuré est un placeholder
   explicite (`<!-- TODO -->` ou bloc `.placeholder`).
+- **Charte IA du SCEI (publiée fin novembre 2026, lue le 02/12/2026 ; fiche
+  mémoire `reference-charte-ia-scei.md`).** L'IA est autorisée mais se **déclare
+  systématiquement** : carnet de bord des requêtes (outil, version, licence, fin
+  poursuivie) saisi à l'étape 2 ; annexe de prompts et éléments faits avec l'IA
+  identifiés dans la présentation ; mention dans le MCOT ; charte signée à
+  l'étape 1 ; rien ne doit être retenu que Thomas ne puisse expliquer et tester.
+  **Conséquences pour toute session de Claude** : (1) en fin de session, ajouter à
+  `CARNET-IA.md` les requêtes de Thomas dont le résultat reste dans le projet et lui
+  remettre leur texte exact (ne pas le publier sans son accord, ne jamais le
+  reformuler à sa place) ; (2) **Thomas formule et tente d'abord, Claude vient
+  ensuite** : pour un calcul, une démonstration ou un programme destiné à être
+  présenté, il écrit sa version, Claude relit et contrôle — jamais l'inverse ;
+  (3) signaler clairement, dans tout document, ce qui a été produit par l'IA.
 - **Pas de contribution gonflée** (vérification des faits du 30/09/2026) : le code
   d'analyse et la rédaction sont faits **avec Claude** (`PARCOURS.md` § T-E : Thomas
   mesure et décide, Claude calcule et rédige ; tous les commits portent
