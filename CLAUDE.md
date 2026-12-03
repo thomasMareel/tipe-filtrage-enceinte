@@ -120,6 +120,16 @@ Détail des phases, portes de validation, critères et calendrier :
   (recentrer sur « que coûte la fidélité ? », mesures à petit signal à la maison,
   calcul de quarante lignes écrit par Thomas). **Proposition, pas décision** : le
   sujet de ce fichier ne change que lorsque Thomas a choisi.
+- **presentation-proposition.html** (+ `audit/PRESENTATION-PROPOSITION.pdf`, 29 vues
+  4/3, style clair du 18/11) — la **version recentrée (scénario B) présentée au
+  complet**, demandée par Thomas le 03/12/2026 pour l'étudier : question, physique de
+  la charge, calculs (diviseur chargé, circuit bouchon par $Z_a Z_b = R^2$, rendement),
+  courbe de compromis, expériences, calendrier. **Document d'étude rédigé et calculé
+  par Claude, sur modèle, sans aucune mesure** : ce n'est ni une décision, ni la
+  présentation de Thomas. Le HTML fait foi et se retouche directement (ses figures
+  viennent d'un script de session non versionné, à dessein) ; dans ce deck, un panneau
+  de texte porte la classe `.bloc` et non `.panneau`, sinon la règle
+  `.panneau svg { width: 100% }` du style clair étire les formules MathJax.
 - **FEUILLE-DE-ROUTE.md** — **quoi** faire et **quand** : phases, portes de
   validation, critères à geler, calendrier et échéances SCEI.
 - **REFERENCE-TECHNIQUE.md** — **comment** et **pourquoi** : modèles et

@@ -13,6 +13,29 @@
 >
 > Journal de la v1 (mai – juin 2026) : `archive-v1/CLAUDE.md`.
 
+## 03/12/2026 — présentation de la version recentrée (document d'étude)
+
+- **Demande de Thomas** : une présentation PDF de la version améliorée du TIPE, dans le
+  style de celle du 18/11, complète (texte, schémas, calculs), écrite comme pour
+  convaincre les professeurs, pour pouvoir l'étudier rapidement.
+- **Livré** : `presentation-proposition.html` et `audit/PRESENTATION-PROPOSITION.pdf`
+  (29 vues 4/3 : 25 + 4 annexes ; 4,8 Mo). Scénario B de l'étude du 02/12 : la question,
+  la physique de la charge, le diviseur de tension, l'échec du filtre de catalogue, les
+  deux remèdes (énumération E12 ; circuit bouchon dimensionné à la main par
+  Z_a·Z_b = R²), le rendement, la courbe de compromis, les quatre expériences, les
+  critères, la place de l'IA, le calendrier, le budget, les risques.
+- **Statut** : rédigé et calculé **par Claude** ; tous les chiffres viennent du modèle
+  de `analyse/modele_hp.py` (aucune mesure) et le disent à l'écran. Ce n'est **pas** la
+  présentation de Thomas ; le scénario n'est **toujours pas choisi**. Le script de
+  calcul des figures n'est pas versionné, à dessein (c'est le noyau que Thomas doit
+  écrire lui-même).
+- **Recoupements faits au passage** : le bouchon **calculé à la main** (5,6 Ω / 8,2 mH /
+  390 µF) fait aussi bien que le bouchon ajusté de l'étude (0,64 contre 0,66 dB) ; la
+  lecture de f_b par trois fréquences donne 35,2 Hz sur le modèle quand les fréquences
+  sont lues finement (l'étude écrivait 35,5 Hz, lu sur une grille trop grossière) ;
+  l'étude citait deux budgets (150-230 € et 155-245 €) et deux durées (55 et 57 h) :
+  alignés sur 155-245 € et 57 h.
+
 ## 02/12/2026 — audit complet et réorganisation
 
 - **Audit complet du dépôt** (demande de Thomas) : code, documents, livret, faisabilité.

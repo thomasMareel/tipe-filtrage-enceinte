@@ -77,8 +77,8 @@ de l'année — et elle n'était pas dans le projet.
 dans la présentation, et rien ne doit être retenu que tu ne puisses expliquer et
 tester (section 6.4). Les modifications 2 et 5 en deviennent presque obligatoires.
 
-**Ce que cela donne** : environ **55 h avant mi-mars** et 20 h après les écrits,
-**150 à 230 €** de composants, quatre expériences faites chez toi, un résultat
+**Ce que cela donne** : environ **57 h avant mi-mars** et 20 h après les écrits,
+**155 à 245 €** de composants, quatre expériences faites chez toi, un résultat
 chiffré sur le thème de l'année, et un travail que tu peux refaire au tableau.
 
 ---
@@ -435,8 +435,9 @@ tu peux présenter comme tel. Compter 8 à 10 h.
 - **La bobine** : inductance, longueur de fil, résistance ; pourquoi la masse de
   cuivre varie comme (L/r) à la puissance 3/2.
 - **Le bass-reflex en trois fréquences** : avec f_L, f_H (les deux pics) et f_C
-  (le pic évents bouchés), f_b = √(f_L² + f_H² − f_C²). Sur le modèle : 35,5 Hz
-  pour 35,0 vrais. Et la prédiction par la formule du résonateur de Helmholtz, à
+  (le pic évents bouchés), f_b = √(f_L² + f_H² − f_C²). Sur le modèle : 35,2 Hz
+  pour 35,0 vrais (fréquences lues à 0,01 Hz près ; c'est une petite différence de
+  grands nombres, 0,1 Hz sur f_H déplace f_b de 0,25 Hz). Et la prédiction par la formule du résonateur de Helmholtz, à
   partir des cotes des évents.
 - **L'incertitude sur la fréquence d'un circuit LC**.
 

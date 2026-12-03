@@ -1,8 +1,8 @@
 # ÉTAT DU PROJET — où on en est, ce qui vient
 
 > **Source unique** pour l'état, le calendrier et les prochaines actions. Mis à jour
-> à chaque session (dernière mise à jour : **2 décembre 2026**, audit complet puis
-> étude d'amélioration). Les autres documents y renvoient ; ce qui a été *fait* se
+> à chaque session (dernière mise à jour : **3 décembre 2026** ; audit complet puis
+> étude d'amélioration le 2, présentation de la version recentrée le 3). Les autres documents y renvoient ; ce qui a été *fait* se
 > consigne dans `JOURNAL.md`. Rapport d'audit : `audit/AUDIT-2026-12-02.md` ; étude :
 > `audit/ETUDE-AMELIORATION-2026-12.md` (synthèse en deux pages :
 > `audit/ETUDE-SYNTHESE.pdf`).
@@ -108,7 +108,10 @@ bobines faites ; **14 mars**, trois filtres mesurés.
    rigueur : à décider avec M. Chevalier. Sinon, Z(f) glisse à mi-janvier.
 2. **Le scénario du TIPE** : A (resserrer seulement), **B (recentrer, recommandé)**
    ou C (centrer sur la bobine) — `audit/ETUDE-AMELIORATION-2026-12.md`, section 4.
-   À voir avec M. Chevalier avant de toucher au texte du MCOT.
+   Le scénario B est présenté au complet, vue par vue, dans
+   `audit/PRESENTATION-PROPOSITION.pdf` (29 vues, document d'étude du 03/12, sur
+   modèle) : c'est le support pour en juger et pour en parler à M. Chevalier.
+   À voir avec lui avant de toucher au texte du MCOT.
 3. **Le premier positionnement thématique** : « Électronique » (Sciences
    industrielles) est recommandé — tous les examinateurs de PT le couvrent, et son
    libellé cite « électroacoustique » et « filtres » (étude, annexe A.3).

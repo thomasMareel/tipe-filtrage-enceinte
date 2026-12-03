@@ -65,6 +65,7 @@
 | 18 | 02/12/2026, 15 h 14 (UTC) | Comprendre le rôle d'un composant de la liste d'achats | Explication de la mesure « quatre fils ». |
 | 19 | 02/12/2026, 15 h 18 (UTC) | Retrouver un fichier | — |
 | 20 | 02/12/2026, 18 h 56 (UTC) | Relancer le travail après une interruption | — |
+| 21 | 03/12/2026, 07 h 52 (UTC) | Obtenir une présentation complète de la version recentrée du TIPE proposée par l'étude, dans le style de celle du 18/11, pour l'étudier | presentation-proposition.html et audit/PRESENTATION-PROPOSITION.pdf (29 vues). **Entièrement rédigée et calculée par Claude**, sur un modèle du haut-parleur (aucune mesure) : document d'étude, pas ma présentation. Rien n'en sera repris que je n'aie refait et vérifié moi-même. |
 
 ## Avant le 15/11/2026 — à reconstituer
 
