@@ -1,8 +1,9 @@
 # ÉTAT DU PROJET — où on en est, ce qui vient
 
 > **Source unique** pour l'état, le calendrier et les prochaines actions. Mis à jour
-> à chaque session (dernière mise à jour : **3 décembre 2026** ; audit complet puis
-> étude d'amélioration le 2, présentation de la version recentrée le 3). Les autres documents y renvoient ; ce qui a été *fait* se
+> à chaque session (dernière mise à jour : **9 décembre 2026** ; audit complet puis
+> étude d'amélioration le 2, présentation de la version recentrée le 3, périmètre
+> limité au caisson de grave le 9). Les autres documents y renvoient ; ce qui a été *fait* se
 > consigne dans `JOURNAL.md`. Rapport d'audit : `audit/AUDIT-2026-12-02.md` ; étude :
 > `audit/ETUDE-AMELIORATION-2026-12.md` (synthèse en deux pages :
 > `audit/ETUDE-SYNTHESE.pdf`).
@@ -21,8 +22,13 @@
   « croisement énergétique » ; le critère de robustesse au niveau fort.
 - **Prochaine échéance officielle** : étape 1 SCEI (titre, MCOT, encadrant), **du
   jeudi 14 janvier 2027 9 h au jeudi 4 février 2027 14 h**.
-- **Décision en attente : le périmètre du TIPE.** L'étude d'amélioration est faite
-  et propose trois scénarios ; elle **recommande le B** — recentrer la question
+- **Décidé par Thomas le 9 décembre 2026 : le TIPE se limite au caisson de grave**
+  et à son filtre passe-bas, pour l'alléger, et on l'annonce dès l'introduction. Le
+  bloc médiums, les pavillons et le passe-haut sortent de l'étude. En discussion
+  depuis ce jour : l'outil de calcul (Thomas souhaite MATLAB) et la méthode pour
+  identifier le circuit équivalent du caisson, puis le filtre qui lui convient.
+  **Reste en attente : le scénario.** L'étude d'amélioration en propose trois ; elle
+  **recommande le B** — recentrer la question
   sur « tenir la cible : que coûte la fidélité ? » (adapter le filtre ou corriger
   la charge), tout mesurer chez soi en petit signal, écrire soi-même un calcul de
   quarante lignes, ≈ 57 h avant mi-mars. **Thomas n'a pas encore choisi** : tant
@@ -49,7 +55,7 @@ Elles valent quel que soit le périmètre retenu ensuite : tout scénario commen
 par mesurer Z(f). Détail des gestes : `fiches/etape-1-mesurer-z.pdf`, puis le
 livret (groupes A et B).
 
-**Cette semaine (avant le 6 décembre)**
+**Tout de suite (prévu avant le 6 décembre ; aucune nouvelle de ces quatre points au 9)**
 
 1. **Passer la commande de l'étape 1** — liste de la fiche (page 1), qui reprend
    `PARCOURS.md` 1-B4. Vérifier d'abord chez toi : **un multimètre à toi** et un
@@ -78,8 +84,8 @@ livret (groupes A et B).
 7. **Cotes des évents et de la caisse, puis prédiction de f_b, datée et signée,
    avant toute mesure** (B5).
 8. Jig, étalonnage dans REW, validation sur la 10 Ω et les condensateurs (A2 à A5).
-9. Z(f) du caisson et du bloc médiums (B1 à B3), dont le balayage évents bouchés —
-   **voir la décision 1 ci-dessous**. **Photographier chaque montage, toi dans le
+9. Z(f) du caisson (B1, B2), évents ouverts puis bouchés — **voir la décision 1
+   ci-dessous**. Le bloc médiums n'est plus mesuré (B3 supprimée le 09/12). **Photographier chaque montage, toi dans le
    cadre** : les jurys le recommandent comme preuve du travail personnel.
 10. Brouillon complet du MCOT (`MCOT.md` : la bibliographie fait 124 mots sur 650,
    la motivation est vide, l'ancrage et les objectifs dépassent leur limite).
@@ -111,7 +117,9 @@ bobines faites ; **14 mars**, trois filtres mesurés.
    Le scénario B est présenté au complet, vue par vue, dans
    `audit/PRESENTATION-PROPOSITION.pdf` (29 vues, document d'étude du 03/12, sur
    modèle) : c'est le support pour en juger et pour en parler à M. Chevalier.
-   À voir avec lui avant de toucher au texte du MCOT.
+   À voir avec lui avant de toucher au texte du MCOT. Le périmètre « caisson seul »
+   du 09/12 va avec les trois scénarios ; la présentation du 03/12 (encore écrite
+   pour deux voies) sera reprise une fois arrêtée la méthode d'identification.
 3. **Le premier positionnement thématique** : « Électronique » (Sciences
    industrielles) est recommandé — tous les examinateurs de PT le couvrent, et son
    libellé cite « électroacoustique » et « filtres » (étude, annexe A.3).
@@ -122,13 +130,23 @@ bobines faites ; **14 mars**, trois filtres mesurés.
    proche atteint ≈ 125 dB (calcul du livret, sensibilité supposée), au-dessus du
    niveau maximal de beaucoup de micros de mesure — celui du tien est inconnu. À
    refixer.
+6. **La cible pour une seule voie** (conséquence du 09/12). Sans voie médium, la
+   définition de $f_c$ par croisement des deux voies (D1) et le « médium inversé »
+   de D2 n'ont plus d'objet. À reformuler par toi ; proposition de Claude : gabarit
+   passe-bas de Butterworth d'ordre 2 à 100 Hz, écart de forme sur 40 – 250 Hz,
+   $\min\lvert Z_{in}\rvert \ge 4\ \Omega$ (ce que calcule déjà la présentation du 03/12).
+7. **L'outil de calcul** : MATLAB (ton souhait du 09/12 ; licence et boîtes à outils
+   à préciser) ou Python (chaîne existante, langage du programme de prépa). Dans les
+   deux cas le programme présenté est **écrit par toi** ; l'autre outil sert de
+   recoupement.
 
 ## 5. État des décisions (résumé — `DECISIONS-PHASE-0.md` fait foi)
 
-| | État au 02/12/2026 |
+| | État au 09/12/2026 |
 |---|---|
-| D1 définition de f_c | appliquée, **non signée** ; calculée par la chaîne depuis le 02/12 |
-| D2 cible de sommation | **Butterworth 2**, médium inversé — tranchée le 15/11, non signée |
+| Périmètre | **caisson de grave seul**, filtre passe-bas — Thomas, 09/12, non signé (D11) |
+| D1 définition de f_c | appliquée, **non signée** ; **à reformuler pour une seule voie** (09/12) |
+| D2 cible de sommation | **Butterworth 2** — tranchée le 15/11, non signée ; « médium inversé » sans objet depuis le 09/12 |
 | D3 niveaux d'écoute | ouverte |
 | D4 critères | ouverte (les n° 6 et 8 sont à reprendre) |
 | D5 fonction de coût | ouverte, sauf **option E : un canal d'ampli par filtre** (15/11, non signée) |
@@ -143,7 +161,7 @@ bobines faites ; **14 mars**, trois filtres mesurés.
 | Pour… | Lire | Attention |
 |---|---|---|
 | Où on en est, quoi faire maintenant | **ce fichier** | — |
-| Les gestes de l'étape 1 | `fiches/etape-1-mesurer-z.pdf`, livret groupes **A et B** | à jour au 02/12/2026 |
+| Les gestes de l'étape 1 | `fiches/etape-1-mesurer-z.pdf`, livret groupes **A et B** | à jour au 09/12/2026 (B3, bloc médiums, supprimée) |
 | Le banc électrique et l'acoustique | livret groupes **C et D** | **à ne pas exécuter en l'état** (bandeaux) |
 | Une décision | `DECISIONS-PHASE-0.md` | note d'audit en tête |
 | Le détail d'une action | `PARCOURS.md` | calendrier et tableau de bord périmés (bandeau) |
@@ -161,3 +179,9 @@ pas une charge plus riche que son modèle (3 à 5 % d'erreur sur Z(f) là où la
 mesure brute fait 1 %) ; la fonction de coût ignore la réponse acoustique des
 haut-parleurs ; `REFERENCE-TECHNIQUE.md`, `NOTES-TIPE.md` et les deux maquettes de
 présentation n'ont pas reçu les décisions du 15/11/2026.
+
+**Depuis le 09/12/2026 (caisson seul)**, tout ce qui parle des deux voies se lit
+« caisson seul » et **n'est pas encore réécrit** : la problématique de `CLAUDE.md`,
+`MCOT.md`, `FEUILLE-DE-ROUTE.md`, `PARCOURS.md`, D1, D2, D4 et D5 du registre, la
+chaîne de calcul (elle optimise les deux voies), `presentation-proposition.html`.
+Seuls la fiche de l'étape 1 et le livret (bandeaux sur B1 et B3) sont à jour.

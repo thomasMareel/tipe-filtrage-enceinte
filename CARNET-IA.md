@@ -41,7 +41,7 @@
 | Claude (Anthropic), dans l'application Claude Code | `[[à compléter par Thomas : indiquée dans la conversation du 02/12/2026]]` | `[[à compléter par Thomas : son abonnement]]` | depuis mai 2026 |
 | Voix de synthèse Mistral (« Camille ») | `[[à compléter]]` | `[[à compléter]]` | 17/11/2026, vidéo d'entraînement à l'oral (aucun résultat du TIPE n'en dépend) |
 
-## Requêtes de la conversation du 15/11 au 02/12/2026
+## Requêtes de la conversation du 15/11 au 09/12/2026
 
 | # | Date | À quelle fin | Ce qui en est sorti, et ce qui est utilisé dans le projet |
 |---|---|---|---|
@@ -66,6 +66,8 @@
 | 19 | 02/12/2026, 15 h 18 (UTC) | Retrouver un fichier | — |
 | 20 | 02/12/2026, 18 h 56 (UTC) | Relancer le travail après une interruption | — |
 | 21 | 03/12/2026, 07 h 52 (UTC) | Obtenir une présentation complète de la version recentrée du TIPE proposée par l'étude, dans le style de celle du 18/11, pour l'étudier | presentation-proposition.html et audit/PRESENTATION-PROPOSITION.pdf (29 vues). **Entièrement rédigée et calculée par Claude**, sur un modèle du haut-parleur (aucune mesure) : document d'étude, pas ma présentation. Rien n'en sera repris que je n'aie refait et vérifié moi-même. |
+| 22 | 06/12/2026, 16 h 43 (UTC) | Retrouver un fichier | — |
+| 23 | 09/12/2026, 15 h 17 (UTC) | Limiter le TIPE au caisson de grave (ma décision) ; discuter de la méthode pour identifier, avec MATLAB, les composants du circuit équivalent du caisson et le filtre adapté | Ma décision inscrite dans le dépôt (fiche de l'étape 1 et livret mis à jour par Claude). Réponse de Claude sur les méthodes d'identification, avec un essai numérique sur modèle et des vérifications dans la documentation de MathWorks : **discussion, rien n'est retenu à ce stade** ; le programme d'identification, je l'écrirai moi-même. |
 
 ## Avant le 15/11/2026 — à reconstituer
 

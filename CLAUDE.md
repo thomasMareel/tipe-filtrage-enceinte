@@ -41,6 +41,16 @@ tenir à jour à la fin de chaque session de travail.
 - **Thème national** : Sobriété, efficacité, optimisation.
 - **Enceinte deux voies (DIY)** : 1 subwoofer **8 Ω 18″** + 2 médium-aigu
   **4 Ω câblés en série (= 8 Ω)**. Raccord cible : **100 Hz**.
+- **PÉRIMÈTRE : LE CAISSON DE GRAVE SEUL — décision de Thomas du 09/12/2026 (fait
+  foi).** Pour alléger le TIPE, l'étude porte **uniquement sur le sub** et son
+  filtre **passe-bas**, et **on l'annonce dès l'introduction** de tout support. Le
+  bloc médiums, les pavillons et le passe-haut ne sont plus ni mesurés ni filtrés :
+  ce que ce fichier en dit reste vrai mais ne sert plus. Conséquences **non encore
+  arbitrées** (elles sont à Thomas, `ETAT.md` § 4) : la définition de $f_c$ par
+  croisement des deux voies et le « médium inversé » n'ont plus d'objet tels quels ;
+  la problématique ci-dessous est à reformuler **par lui** pour une seule voie.
+  Ouvert le même jour : l'outil de calcul (Thomas souhaite **MATLAB**) et la méthode
+  d'identification du circuit équivalent du caisson.
 - **Caisse du sub : BASS-REFLEX, à DEUX ÉVENTS** — constaté par l'étudiant le
   **16/09/2026**. Ce n'est plus une inconnue : la décision D8 de
   `DECISIONS-PHASE-0.md` est **répondue**. Restent à relever : dimensions des
@@ -152,7 +162,8 @@ Détail des phases, portes de validation, critères et calendrier :
 - **protocole/PROTOCOLE-EXPERIENCES.html** — le **livret de manipulations** (23
   manips, groupes A étalonnage, B impédances, C banc électrique, D acoustique et
   énergie ; 28 schémas de câblage ; page de sécurité à signer ; fiche de séance).
-  **Groupes A et B (étape 1) : à jour. Groupes C et D : ANTÉRIEURS aux décisions
+  **Groupes A et B (étape 1) : à jour** (B3 hors périmètre et B1 réduite au sub depuis
+  le 09/12/2026, bandeaux). **Groupes C et D : ANTÉRIEURS aux décisions
   du 15/11/2026 (montage voie par voie), à ne pas exécuter en l'état** — bandeau
   en tête de chaque groupe, liste des défauts dans l'audit du 02/12/2026.
   **Relu de façon adversariale le 23/09/2026** (câblage et sécurité : 51 corrections
@@ -188,7 +199,8 @@ Détail des phases, portes de validation, critères et calendrier :
   (« très synthétique, à suivre ») : deux pages A4, style clair de la présentation.
   `etape-1-mesurer-z.html` (+ PDF) : le but de la phase 1, ce qu'il a, ce que le lycée
   prête, la liste d'achats de 1-B4, la route B5 → A1…A7 → porte → B1…B4, le jig et la
-  sécurité. **Résumé, pas une source** : le livret et `PARCOURS.md` font foi ; si l'un
+  sécurité (B3, bloc médiums, supprimée le 09/12/2026). **Résumé, pas une source** : le
+  livret et `PARCOURS.md` font foi ; si l'un
   change, la fiche se met à jour. PDF par impression Chrome (A4, fonds compris), puis
   `_alleger_pdf.py`.
 
