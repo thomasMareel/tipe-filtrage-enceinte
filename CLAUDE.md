@@ -41,16 +41,26 @@ tenir à jour à la fin de chaque session de travail.
 - **Thème national** : Sobriété, efficacité, optimisation.
 - **Enceinte deux voies (DIY)** : 1 subwoofer **8 Ω 18″** + 2 médium-aigu
   **4 Ω câblés en série (= 8 Ω)**. Raccord cible : **100 Hz**.
-- **PÉRIMÈTRE : LE CAISSON DE GRAVE SEUL — décision de Thomas du 09/12/2026 (fait
-  foi).** Pour alléger le TIPE, l'étude porte **uniquement sur le sub** et son
-  filtre **passe-bas**, et **on l'annonce dès l'introduction** de tout support. Le
-  bloc médiums, les pavillons et le passe-haut ne sont plus ni mesurés ni filtrés :
-  ce que ce fichier en dit reste vrai mais ne sert plus. Conséquences **non encore
-  arbitrées** (elles sont à Thomas, `ETAT.md` § 4) : la définition de $f_c$ par
-  croisement des deux voies et le « médium inversé » n'ont plus d'objet tels quels ;
-  la problématique ci-dessous est à reformuler **par lui** pour une seule voie.
-  Ouvert le même jour : l'outil de calcul (Thomas souhaite **MATLAB**) et la méthode
-  d'identification du circuit équivalent du caisson.
+- **PÉRIMÈTRE — deux décisions de Thomas du 09/12/2026 ; la seconde, prise une
+  demi-heure après la première, l'amende et fait foi.** Le **sujet reste le raccord
+  à 100 Hz** des deux voies. **L'exposé détaille la voie grave** — mesure,
+  identification du circuit équivalent du caisson, filtre passe-bas — et on
+  l'annonce dès l'introduction ; **la voie médium est traitée quand même**, par la
+  même méthode, mais n'apparaît **qu'en conclusion**, pour montrer le raccord. (La
+  première formulation, « le caisson seul », lui a paru « un peu triste » : c'est le
+  raccord qui est intéressant.) Reste ouvert : ce que la conclusion montre de la voie
+  médium — un passe-haut calculé sur sa courbe mesurée, ou aussi construit et
+  mesuré (`ETAT.md` § 4).
+- **OUTIL DE CALCUL : MATLAB, et rien d'autre — décision de Thomas du 09/12/2026.**
+  MATLAB **R2025** au lycée, et une clé fournie par le lycée pour chez lui (boîtes à
+  outils `[[à relever : commande ver]]`). REW reste l'outil de mesure. Les scripts
+  sont **écrits par Thomas** dans `matlab/` ; Claude explique, relit, contrôle.
+  **La chaîne Python `analyse/` n'est donc plus l'outil du TIPE** et ne sera pas
+  présentée : elle reste le moyen de contrôle de Claude, qui n'a pas MATLAB.
+  Méthode retenue pour l'identification : ajustement par moindres carrés
+  (`fminsearch`) du circuit équivalent à **huit composants** du caisson bass-reflex
+  sur Z(f) mesurée ; pour la voie médium, pas d'identification, le filtre se calcule
+  sur la courbe mesurée. Essai à l'aveugle lancé le 09/12 : `matlab/LISEZMOI.md`.
 - **Caisse du sub : BASS-REFLEX, à DEUX ÉVENTS** — constaté par l'étudiant le
   **16/09/2026**. Ce n'est plus une inconnue : la décision D8 de
   `DECISIONS-PHASE-0.md` est **répondue**. Restent à relever : dimensions des
@@ -157,13 +167,21 @@ Détail des phases, portes de validation, critères et calendrier :
   qu'il fait, dans quel ordre, avec quoi. Référence détaillée (3 150 lignes) ;
   **son calendrier et son tableau de bord sont périmés** (bandeau du 02/12/2026) :
   l'état est dans `ETAT.md`, le terrain dans les fiches de `fiches/`.
-- **analyse/LISEZMOI.md** — la chaîne de calcul (lecture des mesures →
+- **analyse/LISEZMOI.md** — la chaîne de calcul **Python** (lecture des mesures →
   ajustement → optimisation → figures), ses garde-fous et sa commande gelée.
+  **Depuis le 09/12/2026 ce n'est plus l'outil du TIPE** (Thomas calcule sur MATLAB) :
+  elle sert à Claude pour contrôler.
+- **matlab/** — le calcul du TIPE **sur MATLAB, écrit par Thomas** (décision du
+  09/12/2026). `LISEZMOI.md` (rédigé par Claude) : le circuit à huit composants, les
+  dix étapes du script d'identification, des valeurs de contrôle, et l'**essai à
+  l'aveugle** — deux courbes fabriquées par Claude (`essai-aveugle/`, évents ouverts
+  et bouchés) dont les valeurs sont scellées dans `reponse-scellee.txt` (base64 +
+  SHA-256). **Ne pas décoder ni citer ces valeurs avant que Thomas ait annoncé les
+  siennes.**
 - **protocole/PROTOCOLE-EXPERIENCES.html** — le **livret de manipulations** (23
   manips, groupes A étalonnage, B impédances, C banc électrique, D acoustique et
   énergie ; 28 schémas de câblage ; page de sécurité à signer ; fiche de séance).
-  **Groupes A et B (étape 1) : à jour** (B3 hors périmètre et B1 réduite au sub depuis
-  le 09/12/2026, bandeaux). **Groupes C et D : ANTÉRIEURS aux décisions
+  **Groupes A et B (étape 1) : à jour. Groupes C et D : ANTÉRIEURS aux décisions
   du 15/11/2026 (montage voie par voie), à ne pas exécuter en l'état** — bandeau
   en tête de chaque groupe, liste des défauts dans l'audit du 02/12/2026.
   **Relu de façon adversariale le 23/09/2026** (câblage et sécurité : 51 corrections
@@ -199,8 +217,7 @@ Détail des phases, portes de validation, critères et calendrier :
   (« très synthétique, à suivre ») : deux pages A4, style clair de la présentation.
   `etape-1-mesurer-z.html` (+ PDF) : le but de la phase 1, ce qu'il a, ce que le lycée
   prête, la liste d'achats de 1-B4, la route B5 → A1…A7 → porte → B1…B4, le jig et la
-  sécurité (B3, bloc médiums, supprimée le 09/12/2026). **Résumé, pas une source** : le
-  livret et `PARCOURS.md` font foi ; si l'un
+  sécurité. **Résumé, pas une source** : le livret et `PARCOURS.md` font foi ; si l'un
   change, la fiche se met à jour. PDF par impression Chrome (A4, fonds compris), puis
   `_alleger_pdf.py`.
 
@@ -267,7 +284,9 @@ Détail des phases, portes de validation, critères et calendrier :
     constructeur, alors que le premier pic d'impédance du bass-reflex peut y tomber
     → à caractériser en mesurant une résistance connue jusqu'à 10 Hz (manip A5 du livret).
   Protocole complet et schémas : `protocole/PROTOCOLE-EXPERIENCES.html`.
-- Logiciels : **REW**, **LTspice**, **Python** (numpy/scipy/matplotlib).
+- Logiciels : **REW** (mesure) ; **MATLAB R2025** (le calcul de Thomas depuis le
+  09/12/2026 : licence du lycée, clé pour chez lui) ; LTspice ; **Python**
+  (numpy/scipy/matplotlib) pour la chaîne `analyse/`, réservée au contrôle par Claude.
   **Environnement local vérifié le 13 sept. 2026** : Python **3.13.2**,
   numpy **2.4.6**, scipy **1.18.1**, matplotlib **3.11.0** — `scipy` est
   installé et `scipy.optimize.least_squares` a été exécuté avec succès. Rien

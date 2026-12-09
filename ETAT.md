@@ -2,8 +2,8 @@
 
 > **Source unique** pour l'état, le calendrier et les prochaines actions. Mis à jour
 > à chaque session (dernière mise à jour : **9 décembre 2026** ; audit complet puis
-> étude d'amélioration le 2, présentation de la version recentrée le 3, périmètre
-> limité au caisson de grave le 9). Les autres documents y renvoient ; ce qui a été *fait* se
+> étude d'amélioration le 2, présentation de la version recentrée le 3 ; le 9 :
+> exposé centré sur le caisson, sujet inchangé, MATLAB comme outil de calcul). Les autres documents y renvoient ; ce qui a été *fait* se
 > consigne dans `JOURNAL.md`. Rapport d'audit : `audit/AUDIT-2026-12-02.md` ; étude :
 > `audit/ETUDE-AMELIORATION-2026-12.md` (synthèse en deux pages :
 > `audit/ETUDE-SYNTHESE.pdf`).
@@ -22,11 +22,12 @@
   « croisement énergétique » ; le critère de robustesse au niveau fort.
 - **Prochaine échéance officielle** : étape 1 SCEI (titre, MCOT, encadrant), **du
   jeudi 14 janvier 2027 9 h au jeudi 4 février 2027 14 h**.
-- **Décidé par Thomas le 9 décembre 2026 : le TIPE se limite au caisson de grave**
-  et à son filtre passe-bas, pour l'alléger, et on l'annonce dès l'introduction. Le
-  bloc médiums, les pavillons et le passe-haut sortent de l'étude. En discussion
-  depuis ce jour : l'outil de calcul (Thomas souhaite MATLAB) et la méthode pour
-  identifier le circuit équivalent du caisson, puis le filtre qui lui convient.
+- **Décidé par Thomas le 9 décembre 2026.** (1) Le sujet reste **le raccord à
+  100 Hz** ; l'exposé détaille **la voie grave** (annoncé dès l'introduction) et la
+  voie médium, traitée par la même méthode, n'apparaît qu'en conclusion. (2) Le
+  calcul se fait **sur MATLAB et rien d'autre** (R2025, licence du lycée), par des
+  scripts écrits par lui. Méthode : identifier le circuit équivalent à huit
+  composants du caisson, puis en tirer le filtre ; essai à l'aveugle en cours.
   **Reste en attente : le scénario.** L'étude d'amélioration en propose trois ; elle
   **recommande le B** — recentrer la question
   sur « tenir la cible : que coûte la fidélité ? » (adapter le filtre ou corriger
@@ -72,6 +73,13 @@ livret (groupes A et B).
    15 novembre** et les ranger avec le carnet de bord (`CARNET-IA.md`) : la charte
    IA du SCEI les demande à l'étape 2, et plus on attend, plus c'est pénible.
 
+**En parallèle, dès maintenant, sans attendre les pièces**
+
+- **L'essai à l'aveugle sur MATLAB** (`matlab/LISEZMOI.md`) : écrire le script qui
+  retrouve les huit composants d'une courbe fabriquée par Claude, puis lui envoyer
+  les huit valeurs et les deux figures. Relever aussi les boîtes à outils de ton
+  MATLAB (commande `ver`).
+
 **Avant les vacances (18 décembre)**
 
 5. Inventaire du matériel du lycée et **essai d'export de l'oscilloscope**
@@ -85,7 +93,7 @@ livret (groupes A et B).
    avant toute mesure** (B5).
 8. Jig, étalonnage dans REW, validation sur la 10 Ω et les condensateurs (A2 à A5).
 9. Z(f) du caisson (B1, B2), évents ouverts puis bouchés — **voir la décision 1
-   ci-dessous**. Le bloc médiums n'est plus mesuré (B3 supprimée le 09/12). **Photographier chaque montage, toi dans le
+   ci-dessous** ; puis Z(f) du bloc médiums (B3), qui sert à la conclusion. **Photographier chaque montage, toi dans le
    cadre** : les jurys le recommandent comme preuve du travail personnel.
 10. Brouillon complet du MCOT (`MCOT.md` : la bibliographie fait 124 mots sur 650,
    la motivation est vide, l'ancrage et les objectifs dépassent leur limite).
@@ -117,9 +125,10 @@ bobines faites ; **14 mars**, trois filtres mesurés.
    Le scénario B est présenté au complet, vue par vue, dans
    `audit/PRESENTATION-PROPOSITION.pdf` (29 vues, document d'étude du 03/12, sur
    modèle) : c'est le support pour en juger et pour en parler à M. Chevalier.
-   À voir avec lui avant de toucher au texte du MCOT. Le périmètre « caisson seul »
-   du 09/12 va avec les trois scénarios ; la présentation du 03/12 (encore écrite
-   pour deux voies) sera reprise une fois arrêtée la méthode d'identification.
+   À voir avec lui avant de toucher au texte du MCOT. Depuis le 09/12 le plan de
+   l'exposé est fixé (le caisson en détail, identification sur MATLAB puis filtre ;
+   le raccord en conclusion) : la présentation du 03/12 sera reprise sur ce plan une
+   fois l'essai à l'aveugle passé.
 3. **Le premier positionnement thématique** : « Électronique » (Sciences
    industrielles) est recommandé — tous les examinateurs de PT le couvrent, et son
    libellé cite « électroacoustique » et « filtres » (étude, annexe A.3).
@@ -130,23 +139,20 @@ bobines faites ; **14 mars**, trois filtres mesurés.
    proche atteint ≈ 125 dB (calcul du livret, sensibilité supposée), au-dessus du
    niveau maximal de beaucoup de micros de mesure — celui du tien est inconnu. À
    refixer.
-6. **La cible pour une seule voie** (conséquence du 09/12). Sans voie médium, la
-   définition de $f_c$ par croisement des deux voies (D1) et le « médium inversé »
-   de D2 n'ont plus d'objet. À reformuler par toi ; proposition de Claude : gabarit
-   passe-bas de Butterworth d'ordre 2 à 100 Hz, écart de forme sur 40 – 250 Hz,
-   $\min\lvert Z_{in}\rvert \ge 4\ \Omega$ (ce que calcule déjà la présentation du 03/12).
-7. **L'outil de calcul** : MATLAB (ton souhait du 09/12 ; licence et boîtes à outils
-   à préciser) ou Python (chaîne existante, langage du programme de prépa). Dans les
-   deux cas le programme présenté est **écrit par toi** ; l'autre outil sert de
-   recoupement.
+6. **Ce que la conclusion montre de la voie médium** (ouvert le 09/12) : (a) son
+   passe-haut seulement **calculé** sur sa courbe mesurée — une mesure (B3) et le
+   même script, c'est le plancher que Claude recommande ; ou (b) le passe-haut aussi
+   **construit et mesuré** — une bobine et un condensateur de plus. Dans les deux
+   cas, le dire tel quel à l'oral.
 
 ## 5. État des décisions (résumé — `DECISIONS-PHASE-0.md` fait foi)
 
 | | État au 09/12/2026 |
 |---|---|
-| Périmètre | **caisson de grave seul**, filtre passe-bas — Thomas, 09/12, non signé (D11) |
-| D1 définition de f_c | appliquée, **non signée** ; **à reformuler pour une seule voie** (09/12) |
-| D2 cible de sommation | **Butterworth 2** — tranchée le 15/11, non signée ; « médium inversé » sans objet depuis le 09/12 |
+| D11 plan de l'étude | sujet : **le raccord** ; exposé : **le caisson** ; voie médium en conclusion — Thomas, 09/12, non signé |
+| D12 outil de calcul | **MATLAB seul** (R2025), scripts écrits par Thomas — 09/12, non signé |
+| D1 définition de f_c | appliquée, **non signée** |
+| D2 cible de sommation | **Butterworth 2**, médium inversé — tranchée le 15/11, non signée |
 | D3 niveaux d'écoute | ouverte |
 | D4 critères | ouverte (les n° 6 et 8 sont à reprendre) |
 | D5 fonction de coût | ouverte, sauf **option E : un canal d'ampli par filtre** (15/11, non signée) |
@@ -161,7 +167,7 @@ bobines faites ; **14 mars**, trois filtres mesurés.
 | Pour… | Lire | Attention |
 |---|---|---|
 | Où on en est, quoi faire maintenant | **ce fichier** | — |
-| Les gestes de l'étape 1 | `fiches/etape-1-mesurer-z.pdf`, livret groupes **A et B** | à jour au 09/12/2026 (B3, bloc médiums, supprimée) |
+| Les gestes de l'étape 1 | `fiches/etape-1-mesurer-z.pdf`, livret groupes **A et B** | à jour au 09/12/2026 |
 | Le banc électrique et l'acoustique | livret groupes **C et D** | **à ne pas exécuter en l'état** (bandeaux) |
 | Une décision | `DECISIONS-PHASE-0.md` | note d'audit en tête |
 | Le détail d'une action | `PARCOURS.md` | calendrier et tableau de bord périmés (bandeau) |
@@ -180,8 +186,9 @@ mesure brute fait 1 %) ; la fonction de coût ignore la réponse acoustique des
 haut-parleurs ; `REFERENCE-TECHNIQUE.md`, `NOTES-TIPE.md` et les deux maquettes de
 présentation n'ont pas reçu les décisions du 15/11/2026.
 
-**Depuis le 09/12/2026 (caisson seul)**, tout ce qui parle des deux voies se lit
-« caisson seul » et **n'est pas encore réécrit** : la problématique de `CLAUDE.md`,
-`MCOT.md`, `FEUILLE-DE-ROUTE.md`, `PARCOURS.md`, D1, D2, D4 et D5 du registre, la
-chaîne de calcul (elle optimise les deux voies), `presentation-proposition.html`.
-Seuls la fiche de l'étape 1 et le livret (bandeaux sur B1 et B3) sont à jour.
+**Depuis le 09/12/2026**, l'outil de calcul du TIPE est MATLAB : tout ce qui
+présente la chaîne Python `analyse/` comme l'outil du projet (`FEUILLE-DE-ROUTE.md`,
+`PARCOURS.md`, `REFERENCE-TECHNIQUE.md`, `NOTES-TIPE.md`, `MCOT.md`, les maquettes)
+est à relire dans ce sens, et rien de cela n'est réécrit. `presentation-proposition.html`
+ne contient ni l'identification du circuit équivalent ni le plan « caisson en
+détail, raccord en conclusion ».

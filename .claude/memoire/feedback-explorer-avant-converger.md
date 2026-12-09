@@ -3,7 +3,7 @@ name: feedback-explorer-avant-converger
 description: Thomas veut explorer plusieurs pistes distinctes et les comprendre à fond avant de choisir ; ne pas forcer la convergence
 metadata:
   type: feedback
-  modified: 2026-09-02
+  modified: 2026-12-09
 ---
 
 Après avoir aimé la première piste proposée (optimisation sur charge réelle),
@@ -25,3 +25,9 @@ quand il a vu le paysage entier et compris chaque option.
 - Quand il reformule (« c'est bien ça ? »), confirmer puis corriger les
   nuances précises (ex. « résistance variante » → impédance complexe Z(f) ;
   hiérarchie objectif = qualité du raccord, contraintes = sobriété).
+- **Une décision de cadrage peut être amendée dans l'heure** (09/12/2026 : « on se
+  limite au caisson » à 15 h 17, puis « ça fait un peu triste, on garde le raccord et
+  on présente le caisson » à 15 h 45, après avoir lu les conséquences). L'inscrire
+  tout de suite dans `ETAT.md` et le registre, **mais attendre sa confirmation avant
+  de retoucher les documents de terrain** (fiche, livret, PDF) : ce jour-là il a fallu
+  les défaire. Lui montrer d'abord ce que la décision entraîne.

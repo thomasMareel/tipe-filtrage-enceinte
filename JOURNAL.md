@@ -13,33 +13,44 @@
 >
 > Journal de la v1 (mai – juin 2026) : `archive-v1/CLAUDE.md`.
 
-## 09/12/2026 — périmètre limité au caisson de grave ; discussion sur l'identification
+## 09/12/2026 — plan de l'étude, MATLAB, essai à l'aveugle
 
-- **Décision de Thomas** : le TIPE se limite au **caisson de grave** et à son filtre
-  passe-bas, « pour alléger », et on le dit dès le début. Inscrite dans `CLAUDE.md`
-  (§ Sujet), `ETAT.md` et `DECISIONS-PHASE-0.md` (D11, non signée).
-- **Mis à jour** : la fiche de l'étape 1 (B3 supprimée, B1 réduite au sub) et le
-  livret (bandeaux sur B1 et B3), PDF régénérés (2 et 91 pages). **Pas encore
-  réécrits** : tout ce qui parle des deux voies (liste dans `ETAT.md` § 7).
-- **Question de Thomas** : peut-on, avec MATLAB, dessiner un circuit et retrouver les
-  valeurs de ses composants à partir des points mesurés de la réponse en fréquence ;
-  quelles autres méthodes existent. **Réponse de Claude (discussion, rien de gelé)** :
-  oui — c'est l'ajustement par moindres carrés du circuit équivalent à huit
-  composants, que la chaîne Python du dépôt fait déjà (`analyse/ts_fit.py`).
-- **Essai numérique de session** (sur le modèle, aucune mesure ; script non
-  versionné) : bruit de 1 % et 0,5°, départ lu à la main sur la courbe → les huit
-  paramètres sont retrouvés à mieux que 1 % ; le simplexe (l'équivalent de
-  `fminsearch`, MATLAB de base) donne le même résultat que Levenberg-Marquardt ;
-  la résonance évents bouchés $f_C = f_s\sqrt{1+\alpha}$ est prédite à 0,02 Hz près.
-  Avec une bobine à pertes ajustée par une inductance pure, l'ajustement converge
-  **sans rien signaler** sur des valeurs fausses ($R_e$ +23 %, facteur de pertes de
-  la caisse × 2,6 dans ce cas) : seuls les résidus le montrent.
-- **Vérifié dans la documentation de MathWorks** : `lsqnonlin` et `lsqcurvefit`
-  (Optimization Toolbox) acceptent des données complexes sans bornes ; `greyest`
-  (System Identification Toolbox) accepte des données fréquentielles ; l'estimation
-  de paramètres de Simulink Design Optimization travaille sur des signaux temporels.
-- **En attente de Thomas** : quel MATLAB (licence, boîtes à outils), jusqu'où pousser
-  l'identification, la cible pour une seule voie.
+- **Deux décisions de Thomas, la seconde amendant la première.** Vers 15 h 17 (UTC) :
+  limiter le TIPE au caisson de grave, « pour alléger ». Vers 15 h 45 : cela lui
+  paraît « un peu triste », le raccord étant ce qui est intéressant — **le sujet reste
+  le raccord, l'exposé détaille la voie grave, la voie médium est faite quand même et
+  n'apparaît qu'en conclusion**. Inscrit dans `CLAUDE.md` (§ Sujet), `ETAT.md`,
+  `DECISIONS-PHASE-0.md` (D11, non signée).
+- **Retouches faites puis annulées par Claude** : après la première formulation, la
+  mesure du bloc médiums (B3) avait été retirée de la fiche de l'étape 1 et du livret ;
+  elle y est revenue une demi-heure plus tard. La fiche dit désormais « le caisson
+  d'abord ; le bloc médiums sert à la conclusion » ; le livret est inchangé.
+- **Décision de Thomas : MATLAB, et rien d'autre**, pour tout le calcul (R2025 au
+  lycée, clé pour chez lui ; D12, non signée). Les scripts seront écrits par lui ; la
+  chaîne Python `analyse/` devient le moyen de contrôle de Claude.
+- **Question de Thomas** : peut-on, avec MATLAB, poser un circuit et retrouver les
+  valeurs de ses composants à partir des points mesurés ; huit inconnues, n'est-ce pas
+  trop ? **Réponse de Claude** : oui, c'est l'ajustement par moindres carrés du circuit
+  équivalent ; huit est le nombre de composants du bass-reflex, et chacun se lit sur
+  la courbe.
+- **Essai à l'aveugle lancé** : `matlab/LISEZMOI.md` (énoncé en dix étapes, rédigé par
+  Claude) et deux courbes fabriquées par Claude (évents ouverts, évents bouchés ;
+  valeurs scellées en base64 avec leur empreinte SHA-256). Thomas écrit le script.
+- **Essais numériques de session** (sur modèle, aucune mesure ; scripts non
+  versionnés). Claude n'a pas MATLAB : il a imité `fminsearch` (même simplexe, mêmes
+  coefficients, même test d'arrêt). Départ lu sur la courbe, bruit de 1 % et 0,5° :
+  les huit composants sont retrouvés à mieux que 1 % en 1 000 à 1 300 évaluations,
+  100 fois sur 100, que les inconnues soient les composants ou les paramètres de
+  Thiele-Small ; la courbe évents bouchés est prédite au niveau du bruit (1,2 % en
+  moyenne). Avec une bobine à pertes ajustée par une inductance pure, l'ajustement
+  converge **sans rien signaler** sur des valeurs fausses ($R_e$ +23 % dans ce cas) :
+  seuls les résidus le montrent.
+- **Vérifié dans la documentation de MathWorks** : `fminsearch` s'arrête par défaut à
+  200 évaluations par inconnue ; `lsqnonlin` (Optimization Toolbox) accepte des
+  données complexes sans bornes ; l'estimation de paramètres de Simulink Design
+  Optimization travaille sur des signaux temporels.
+- **En attente de Thomas** : ses huit valeurs et ses deux figures ; la liste de ses
+  boîtes à outils (`ver`) ; la voie médium de la conclusion, calculée ou construite.
 
 ## 03/12/2026 — présentation de la version recentrée (document d'étude)
 

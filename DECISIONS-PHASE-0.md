@@ -19,11 +19,11 @@
 > énergie sont **à reprendre** depuis le montage voie par voie. Détail et calculs :
 > `audit/AUDIT-2026-12-02.md`.
 
-> **Décision de périmètre du 09/12/2026 (Thomas) — voir D11 en fin de registre.**
-> Le TIPE se limite au **caisson de grave** et à son filtre passe-bas. D1 (croisement
-> des deux voies), la « voie médium inversée » de D2, les termes de sommation de D4
-> et de D5 sont **à reformuler pour une seule voie** : tant que Thomas ne l'a pas
-> fait, ces sections décrivent un projet à deux voies qui n'est plus le sien.
+> **Décisions du 09/12/2026 (Thomas) — voir D11 et D12 en fin de registre.** Le
+> sujet reste le raccord des deux voies ; l'exposé détaille la voie grave, la voie
+> médium n'apparaît qu'en conclusion. Le calcul se fait sur MATLAB, par des scripts
+> écrits par Thomas : là où ce registre renvoie à la chaîne Python (`optim.py`,
+> `verif_sommation.py`…), lire « calcul de contrôle fait par Claude ».
 
 ## La règle du jeu
 
@@ -74,7 +74,8 @@ même l'intérêt du format, à condition d'écrire pourquoi dans le champ `moti
 | D8 | Type de caisse du sub (**constat**) | Le modèle à ajuster en phase 2, la sécurité au niveau fort, la sommation acoustique | Phase 1 | **RÉPONDUE le 16/09/2026 — bass-reflex, deux évents** |
 | D9 | Filière et positionnements thématiques | Le binôme d'examinateurs | Étape 1 SCEI | **Filière PT et TIPE individuel : répondu le 15/11/2026 (Thomas)** ; positionnements et titre `[[ouvert]]` |
 | D10 | Professeur encadrant | **La note elle-même** | Rentrée sept. 2026 | **M. Chevalier, 16/09/2026** |
-| D11 | Périmètre de l'étude | Ce qu'on mesure, ce qu'on filtre, la cible, le titre | MCOT (étape 1 SCEI) | **DÉCIDÉE le 09/12/2026 (Thomas) : le caisson de grave seul**, filtre passe-bas — signature `[[à signer]]` |
+| D11 | Plan de l'étude | Ce que l'exposé détaille, ce qu'il ne montre qu'en conclusion | MCOT (étape 1 SCEI) | **DÉCIDÉE le 09/12/2026 (Thomas)** : sujet = le raccord ; exposé = la voie grave ; voie médium en conclusion — signature `[[à signer]]` |
+| D12 | Outil de calcul | Qui écrit le programme, ce qui pourra être présenté comme personnel | 1ᵉʳ calcul sur une mesure | **DÉCIDÉE le 09/12/2026 (Thomas) : MATLAB seul**, scripts écrits par lui — signature `[[à signer]]` |
 
 ---
 
@@ -1203,27 +1204,53 @@ source est une **interprétation prudente**, pas une exigence.
 
 ---
 
-## D11 — Périmètre de l'étude : le caisson de grave seul — **DÉCIDÉE le 09/12/2026**
+## D11 — Plan de l'étude : le raccord pour sujet, le caisson pour exposé — **DÉCIDÉE le 09/12/2026**
 
 ### Énoncé
 
-Le TIPE étudie-t-il les deux voies de l'enceinte, ou une seule ?
+Le TIPE étudie-t-il les deux voies de l'enceinte, ou une seule ? Et que montre
+l'exposé ?
 
 ### Décision (Thomas, 09/12/2026)
 
-**Le caisson de grave seul**, avec son filtre passe-bas, « pour alléger le TIPE » ;
-la limite est **annoncée dès le début** de l'exposé. Signature : `[[à signer]]`.
+**Le sujet reste le raccord à 100 Hz des deux voies. L'exposé détaille la voie
+grave** — le caisson, son circuit équivalent, son filtre passe-bas — et le dit dès
+l'introduction. **La voie médium est traitée par la même méthode mais n'apparaît
+qu'en conclusion**, pour montrer le raccord. Signature : `[[à signer]]`.
+
+*Trace.* Première formulation, le même jour vers 15 h 17 (UTC) : « on se limite au
+caisson, pour alléger le TIPE ». Amendée vers 15 h 45 : dit ainsi, le sujet lui a
+paru « un peu triste », le raccord étant ce qui est intéressant. Motif de
+l'amendement : l'intérêt du sujet, aucun résultat (rien n'est mesuré).
 
 ### Ce que la décision déclenche
 
-- **Ne sont plus étudiés** : le bloc médiums, ses pavillons et leur condensateur, le
-  filtre passe-haut, la somme acoustique des deux voies, la question de la polarité.
-- **Mesures** : la manip B3 du livret est supprimée, B1 se réduit au sub.
-- **À reformuler par Thomas** : D1 (une fréquence de croisement de deux voies n'existe
-  plus), la partie « médium inversé » de D2, les critères de D4 et les termes de D5
-  qui portent sur la somme des voies, la problématique et le titre (D9).
-- **Limite à assumer à l'oral** : le résultat vaudra pour le passe-bas du caisson ;
-  rien ne sera affirmé sur le raccord complet de l'enceinte.
+- **D1 et D2 restent valables telles quelles** (croisement des deux voies,
+  Butterworth 2, médium inversé) : elles servent à la conclusion.
+- **Mesures** : le caisson d'abord (B1, B2), le bloc médiums ensuite (B3).
+- **Calcul** : identification du circuit équivalent pour le caisson seulement ; pour
+  la voie médium, le filtre se calcule directement sur la courbe mesurée.
+- **Ouvert** : la voie médium de la conclusion est-elle seulement calculée, ou aussi
+  construite et mesurée ? (`ETAT.md` § 4.) À dire tel quel à l'oral.
+
+---
+
+## D12 — Outil de calcul : MATLAB seul — **DÉCIDÉE le 09/12/2026**
+
+### Décision (Thomas, 09/12/2026)
+
+Tout le calcul du TIPE se fait **sur MATLAB** (R2025, licence du lycée et clé pour
+chez lui), « et sur rien d'autre », REW servant aux mesures. Les scripts sont
+**écrits par Thomas** (`matlab/`). Signature : `[[à signer]]`.
+
+### Ce que la décision déclenche
+
+- La chaîne Python `analyse/`, faite avec Claude, **n'est plus l'outil du TIPE** et
+  ne sera pas présentée ; Claude s'en sert pour contrôler les résultats de Thomas.
+  Cet usage se déclare dans le carnet de bord (`CARNET-IA.md`).
+- Méthode d'identification retenue : ajustement par moindres carrés (`fminsearch`)
+  du circuit équivalent à huit composants sur Z(f) mesurée, validé d'abord par un
+  essai à l'aveugle (`matlab/LISEZMOI.md`).
 
 ---
 
