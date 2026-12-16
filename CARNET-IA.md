@@ -41,7 +41,7 @@
 | Claude (Anthropic), dans l'application Claude Code | `[[à compléter par Thomas : indiquée dans la conversation du 02/12/2026]]` | `[[à compléter par Thomas : son abonnement]]` | depuis mai 2026 |
 | Voix de synthèse Mistral (« Camille ») | `[[à compléter]]` | `[[à compléter]]` | 17/11/2026, vidéo d'entraînement à l'oral (aucun résultat du TIPE n'en dépend) |
 
-## Requêtes de la conversation du 15/11 au 09/12/2026
+## Requêtes de la conversation du 15/11 au 16/12/2026
 
 | # | Date | À quelle fin | Ce qui en est sorti, et ce qui est utilisé dans le projet |
 |---|---|---|---|
@@ -69,6 +69,7 @@
 | 22 | 06/12/2026, 16 h 43 (UTC) | Retrouver un fichier | — |
 | 23 | 09/12/2026, 15 h 17 (UTC) | Limiter le TIPE au caisson de grave (ma décision) ; discuter de la méthode pour identifier, avec MATLAB, les composants du circuit équivalent du caisson et le filtre adapté | Ma décision inscrite dans le dépôt — amendée par la requête 24, et les retouches que Claude avait faites à la fiche de l'étape 1 et au livret ont été annulées. Réponse de Claude sur les méthodes d'identification, avec un essai numérique sur modèle et des vérifications dans la documentation de MathWorks. |
 | 24 | 09/12/2026, 15 h 45 (UTC) | Préciser le plan (sujet : le raccord ; exposé : le caisson ; voie médium en conclusion), choisir MATLAB comme seul outil de calcul, me faire expliquer les étapes du calcul sur MATLAB et lancer un essai à l'aveugle | Mes deux décisions inscrites dans le dépôt. `matlab/LISEZMOI.md` : énoncé des étapes, **rédigé par Claude**, et deux courbes d'impédance **fabriquées par Claude** à partir de valeurs qu'il garde cachées. **Le script MATLAB, c'est moi qui l'écris** ; Claude compare ensuite mes huit valeurs aux siennes. |
+| 25 | 16/12/2026 | Savoir ce qui peut avancer sans attendre les mesures | Une liste, rédigée par Claude, inscrite dans `ETAT.md` § 3. |
 
 ## Avant le 15/11/2026 — à reconstituer
 

@@ -1,7 +1,7 @@
 # ÉTAT DU PROJET — où on en est, ce qui vient
 
 > **Source unique** pour l'état, le calendrier et les prochaines actions. Mis à jour
-> à chaque session (dernière mise à jour : **9 décembre 2026** ; audit complet puis
+> à chaque session (dernière mise à jour : **16 décembre 2026** ; audit complet puis
 > étude d'amélioration le 2, présentation de la version recentrée le 3 ; le 9 :
 > exposé centré sur le caisson, sujet inchangé, MATLAB comme outil de calcul). Les autres documents y renvoient ; ce qui a été *fait* se
 > consigne dans `JOURNAL.md`. Rapport d'audit : `audit/AUDIT-2026-12-02.md` ; étude :
@@ -56,7 +56,7 @@ Elles valent quel que soit le périmètre retenu ensuite : tout scénario commen
 par mesurer Z(f). Détail des gestes : `fiches/etape-1-mesurer-z.pdf`, puis le
 livret (groupes A et B).
 
-**Tout de suite (prévu avant le 6 décembre ; aucune nouvelle de ces quatre points au 9)**
+**Tout de suite (prévu avant le 6 décembre ; aucune nouvelle de ces quatre points au 16)**
 
 1. **Passer la commande de l'étape 1** — liste de la fiche (page 1), qui reprend
    `PARCOURS.md` 1-B4. Vérifier d'abord chez toi : **un multimètre à toi** et un
@@ -73,12 +73,26 @@ livret (groupes A et B).
    15 novembre** et les ranger avec le carnet de bord (`CARNET-IA.md`) : la charte
    IA du SCEI les demande à l'étape 2, et plus on attend, plus c'est pénible.
 
-**En parallèle, dès maintenant, sans attendre les pièces**
+**En parallèle, dès maintenant, sans aucune mesure** (liste du 16/12)
 
-- **L'essai à l'aveugle sur MATLAB** (`matlab/LISEZMOI.md`) : écrire le script qui
-  retrouve les huit composants d'une courbe fabriquée par Claude, puis lui envoyer
-  les huit valeurs et les deux figures. Relever aussi les boîtes à outils de ton
-  MATLAB (commande `ver`).
+- **Le calcul sur MATLAB, sur des courbes fabriquées** — le jour de la mesure, il ne
+  restera qu'à changer le nom du fichier. Dans l'ordre : (a) l'**essai à l'aveugle**
+  (`matlab/LISEZMOI.md`) : retrouver les huit composants, envoyer à Claude les huit
+  valeurs et les deux figures ; (b) sur la même courbe, **le filtre** : réponse du
+  filtre de catalogue sur cette charge, balayage des valeurs normalisées, réseau de
+  correction tiré des composants ; (c) **le raccord**, sur une courbe fabriquée du
+  bloc médiums. Les énoncés (b) et (c) seront écrits quand (a) sera passé. Relever
+  aussi les boîtes à outils de ton MATLAB (commande `ver`).
+- **Les démonstrations, sur papier** — celles que tu devras savoir refaire au
+  tableau : l'impédance du circuit à huit composants ; le diviseur de tension chargé
+  par une impédance quelconque ; les valeurs de Butterworth ; la fréquence du
+  résonateur de Helmholtz ; la condition $Z_a Z_b = R^2$ du réseau de correction.
+- **Sur l'enceinte, à la règle** : les cotes des évents et de la caisse, et la
+  **prédiction de $f_b$ datée et signée** (B5) — elle doit de toute façon précéder
+  la première mesure. Photos du caisson, toi dans le cadre.
+- **Le dossier** : le brouillon du MCOT (item 10) ; les requêtes d'avant le
+  15 novembre pour le carnet de bord (item 4) ; les signatures du registre.
+- **REW** : l'installer, y déclarer la carte son, lire la fiche de l'étape 1.
 
 **Avant les vacances (18 décembre)**
 
