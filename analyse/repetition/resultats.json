@@ -1,0 +1,665 @@
+{
+ "parametres": {
+  "dcr_ohm": 1.5,
+  "fc_Hz": 100.0,
+  "bande_ajustement_Hz": [
+   10.0,
+   1000.0
+  ],
+  "bande_forme_Hz": [
+   40.0,
+   250.0
+  ],
+  "zin_min_ohm": 4.0
+ },
+ "fichiers": {
+  "ouverts": {
+   "fichier": "z-events-ouverts.txt",
+   "n_points": 320,
+   "bande_Hz": [
+    10.0,
+    1001.371
+   ],
+   "fabriquee": true,
+   "alerte": null,
+   "entete": [
+    "Courbe FABRIQUEE par calcul (repetition du 16/12/2026) - CE N EST PAS UNE MESURE",
+    "Presentation calquee sur un export texte de REW : lignes de commentaire en *, puis trois colonnes",
+    "Mesure simulee : caisson, events ouverts - modele PUBLIC du 03/12/2026"
+   ]
+  },
+  "bouches": {
+   "fichier": "z-events-bouches.txt",
+   "n_points": 320,
+   "bande_Hz": [
+    10.0,
+    1001.371
+   ],
+   "fabriquee": true,
+   "alerte": null,
+   "entete": [
+    "Courbe FABRIQUEE par calcul (repetition du 16/12/2026) - CE N EST PAS UNE MESURE",
+    "Presentation calquee sur un export texte de REW : lignes de commentaire en *, puis trois colonnes",
+    "Mesure simulee : caisson, events bouches - modele PUBLIC du 03/12/2026"
+   ]
+  },
+  "mediums": {
+   "fichier": "z-bloc-mediums.txt",
+   "n_points": 320,
+   "bande_Hz": [
+    10.0,
+    1001.371
+   ],
+   "fabriquee": true,
+   "alerte": null,
+   "entete": [
+    "Courbe FABRIQUEE par calcul (exercice du raccord, 16/12/2026) - CE N EST PAS UNE MESURE",
+    "Presentation calquee sur un export texte de REW : lignes de commentaire en *, puis trois colonnes",
+    "Mesure simulee : bloc mediums tel que cable (2 mediums en serie, 2 pavillons en parallele) - valeurs INVENTEES"
+   ]
+  }
+ },
+ "charge": {
+  "pics": [
+   {
+    "f_Hz": 16.285714492862372,
+    "module_ohm": 54.50259356713447
+   },
+   {
+    "f_Hz": 85.79107907733089,
+    "module_ohm": 63.54823201406968
+   }
+  ],
+  "creux": {
+   "f_Hz": 34.29117401903167,
+   "module_ohm": 6.07533090105338
+  },
+  "Z_100Hz_module_ohm": 22.580402494733832,
+  "Z_100Hz_phase_deg": -57.23241822485569,
+  "max_sur_min_bande_complete": 11.731942927993781,
+  "max_ohm_bande_complete": 63.39589999999999,
+  "min_ohm_bande_complete": 5.4037,
+  "max_sur_min_40_250Hz": 11.731942927993781,
+  "max_ohm_40_250Hz": 63.39589999999999,
+  "min_ohm_40_250Hz": 5.4037
+ },
+ "identification": {
+  "depart": [
+   6.07533090105338,
+   0.0018299085325787475,
+   95.32234802110452,
+   0.07446947048457045,
+   0.00020489379734492844,
+   0.025812768483051588,
+   0.0008345281076156243,
+   1.0
+  ],
+  "c": [
+   5.394445505096516,
+   0.0019006347079176939,
+   100.70220012406453,
+   0.06520896252821655,
+   0.00024262048288360005,
+   0.02177286764742993,
+   0.0009511536526083316,
+   0.685172995717549
+  ],
+  "u_rel": [
+   0.0008677289804607016,
+   0.0011981374687491486,
+   0.00853247948168528,
+   0.0012093418682604619,
+   0.001067508957345411,
+   0.00116530806695745,
+   0.0011920378328862016,
+   0.008732953267368527
+  ],
+  "ecart": 0.057299236173952106,
+  "nfev_lm": 7,
+  "simplexe": {
+   "c": [
+    5.394445326367153,
+    0.0019006347787226482,
+    100.7022147245188,
+    0.0652089580016233,
+    0.00024262051327598392,
+    0.021772864474618323,
+    0.0009511537348800087,
+    0.6851730821775011
+   ],
+   "ecart": 0.05729923617622561,
+   "nfev": 790,
+   "succes": true,
+   "ecart_max_avec_lm": 1.4572318440819743e-07
+  },
+  "equivalents": {
+   "fs_Hz": 40.01315117537575,
+   "Qms": 6.142554876793236,
+   "Qes": 0.3290462125365979,
+   "Qts": 0.31231597708324244,
+   "alpha": 2.99496435582815,
+   "fb_Hz": 34.97332915670333,
+   "Ql": 6.982842366747478,
+   "fC_theorique_Hz": 79.97591348910515
+  },
+  "residus": {
+   "ecart_somme": 0.057299236173952106,
+   "relatif_moyen_pct": 1.172755237276787,
+   "relatif_max_pct": 3.4726181600950525,
+   "f_du_max_Hz": 46.214,
+   "module_rms_pct": 1.0045035959991677,
+   "phase_rms_deg": 0.5063186906662126,
+   "autocorrelation_module": 0.13233969513411645,
+   "autocorrelation_phase": 0.016885624260957632
+  },
+  "autres_departs": {
+   "n": 20,
+   "dispersion": 0.3,
+   "retombent": 20,
+   "ecart_max_entre_eux": 6.037793598423491e-09
+  },
+  "variantes_bobine": {
+   "8 composants, toute la bande": {
+    "c": [
+     5.394445505096516,
+     0.0019006347079176939,
+     100.70220012406453,
+     0.06520896252821655,
+     0.00024262048288360005,
+     0.02177286764742993,
+     0.0009511536526083316,
+     0.685172995717549
+    ],
+    "n": 1.0,
+    "residus": {
+     "ecart_somme": 0.057299236173952106,
+     "relatif_moyen_pct": 1.172755237276787,
+     "relatif_max_pct": 3.4726181600950525,
+     "f_du_max_Hz": 46.214,
+     "module_rms_pct": 1.0045035959991677,
+     "phase_rms_deg": 0.5063186906662126,
+     "autocorrelation_module": 0.13233969513411645,
+     "autocorrelation_phase": 0.016885624260957632
+    }
+   },
+   "8 composants, 10 à 300 Hz": {
+    "c": [
+     5.3971342573719605,
+     0.0019127047865493416,
+     100.51790517141248,
+     0.06524521761031918,
+     0.00024240942939326716,
+     0.021789867316078727,
+     0.0009505715326245899,
+     0.6842565036195714
+    ],
+    "n": 1.0,
+    "residus": {
+     "ecart_somme": 0.04373045409657552,
+     "relatif_moyen_pct": 1.1944163598758626,
+     "relatif_max_pct": 3.5550442289544946,
+     "f_du_max_Hz": 46.214,
+     "module_rms_pct": 1.010675284748806,
+     "phase_rms_deg": 0.5220894858271025,
+     "autocorrelation_module": 0.19700808718104612,
+     "autocorrelation_phase": -0.022711872139542653
+    }
+   },
+   "bobine à pertes (exposant n libre)": {
+    "c": [
+     5.391485453741497,
+     0.0019000372589735278,
+     100.8269126035663,
+     0.06522196062008513,
+     0.00024258443439312066,
+     0.02177533822014232,
+     0.0009509840317022695,
+     0.6866010070976921
+    ],
+    "n": 0.9994476922758238,
+    "u_n": 0.0011093698923271304,
+    "residus": {
+     "ecart_somme": 0.05727676572973327,
+     "relatif_moyen_pct": 1.1730406681532806,
+     "relatif_max_pct": 3.4693012736479822,
+     "f_du_max_Hz": 46.214,
+     "module_rms_pct": 1.0044499503019189,
+     "phase_rms_deg": 0.5061304415213681,
+     "autocorrelation_module": 0.1321635810750799,
+     "autocorrelation_phase": 0.015793142290414577
+    }
+   }
+  },
+  "derive_max_composants_mecaniques": 0.0020841617942746193
+ },
+ "events_bouches": {
+  "residus": {
+   "ecart_somme": 0.0557975778451196,
+   "relatif_moyen_pct": 1.1820894268813742,
+   "relatif_max_pct": 3.08295616244368,
+   "f_du_max_Hz": 11.388,
+   "module_rms_pct": 1.0017067449106454,
+   "phase_rms_deg": 0.49273324356810855,
+   "autocorrelation_module": -0.013249104320246287,
+   "autocorrelation_phase": -0.04363508591581281
+  },
+  "pic_predit_Hz": 79.99921561189042,
+  "pic_predit_ohm": 69.33682575119752,
+  "pic_mesure_Hz": 79.98607911563325,
+  "pic_mesure_ohm": 68.06387473097574,
+  "fb_trois_frequences_Hz": 35.036565092821654,
+  "amplification_erreur_de_pic": 5.99571824762735,
+  "fb_creux_du_module_Hz": 34.29117401903167,
+  "fb_des_composants_Hz": 34.97332915670333
+ },
+ "passe_bas": {
+  "reference_8_ohm": {
+   "L_mH": 18.0,
+   "C_uF": 150.0,
+   "r_ohm": 1.5,
+   "ecart_cible_dB": 0.6783498897440354,
+   "perte_en_continu_dB": -1.492672365938084,
+   "max_dB": -1.4839718475018084,
+   "f_du_max_Hz": 22.287734851917847,
+   "gain_100Hz_dB": -3.8616079501224156,
+   "min_Zin_ohm": 8.976252966843065,
+   "f_du_min_Zin_Hz": 60.366577103736915,
+   "rendement": 0.790894169489989
+  },
+  "catalogue_sur_la_courbe": {
+   "L_mH": 18.0,
+   "C_uF": 150.0,
+   "r_ohm": 1.5,
+   "ecart_cible_dB": 4.9115572356255965,
+   "perte_en_continu_dB": -2.1310506602515233,
+   "max_dB": 10.065070468586475,
+   "f_du_max_Hz": 89.79696386474983,
+   "gain_100Hz_dB": 3.738444559603076,
+   "min_Zin_ohm": 3.1829581981649646,
+   "f_du_min_Zin_Hz": 91.10309078053533,
+   "rendement": 0.6574259982835955
+  },
+  "catalogue_sur_le_circuit": {
+   "L_mH": 18.0,
+   "C_uF": 150.0,
+   "r_ohm": 1.5,
+   "ecart_cible_dB": 4.909732752885003,
+   "perte_en_continu_dB": -2.1310506602515233,
+   "max_dB": 10.135165317796012,
+   "f_du_max_Hz": 89.15093940767139,
+   "gain_100Hz_dB": 3.673068102498208,
+   "min_Zin_ohm": 3.1556202454277824,
+   "f_du_min_Zin_Hz": 90.44766968135086,
+   "rendement": 0.6566618606260437
+  },
+  "bosse_dB": 11.549042316088283,
+  "bobine_seule": {
+   "L_mH": 18.0,
+   "C_uF": 1e-09,
+   "r_ohm": 1.5,
+   "ecart_cible_dB": 4.455887357060523,
+   "perte_en_continu_dB": -2.1310506602515233,
+   "max_dB": 3.866524595398454,
+   "f_du_max_Hz": 103.74716437208077,
+   "gain_100Hz_dB": 3.1439460213649224,
+   "min_Zin_ohm": 7.80021600737535,
+   "f_du_min_Zin_Hz": 26.31405040667275,
+   "rendement": 0.8286745780362695
+  },
+  "balayage_e12_sur_la_courbe": {
+   "n_couples": 576,
+   "n_admissibles": 351,
+   "zin_min_ohm": 4.0,
+   "meilleur_sans_contrainte": {
+    "L_mH": 4.7,
+    "C_uF": 820.0,
+    "r_ohm": 1.5,
+    "ecart_cible_dB": 3.7301182453871973,
+    "perte_en_continu_dB": -2.1310506602515233,
+    "max_dB": 4.001164935330138,
+    "f_du_max_Hz": 76.60826245588589,
+    "gain_100Hz_dB": -0.6584543068331759,
+    "min_Zin_ohm": 1.5920370617724626,
+    "f_du_min_Zin_Hz": 83.5419025941931,
+    "rendement": 0.18301203575548822
+   },
+   "meilleur_admissible": {
+    "L_mH": 27.000000000000004,
+    "C_uF": 10.0,
+    "r_ohm": 1.5,
+    "ecart_cible_dB": 3.8907175669966203,
+    "perte_en_continu_dB": -2.1310506602515233,
+    "max_dB": 5.069793446324121,
+    "f_du_max_Hz": 100.06854605623964,
+    "gain_100Hz_dB": 5.067203051369597,
+    "min_Zin_ohm": 7.916580150099363,
+    "f_du_min_Zin_Hz": 26.31405040667275,
+    "rendement": 0.8342421730722661
+   },
+   "n_proches_du_meilleur": 17,
+   "marge_dB": 0.3
+  },
+  "balayage_e12_sur_le_circuit": {
+   "n_couples": 576,
+   "n_admissibles": 351,
+   "zin_min_ohm": 4.0,
+   "meilleur_sans_contrainte": {
+    "L_mH": 4.7,
+    "C_uF": 820.0,
+    "r_ohm": 1.5,
+    "ecart_cible_dB": 3.728932223310931,
+    "perte_en_continu_dB": -2.1310506602515233,
+    "max_dB": 3.9794537224702737,
+    "f_du_max_Hz": 76.60826245588589,
+    "gain_100Hz_dB": -0.6714764984889111,
+    "min_Zin_ohm": 1.5933483496083864,
+    "f_du_min_Zin_Hz": 83.5419025941931,
+    "rendement": 0.18307650782336599
+   },
+   "meilleur_admissible": {
+    "L_mH": 27.000000000000004,
+    "C_uF": 10.0,
+    "r_ohm": 1.5,
+    "ecart_cible_dB": 3.89504525964575,
+    "perte_en_continu_dB": -2.1310506602515233,
+    "max_dB": 5.15415628774497,
+    "f_du_max_Hz": 100.06854605623964,
+    "gain_100Hz_dB": 5.151296951606251,
+    "min_Zin_ohm": 8.006386548576272,
+    "f_du_min_Zin_Hz": 25.750194568337438,
+    "rendement": 0.8338689942076322
+   },
+   "n_proches_du_meilleur": 16,
+   "marge_dB": 0.3
+  }
+ },
+ "correction": {
+  "reseau_exact": {
+   "R0_ohm": 5.394445505096516,
+   "Cz_uF": 65.31381253114927,
+   "R1_ohm": 0.2889712664828069,
+   "C1_uF": 2240.8545609402336,
+   "L1_mH": 7.060266316568167,
+   "R2_ohm": 42.471087578372696,
+   "C2_uF": 748.207422428774,
+   "L2_mH": 27.67861153179376,
+   "ecart_max_a_Re_sur_la_courbe_pct": 2.586622550683514
+  },
+  "butterworth_pour_Re": {
+   "L_mH": 12.141768262146888,
+   "C_uF": 208.62114449634194,
+   "L_E12_mH": 12.0,
+   "C_E12_uF": 220.00000000000003
+  },
+  "sans_correction": {
+   "L_mH": 12.0,
+   "C_uF": 220.00000000000003,
+   "r_ohm": 1.5,
+   "ecart_cible_dB": 5.456222335020307,
+   "perte_en_continu_dB": -2.1310506602515233,
+   "max_dB": 9.589868899923527,
+   "f_du_max_Hz": 89.79696386474983,
+   "gain_100Hz_dB": 5.536479125657311,
+   "min_Zin_ohm": 2.3284971118846447,
+   "f_du_min_Zin_Hz": 91.7632613311846,
+   "rendement": 0.5258377380127197
+  },
+  "piege": {
+   "f0_Hz": 85.82961991788227,
+   "Zmax_ohm": 63.94066119990785,
+   "Rp_ohm": 58.54621569481134,
+   "f1_Hz": 70.90495419316966,
+   "f2_Hz": 103.64288133776003,
+   "Q": 9.02612134582941,
+   "Lp_mH": 12.027645045884059,
+   "Cp_uF": 285.88099284073303,
+   "R_ohm": 5.891489455112827,
+   "L_mH": 8.31914898656286,
+   "C_uF": 413.3205346853513,
+   "R_E12_ohm": 5.6,
+   "L_E12_mH": 8.2,
+   "C_E12_uF": 390.0
+  },
+  "avec_piege": {
+   "L_mH": 12.0,
+   "C_uF": 220.00000000000003,
+   "r_ohm": 1.5,
+   "ecart_cible_dB": 0.9916812591496226,
+   "perte_en_continu_dB": -2.1310506602515233,
+   "max_dB": 0.530198417650247,
+   "f_du_max_Hz": 19.152065613971473,
+   "gain_100Hz_dB": -4.6475391752392925,
+   "min_Zin_ohm": 4.859416666258894,
+   "f_du_min_Zin_Hz": 26.31405040667275,
+   "rendement": 0.2581820376147003,
+   "puissance_resistance_piege_mW_par_V2": 85.78839653435703,
+   "f_de_cette_puissance_Hz": 75.50994501453548
+  }
+ },
+ "passe_haut": {
+  "charge": {
+   "pics": [
+    {
+     "f_Hz": 88.40703767201695,
+     "module_ohm": 64.26208665260485
+    }
+   ],
+   "creux": null,
+   "Z_100Hz_module_ohm": 37.52194536283079,
+   "Z_100Hz_phase_deg": -51.20695236113567,
+   "max_sur_min_bande_complete": 11.02695715122893,
+   "max_ohm_bande_complete": 63.97619999999999,
+   "min_ohm_bande_complete": 5.801799999999999,
+   "max_sur_min_40_250Hz": 8.998059071729957,
+   "max_ohm_40_250Hz": 63.97619999999999,
+   "min_ohm_40_250Hz": 7.109999999999999
+  },
+  "reference_8_ohm": {
+   "C_uF": 150.0,
+   "L_mH": 18.0,
+   "r_ohm": 1.5,
+   "ecart_cible_dB": 0.322826213795175,
+   "max_dB": 0.01203674729142295,
+   "f_du_max_Hz": 459.13080713952,
+   "gain_100Hz_dB": -3.2314069023214897,
+   "min_Zin_ohm": 7.558956637803595,
+   "f_du_min_Zin_Hz": 184.85643149956363,
+   "rendement": 0.9429130726641812
+  },
+  "catalogue_sur_la_courbe": {
+   "C_uF": 150.0,
+   "L_mH": 18.0,
+   "r_ohm": 1.5,
+   "ecart_cible_dB": 4.952440841174308,
+   "max_dB": 9.666128512863287,
+   "f_du_max_Hz": 92.42821574978186,
+   "gain_100Hz_dB": 7.477489783360381,
+   "min_Zin_ohm": 3.6220510133167236,
+   "f_du_min_Zin_Hz": 91.10309078053533,
+   "rendement": 0.6966764560305649
+  },
+  "balayage_e12": {
+   "n_couples": 576,
+   "n_admissibles": 348,
+   "zin_min_ohm": 4.0,
+   "meilleur_sans_contrainte": {
+    "C_uF": 560.0,
+    "L_mH": 1.2,
+    "r_ohm": 1.5,
+    "ecart_cible_dB": 0.9699439157014254,
+    "max_dB": 1.5364782360151432,
+    "f_du_max_Hz": 261.4264725185759,
+    "gain_100Hz_dB": -4.018876664261693,
+    "min_Zin_ohm": 1.8030317894150023,
+    "f_du_min_Zin_Hz": 201.58736798317966,
+    "rendement": 0.13688704736028495
+   },
+   "meilleur_admissible": {
+    "C_uF": 150.0,
+    "L_mH": 10.0,
+    "r_ohm": 1.5,
+    "ecart_cible_dB": 3.946488635617335,
+    "max_dB": 6.2294502345829805,
+    "f_du_max_Hz": 111.51506107591993,
+    "gain_100Hz_dB": 3.426737735876118,
+    "min_Zin_ohm": 4.166885902000421,
+    "f_du_min_Zin_Hz": 108.34044375495141,
+    "rendement": 0.5987714797998146
+   },
+   "n_proches_du_meilleur": 4,
+   "marge_dB": 0.3
+  }
+ },
+ "raccord": {
+  "catalogue_sur_8_ohm": {
+   "croisements_Hz": [
+    96.4056518009111
+   ],
+   "ecart_forme_somme_dB": 0.46148470564470884,
+   "somme_min_dB": -0.148413970618813,
+   "somme_max_dB": 2.543602973084674,
+   "somme_sans_inversion_min_dB": -20.888828576534294,
+   "niveau_des_voies_au_croisement_dB": -3.591437580190942,
+   "dephasage_entre_voies_au_croisement_deg": 7.833264889187844,
+   "somme_au_croisement_dB": 2.4088526474162277,
+   "passe_bas": {
+    "L_mH": 18.0,
+    "C_uF": 150.0,
+    "r_ohm": 1.5,
+    "ecart_cible_dB": 0.6783498897440354,
+    "perte_en_continu_dB": -1.492672365938084,
+    "max_dB": -1.4839718475018084,
+    "f_du_max_Hz": 22.287734851917847,
+    "gain_100Hz_dB": -3.8616079501224156,
+    "min_Zin_ohm": 8.976252966843065,
+    "f_du_min_Zin_Hz": 60.366577103736915,
+    "rendement": 0.790894169489989
+   },
+   "passe_haut": {
+    "C_uF": 150.0,
+    "L_mH": 18.0,
+    "r_ohm": 1.5,
+    "ecart_cible_dB": 0.322826213795175,
+    "max_dB": 0.01203674729142295,
+    "f_du_max_Hz": 459.13080713952,
+    "gain_100Hz_dB": -3.2314069023214897,
+    "min_Zin_ohm": 7.558956637803595,
+    "f_du_min_Zin_Hz": 184.85643149956363,
+    "rendement": 0.9429130726641812
+   }
+  },
+  "catalogue": {
+   "croisements_Hz": [
+    91.47386123945566
+   ],
+   "ecart_forme_somme_dB": 4.448218122162549,
+   "somme_min_dB": -1.5141728915671027,
+   "somme_max_dB": 15.533196448711415,
+   "somme_sans_inversion_min_dB": -7.602510774961023,
+   "niveau_des_voies_au_croisement_dB": 9.491421656617971,
+   "dephasage_entre_voies_au_croisement_deg": -10.020261688227766,
+   "somme_au_croisement_dB": 15.478771587521098,
+   "passe_bas": {
+    "L_mH": 18.0,
+    "C_uF": 150.0,
+    "r_ohm": 1.5,
+    "ecart_cible_dB": 4.9115572356255965,
+    "perte_en_continu_dB": -2.1310506602515233,
+    "max_dB": 10.065070468586475,
+    "f_du_max_Hz": 89.79696386474983,
+    "gain_100Hz_dB": 3.738444559603076,
+    "min_Zin_ohm": 3.1829581981649646,
+    "f_du_min_Zin_Hz": 91.10309078053533,
+    "rendement": 0.6574259982835955
+   },
+   "passe_haut": {
+    "C_uF": 150.0,
+    "L_mH": 18.0,
+    "r_ohm": 1.5,
+    "ecart_cible_dB": 4.952440841174308,
+    "max_dB": 9.666128512863287,
+    "f_du_max_Hz": 92.42821574978186,
+    "gain_100Hz_dB": 7.477489783360381,
+    "min_Zin_ohm": 3.6220510133167236,
+    "f_du_min_Zin_Hz": 91.10309078053533,
+    "rendement": 0.6966764560305649
+   }
+  },
+  "meilleurs_e12_voie_par_voie": {
+   "croisements_Hz": [
+    103.29959395473118
+   ],
+   "ecart_forme_somme_dB": 3.9723279027555503,
+   "somme_min_dB": -3.932060920547389,
+   "somme_max_dB": 10.751640621799936,
+   "somme_sans_inversion_min_dB": -11.961906404943836,
+   "niveau_des_voies_au_croisement_dB": 4.743155958766791,
+   "dephasage_entre_voies_au_croisement_deg": -10.35338434939399,
+   "somme_au_croisement_dB": 10.728255289040316,
+   "passe_bas": {
+    "L_mH": 27.000000000000004,
+    "C_uF": 10.0,
+    "r_ohm": 1.5,
+    "ecart_cible_dB": 3.8907175669966203,
+    "perte_en_continu_dB": -2.1310506602515233,
+    "max_dB": 5.069793446324121,
+    "f_du_max_Hz": 100.06854605623964,
+    "gain_100Hz_dB": 5.067203051369597,
+    "min_Zin_ohm": 7.916580150099363,
+    "f_du_min_Zin_Hz": 26.31405040667275,
+    "rendement": 0.8342421730722661
+   },
+   "passe_haut": {
+    "C_uF": 150.0,
+    "L_mH": 10.0,
+    "r_ohm": 1.5,
+    "ecart_cible_dB": 3.946488635617335,
+    "max_dB": 6.2294502345829805,
+    "f_du_max_Hz": 111.51506107591993,
+    "gain_100Hz_dB": 3.426737735876118,
+    "min_Zin_ohm": 4.166885902000421,
+    "f_du_min_Zin_Hz": 108.34044375495141,
+    "rendement": 0.5987714797998146
+   }
+  },
+  "grave_corrige_par_le_piege": {
+   "croisements_Hz": [
+    84.56228557616484
+   ],
+   "ecart_forme_somme_dB": 2.2970373554785386,
+   "somme_min_dB": -1.2093140387810135,
+   "somme_max_dB": 8.21789822392537,
+   "somme_sans_inversion_min_dB": -7.592050232770257,
+   "niveau_des_voies_au_croisement_dB": -3.5245716685074386,
+   "dephasage_entre_voies_au_croisement_deg": -38.3544321891018,
+   "somme_au_croisement_dB": 2.0001325143964084,
+   "passe_bas": {
+    "L_mH": 12.0,
+    "C_uF": 220.00000000000003,
+    "r_ohm": 1.5,
+    "ecart_cible_dB": 0.9916812591496226,
+    "perte_en_continu_dB": -2.1310506602515233,
+    "max_dB": 0.530198417650247,
+    "f_du_max_Hz": 19.152065613971473,
+    "gain_100Hz_dB": -4.6475391752392925,
+    "min_Zin_ohm": 4.859416666258894,
+    "f_du_min_Zin_Hz": 26.31405040667275,
+    "rendement": 0.2581820376147003,
+    "puissance_resistance_piege_mW_par_V2": 85.78839653435703,
+    "f_de_cette_puissance_Hz": 75.50994501453548
+   },
+   "passe_haut": {
+    "C_uF": 150.0,
+    "L_mH": 10.0,
+    "r_ohm": 1.5,
+    "ecart_cible_dB": 3.946488635617335,
+    "max_dB": 6.2294502345829805,
+    "f_du_max_Hz": 111.51506107591993,
+    "gain_100Hz_dB": 3.426737735876118,
+    "min_Zin_ohm": 4.166885902000421,
+    "f_du_min_Zin_Hz": 108.34044375495141,
+    "rendement": 0.5987714797998146
+   }
+  }
+ }
+}

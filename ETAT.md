@@ -14,9 +14,10 @@
   plaçait la mesure de Z(f) en septembre-octobre : le retard est d'environ dix
   semaines.
 - **Ce qui existe et tient** : le sujet et son récit, le livret pour l'étape 1
-  (groupes A et B), la fiche de route de l'étape 1, la chaîne de calcul (187 tests
+  (groupes A et B), la fiche de route de l'étape 1, la chaîne de calcul (214 tests
   au vert, formules recoupées de façon indépendante), la présentation du projet
-  faite le 18/11/2026.
+  faite le 18/11/2026 ; depuis le 16/12, les trois énoncés MATLAB et le calcul de
+  contrôle de Claude, répétés de bout en bout sur des courbes fabriquées.
 - **Ce qui ne tient pas en l'état** : le plan complet dans le temps restant ; les
   groupes C et D du livret (antérieurs au montage voie par voie) ; le satellite
   « croisement énergétique » ; le critère de robustesse au niveau fort.
@@ -81,8 +82,14 @@ livret (groupes A et B).
   valeurs et les deux figures ; (b) sur la même courbe, **le filtre** : réponse du
   filtre de catalogue sur cette charge, balayage des valeurs normalisées, réseau de
   correction tiré des composants ; (c) **le raccord**, sur une courbe fabriquée du
-  bloc médiums. Les énoncés (b) et (c) seront écrits quand (a) sera passé. Relever
-  aussi les boîtes à outils de ton MATLAB (commande `ver`).
+  bloc médiums. **Les trois énoncés sont écrits** (`matlab/LISEZMOI.md`, § 1 à 7),
+  avec leurs valeurs de contrôle ; s'y ajoutent une variante à préparer, la bobine
+  à pertes (§ 8 : c'est ce que la vraie courbe demandera sans doute), et la marche
+  à suivre du jour de la mesure (§ 9). Relever aussi les boîtes à outils de ton
+  MATLAB (commande `ver`).
+- **Côté Claude, c'est prêt** : `analyse/controle.py` refait les mêmes calculs par
+  un autre chemin et sort une fiche de tous les nombres. Exemple sur des courbes
+  fabriquées : `analyse/repetition/fiche-resultats.md`.
 - **Les démonstrations, sur papier** — celles que tu devras savoir refaire au
   tableau : l'impédance du circuit à huit composants ; le diviseur de tension chargé
   par une impédance quelconque ; les valeurs de Butterworth ; la fréquence du
@@ -108,7 +115,8 @@ livret (groupes A et B).
 8. Jig, étalonnage dans REW, validation sur la 10 Ω et les condensateurs (A2 à A5).
 9. Z(f) du caisson (B1, B2), évents ouverts puis bouchés — **voir la décision 1
    ci-dessous** ; puis Z(f) du bloc médiums (B3), qui sert à la conclusion. **Photographier chaque montage, toi dans le
-   cadre** : les jurys le recommandent comme preuve du travail personnel.
+   cadre** : les jurys le recommandent comme preuve du travail personnel. Que faire
+   des trois exports le jour même : `matlab/LISEZMOI.md` § 9.
 10. Brouillon complet du MCOT (`MCOT.md` : la bibliographie fait 124 mots sur 650,
    la motivation est vide, l'ancrage et les objectifs dépassent leur limite).
 
@@ -158,6 +166,15 @@ bobines faites ; **14 mars**, trois filtres mesurés.
    même script, c'est le plancher que Claude recommande ; ou (b) le passe-haut aussi
    **construit et mesuré** — une bobine et un condensateur de plus. Dans les deux
    cas, le dire tel quel à l'oral.
+7. **Comment on chiffre « tenir la cible »** (ouvert le 16/12 ; c'est le terme par
+   voie de D5). La présentation du 03/12 jugeait la forme de la réponse en laissant
+   son niveau libre : essayé sur un passe-haut, ce critère couronne un filtre
+   absurde (1 mH / 10 µF, 10 dB sous la cible partout). Les énoncés MATLAB utilisent
+   donc, **à titre provisoire**, l'écart à une cible qui porte son niveau
+   (Butterworth, abaissé pour le passe-bas de la perte dans la résistance de la
+   bobine). Autres possibilités : garder le niveau libre et écarter les filtres
+   qui perdent plus de 3 dB ; ne juger que la somme des deux voies (mais un fil à la
+   place du passe-bas la satisfait). À geler **avant** la première courbe mesurée.
 
 ## 5. État des décisions (résumé — `DECISIONS-PHASE-0.md` fait foi)
 
@@ -205,4 +222,13 @@ présente la chaîne Python `analyse/` comme l'outil du projet (`FEUILLE-DE-ROUT
 `PARCOURS.md`, `REFERENCE-TECHNIQUE.md`, `NOTES-TIPE.md`, `MCOT.md`, les maquettes)
 est à relire dans ce sens, et rien de cela n'est réécrit. `presentation-proposition.html`
 ne contient ni l'identification du circuit équivalent ni le plan « caisson en
-détail, raccord en conclusion ».
+détail, raccord en conclusion » ; ses écarts de forme sont calculés à niveau libre
+(voir § 4, point 7).
+
+**Constaté le 16/12/2026, sur courbes fabriquées.** Le circuit à huit composants
+suppose une bobine idéale. Avec une bobine à pertes — le cas d'un vrai
+haut-parleur — l'ajustement converge sans message, avec 11 % d'écart moyen et des
+composants faux (R_es à 57 Ω pour 100) ; restreindre la bande à 10 – 300 Hz ne
+suffit pas. Un neuvième nombre, l'exposant de la bobine, rétablit tout
+(`matlab/LISEZMOI.md` § 8). À regarder en premier sur la vraie courbe : la forme
+des résidus.

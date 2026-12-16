@@ -500,6 +500,21 @@ l'objet du TIPE.
 
 ## D5 — Bande et pondérations de la fonction de coût
 
+> **Note du 16/12/2026 (Claude) — rien n'est gelé par cette note.** Depuis D11 et
+> D12, le calcul se fait voie par voie sur MATLAB ; les énoncés
+> (`matlab/LISEZMOI.md` § 6 et 7) n'utilisent qu'**un terme** de la fonction
+> ci-dessous, l'écart de chaque voie à sa cible, avec une définition **provisoire** :
+> moyenne quadratique, sur 40 – 250 Hz, de la différence en dB entre la réponse et
+> la cible de Butterworth à 100 Hz, la cible du passe-bas étant abaissée de la perte
+> en continu $R_e/(R_e + r)$. Ni plancher de 20 dB, ni pondération.
+> **Défaut constaté ce jour** : la variante « niveau libre » (moyenne de l'écart
+> retirée), utilisée dans la présentation du 03/12/2026, est mal posée pour un
+> passe-haut — sur une courbe fabriquée elle retient 1 mH / 10 µF, une pente pure
+> située 10 dB sous la cible (test `analyse/tests/test_controle.py`, classe
+> `TestCritere`). Juger la seule somme des deux voies est mal posé aussi : un fil à
+> la place du passe-bas la satisfait. **À trancher par Thomas** (`ETAT.md` § 4,
+> point 7), avant la première courbe mesurée.
+
 ### Énoncé
 
 La fonction de coût de la phase 3 (§ 04.5) s'écrit

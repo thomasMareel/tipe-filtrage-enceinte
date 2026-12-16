@@ -13,6 +13,61 @@
 >
 > Journal de la v1 (mai – juin 2026) : `archive-v1/CLAUDE.md`.
 
+## 16/12/2026 — avancer sans mesure : contrôle de Claude, énoncés (b) et (c), répétition
+
+**Demande de Thomas** : commencer dès maintenant ce qui ne demande aucune expérience,
+pour pouvoir tout aligner sur les valeurs dès que la mesure existe. Aucune mesure
+n'existe toujours ; tout ce qui suit porte sur des **courbes fabriquées par calcul**.
+
+**Ce que Claude a écrit** (rien de cela n'est le calcul du TIPE, qui reste à écrire
+par Thomas sur MATLAB — D12) :
+
+- `analyse/controle.py` : le calcul de contrôle du plan du 09/12, d'un seul tenant —
+  lecture des exports REW, repères de la charge, identification des huit composants
+  (même écart que dans l'énoncé MATLAB ; Levenberg-Marquardt, et un simplexe réglé
+  comme `fminsearch`), validation évents bouchés et $f_b$ par les trois fréquences,
+  passe-bas (catalogue, balayage E12, réseau de correction), passe-haut et raccord.
+  Sorties : une fiche de tous les nombres, un JSON, quatre figures.
+- `analyse/fabriquer_courbes.py` : quatre courbes publiques, reproductibles à
+  l'octet (modèle du 03/12 évents ouverts et bouchés ; un bloc médiums inventé ;
+  le même circuit avec une bobine à pertes).
+- `analyse/repetition/` : la répétition de bout en bout sur ces courbes.
+- `matlab/LISEZMOI.md` § 6 à 9 : énoncés (b) le passe-bas et (c) le raccord, avec
+  valeurs de contrôle ; la variante « bobine à pertes » ; le jour de la mesure.
+- `analyse/tests/test_controle.py` : 27 tests (214 au total, tous au vert).
+
+**Ce que les essais ont établi** (sur modèle, sans mesure) :
+
+- Le contrôle retrouve les valeurs cachées de l'essai à l'aveugle à mieux que 1 %,
+  par les deux moteurs (le test décode la réponse scellée à l'exécution, sans
+  l'afficher) ; le simplexe converge en moins de 1 600 évaluations.
+- Les nombres de la présentation du 03/12, dont les scripts avaient été perdus avec
+  leur conteneur, sont **recalculés à l'identique** par un script réécrit de zéro
+  (catalogue 4,34 dB, +10,1 dB, 3,16 Ω, 66 % ; 351 couples admissibles ; piège
+  0,64 dB, 26 % ; etc.). Deux étaient grossiers : le facteur de qualité du pic haut
+  lu à la main vaut 9,0 et non 8,76 (largeur 70,9 – 103,7 Hz), et $f_b$ par les
+  trois fréquences tombe à +0,4 % et non +0,7 %. Les valeurs normalisées du piège
+  ne changent pas (5,6 Ω, 8,2 mH, 390 µF).
+- **Défaut du critère à niveau libre** : voir `DECISIONS-PHASE-0.md`, note du 16/12
+  sous D5. Définition provisoire adoptée dans les énoncés ; à trancher par Thomas.
+- **Bobine à pertes** : avec un exposant de 0,70, le circuit à huit composants
+  converge sans message sur des valeurs fausses (11 % d'écart moyen, résidus en
+  vague, $R_{es}$ à 57 Ω pour 100) ; la bande réduite à 10 – 300 Hz ne suffit pas ;
+  l'exposant libre rétablit les huit valeurs à 2 % près, par le simplexe aussi
+  (environ 1 450 évaluations).
+- **Trois fréquences** : la formule soustrait deux grands nombres voisins ; elle
+  multiplie par $(f_H/f_b)^2 \approx 6$ l'erreur de position du pic haut. Sous 1 %
+  de bruit, +2 % sur $f_b$ pour l'essai à l'aveugle ; l'ajustement, lui, donne
+  $f_b$ à mieux que 0,2 %.
+- Sur les courbes fabriquées, changer les valeurs du passe-bas gagne peu (écart à
+  la cible 4,9 → 3,9 dB), le piège beaucoup (1,0 dB) au prix du rendement (26 %) ;
+  la voie médium, sans correction, garde une bosse de +6 dB.
+
+**Non fait, à dessein** : les scripts MATLAB, les démonstrations, les cotes du
+caisson, le texte du MCOT — c'est le travail de Thomas (charte IA du SCEI). Le
+résultat du contrôle sur les courbes de l'essai à l'aveugle n'est pas versionné : il
+révélerait les valeurs cachées.
+
 ## 09/12/2026 — plan de l'étude, MATLAB, essai à l'aveugle
 
 - **Deux décisions de Thomas, la seconde amendant la première.** Vers 15 h 17 (UTC) :

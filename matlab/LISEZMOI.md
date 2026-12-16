@@ -2,9 +2,21 @@
 
 > **Qui a fait quoi.** Les scripts MATLAB de ce dossier sont **écrits par Thomas**
 > (MATLAB R2025, licence du lycée) : décision du 09/12/2026, MATLAB est son seul
-> outil de calcul. **Ce fichier-ci et les deux courbes de `essai-aveugle/` sont
-> produits par Claude** : c'est un énoncé et un jeu d'essai, pas un programme.
-> Claude relit et contrôle ensuite (charte IA du SCEI : Thomas tente d'abord).
+> outil de calcul. **Ce fichier-ci et les courbes de `essai-aveugle/` sont
+> produits par Claude** : ce sont des énoncés et un jeu d'essai, pas un programme.
+> Claude relit et contrôle ensuite (charte IA du SCEI : Thomas tente d'abord), avec
+> son propre calcul, fait par un autre chemin (`analyse/controle.py`, en Python).
+
+**Trois exercices, dans l'ordre, tous faisables avant la première mesure** — le
+jour où les courbes de l'enceinte existent, il ne reste qu'à changer les noms de
+fichiers (§ 9) :
+
+| | Quoi | Où |
+|---|---|---|
+| (a) | retrouver les huit composants d'un circuit caché | § 1 à 5 |
+| (b) | le passe-bas sur cette charge : catalogue, valeurs normalisées, réseau de correction | § 6 |
+| (c) | le raccord : passe-haut sur une courbe de bloc médiums, croisement, somme | § 7 |
+| en plus | ce qui arrivera sans doute sur la vraie courbe : la bobine à pertes | § 8 |
 
 ## 1. L'essai à l'aveugle du 09/12/2026
 
@@ -19,6 +31,8 @@ ajouté un bruit de mesure réaliste (1 % sur le module, 0,5° sur la phase). Th
 | `essai-aveugle/z-events-ouverts.txt` | la courbe à ajuster |
 | `essai-aveugle/z-events-bouches.txt` | **validation seulement** (étape 10) : elle ne sert pas à l'ajustement |
 | `essai-aveugle/reponse-scellee.txt` | les valeurs cachées, voilées en base64, avec leur empreinte SHA-256 ; à n'ouvrir qu'après |
+| `essai-aveugle/z-bloc-mediums.txt` | pour l'exercice (c) : un bloc médiums **inventé** (rien de caché, § 7) |
+| `essai-aveugle/z-events-ouverts-bobine-a-pertes.txt` | pour le § 8 : le circuit du § 4, avec une bobine à pertes |
 
 **Format des deux courbes.** Les lignes qui commencent par `*` sont des
 commentaires ; viennent ensuite trois colonnes séparées par un espace, avec un
@@ -114,3 +128,160 @@ retrouvées à mieux que 1 % en 1 000 à 1 300 évaluations, et de même sur 100
 tirages de bruit. La courbe « évents bouchés » est prédite à 1,2 % près en moyenne,
 c'est-à-dire au niveau du bruit. **MATLAB lui-même n'a pas été essayé** : c'est le
 rôle de l'essai.
+
+## 6. Exercice (b) : le passe-bas sur cette charge
+
+**But.** Voir ce que devient un filtre calculé pour 8 Ω quand on le branche sur la
+charge de l'exercice (a), puis chercher mieux : d'abord en changeant ses valeurs,
+ensuite en corrigeant la charge. Le filtre : une bobine $L$ en série (elle a une
+résistance $r$), puis un condensateur $C$ en parallèle sur le haut-parleur. Partout
+ici $r = 1{,}5\ \Omega$ (valeur provisoire, décision D6).
+
+1. **Écrire la fonction du filtre** : elle reçoit $L$, $C$, $r$, les fréquences et
+   l'impédance $Z$ de la charge **point par point** ; elle rend $H$ = tension aux
+   bornes du haut-parleur / tension de l'amplificateur, et $Z_{in}$, l'impédance que
+   voit l'amplificateur. C'est un diviseur de tension : **à démontrer sur papier**
+   (c'est une des démonstrations de ta liste).
+2. **La contrôler** avec le tableau ci-dessous, avant d'aller plus loin.
+3. **Le filtre de catalogue** (18 mH, 150 µF) sur la courbe `z-events-ouverts.txt`,
+   prise telle quelle (aucun circuit n'est nécessaire ici : $Z$ est la colonne du
+   fichier). Tracer $20\log_{10}|H|$ et $|Z_{in}|$ ; relever le maximum de la
+   réponse et sa fréquence, le minimum de $|Z_{in}|$ et sa fréquence. L'amplificateur
+   demande au moins 4 Ω.
+4. **Chiffrer l'écart à la cible.** La cible est le passe-bas de Butterworth d'ordre
+   2 à 100 Hz, $1/\big(1 + \sqrt2\,jx - x^2\big)$ avec $x = f/100$, abaissé de la
+   perte en continu $R_e/(R_e + r)$ que la résistance de la bobine impose quels que
+   soient $L$ et $C$. L'écart : la moyenne quadratique, sur les points de 40 à
+   250 Hz, de la différence en dB entre la réponse et cette cible. (Définition
+   **provisoire** : elle se gèle avec la décision D5, et c'est toi qui la gèles.)
+5. **Balayer les valeurs normalisées** : $L$ parmi les 24 valeurs E12 de 1 à 82 mH,
+   $C$ parmi les 24 de 10 à 820 µF, soit 576 couples. Garder ceux qui laissent
+   $|Z_{in}| \ge 4\ \Omega$ à toute fréquence ; parmi eux, le plus petit écart.
+6. **Corriger la charge au lieu du filtre**, avec **tes** huit composants de
+   l'exercice (a) : un réseau en parallèle du haut-parleur qui rend l'ensemble
+   égal à $R_e$. Il vient de la condition $Z_a Z_b = R_e^2$ (**à démontrer**).
+   - Le réseau **exact** : sept pièces, le « dual » du circuit entier. Le calculer et
+     vérifier que le haut-parleur en parallèle avec lui vaut $R_e$ à toute fréquence.
+     Regarder les valeurs : sont-elles achetables ?
+   - Le **piège unique** : un R-L-C série qui n'aplanit que le pic haut, celui du
+     raccord, en assimilant ce pic à un R-L-C parallèle (hauteur, fréquence, largeur).
+     Arrondir ses trois valeurs à la série E12.
+   - Le passe-bas de Butterworth calculé pour $R_e$ (et non pour 8 Ω), arrondi en
+     E12, sur la charge corrigée par le piège : écart, maximum, $|Z_{in}|$ minimale.
+7. **Le prix de la correction** : la part de la puissance fournie par l'amplificateur
+   qui arrive au haut-parleur, sommée sur 40 à 250 Hz (le reste chauffe la bobine et
+   la résistance du piège).
+
+**Valeurs de contrôle** (pas celles de l'exercice). Filtre 18 mH, 1,5 Ω, 150 µF :
+
+| Charge | 50 Hz | 100 Hz | 200 Hz | $\lvert Z_{in}\rvert$ à 100 Hz |
+|---|---|---|---|---|
+| 8 Ω résistifs | −1,62 dB, −40,2° | −3,86 dB, −85,5° | −12,82 dB, −134,7° | 9,96 Ω |
+| circuit du § 4 | −3,08 dB, −23,4° | +3,68 dB, −134,3° | −15,24 dB, −134,4° | 4,88 Ω |
+
+Sur le circuit du § 4, aux 320 fréquences des fichiers (48 points par octave) :
+
+| | Écart à la cible | Maximum de la réponse | $\lvert Z_{in}\rvert$ minimale | Part reçue par le haut-parleur |
+|---|---|---|---|---|
+| catalogue, sur 8 Ω | 0,68 dB | −1,5 dB | 8,98 Ω | 79 % |
+| catalogue 18 mH / 150 µF | 4,90 dB | +10,1 dB vers 90 Hz | 3,16 Ω vers 91 Hz | 66 % |
+| meilleur couple E12 (351 admissibles sur 576) : 27 mH / 10 µF | 3,89 dB | +5,1 dB | 8,01 Ω | 83 % |
+| 12 mH / 220 µF, sans correction | 5,45 dB | +9,6 dB | 2,31 Ω | 53 % |
+| 12 mH / 220 µF, avec le piège 5,6 Ω / 8,2 mH / 390 µF | 0,99 dB | +0,5 dB | 4,88 Ω | 26 % |
+
+Réseau exact du circuit du § 4 : $R_e$ = 5,4 Ω en série avec [ 65,2 µF en parallèle
+de ( 0,29 Ω + 2 236 µF + 7,09 mH + ( 42,9 Ω // 744 µF // 27,7 mH ) ) ]. Piège avant
+arrondi : pic haut à 85,9 Hz et 63,8 Ω, d'où 5,9 Ω, 8,35 mH, 411 µF. Butterworth
+pour 5,4 Ω : 12,15 mH et 208 µF.
+
+**À envoyer à Claude**, pour la courbe de l'essai : le maximum de la réponse du
+filtre de catalogue et sa fréquence, $|Z_{in}|$ minimale, l'écart ; le couple E12
+retenu et son écart ; les trois valeurs du piège, et l'écart obtenu avec lui ; les
+deux figures de l'étape 3.
+
+## 7. Exercice (c) : le raccord
+
+**But.** Traiter la voie médium par la même méthode, puis regarder les deux voies
+ensemble. `essai-aveugle/z-bloc-mediums.txt` est la courbe d'un bloc médiums
+**inventé** (deux médiums en série, deux pavillons en parallèle derrière leurs
+condensateurs) : elle n'a rien à voir avec ton enceinte, et rien n'y est caché. On
+ne l'ajuste pas : le filtre se calcule directement sur ses points.
+
+1. **Écrire la fonction du passe-haut** : un condensateur $C$ en série, puis une
+   bobine $L$ (résistance $r$) en parallèle sur la charge. Même démarche qu'au § 6.
+   La contrôler : sur 8 Ω résistifs, avec 150 µF, 18 mH et 1,5 Ω, on doit trouver
+   −12,81 dB et +125,0° à 50 Hz ; −3,23 dB et +86,9° à 100 Hz ; −0,20 dB et +41,5° à
+   200 Hz.
+2. **Le passe-haut de catalogue** (150 µF, 18 mH) sur la courbe du bloc médiums :
+   maximum de la réponse, $|Z_{in}|$ minimale, écart à la cible (ici le passe-haut
+   de Butterworth, $-x^2/\big(1 + \sqrt2\,jx - x^2\big)$, sans perte : un
+   condensateur en série ne coûte aucun niveau en haut de bande).
+3. **Le croisement.** $f_c$ est la fréquence, entre 40 et 250 Hz, où les deux voies
+   ont le même module (décision D1). La chercher pour les deux filtres de catalogue,
+   chacun sur sa courbe.
+4. **La somme.** Tracer les deux voies et leur somme, **médium inversé** (décision
+   D2 : $H_{grave} - H_{médium}$), puis sans l'inversion : on doit voir un creux
+   profond à la place d'une bosse. Expliquer pourquoi (déphasage entre les voies).
+5. **Chercher mieux** : le meilleur couple E12 pour le passe-haut (même balayage
+   qu'au § 6), puis le raccord obtenu avec la voie grave corrigée par le piège.
+
+**Valeurs de contrôle** : les deux filtres de catalogue sur 8 Ω résistifs, avec
+$r = 1{,}5\ \Omega$, se croisent à 96,4 Hz ; chaque voie y est à −3,6 dB ; la somme
+avec inversion y vaut +2,4 dB ; sans inversion elle plonge de plus de 20 dB.
+
+Ces sommes portent sur les **tensions aux bornes** des haut-parleurs : elles
+supposent les deux voies de même sensibilité et ne disent rien du rayonnement. À
+dire tel quel à l'oral.
+
+**À envoyer à Claude** : le maximum, $|Z_{in}|$ minimale et l'écart du passe-haut
+de catalogue ; $f_c$ et la valeur de la somme à $f_c$ pour les filtres de
+catalogue ; le couple E12 retenu ; la figure de l'étape 4.
+
+## 8. Ce qui arrivera sans doute sur la vraie courbe : la bobine à pertes
+
+Le circuit à huit composants prend la bobine pour une inductance pure. Celle d'un
+vrai haut-parleur ne l'est pas : des courants de Foucault circulent dans les pièces
+polaires, et son impédance monte moins vite que la fréquence, avec une phase
+inférieure à 90° (Vanderkooy 1989, Leach 2002 : `REFERENCE-TECHNIQUE.md` § 01.12). Le
+signe, sur la courbe mesurée : des **résidus qui ont une forme**, surtout en haut
+de bande — et alors les six composants mécaniques sont faux eux aussi, sans aucun
+message d'erreur.
+
+`essai-aveugle/z-events-ouverts-bobine-a-pertes.txt` permet de s'y préparer : c'est
+le circuit du § 4 (valeurs connues), avec une bobine à pertes.
+
+1. Passer ton script de l'exercice (a) dessus, sans rien changer. Attendu : un
+   écart relatif moyen d'environ **11 %**, des résidus en forme de vague, et des
+   composants très loin de ceux du § 4 ($R_{es}$ vers 57 Ω au lieu de 100).
+2. Remplacer l'impédance de la bobine, $2\pi j f L_e$, par
+   $2\pi f_0 L_e\,(jf/f_0)^n$ avec $f_0 = 1$ kHz, et ajouter $n$ aux inconnues
+   (départ : $n = 1$, qui redonne l'inductance pure). Attendu : $n \approx 0{,}70$,
+   un écart moyen revenu vers 1 %, des résidus sans forme, et les huit valeurs du
+   § 4 à 2 % près.
+3. Essayer aussi de restreindre l'ajustement à 10 – 300 Hz avec huit composants :
+   attendu, **cela ne suffit pas** (5 % d'écart, composants encore faux).
+
+Neuf nombres au lieu de huit, donc, si la vraie courbe le demande — et seulement si
+elle le demande : c'est la forme des résidus qui décide, pas une préférence.
+
+## 9. Le jour de la mesure
+
+1. **Exporter** de REW, en texte, les trois mesures (menu *File → Export* ; l'intitulé
+   exact est à relever ce jour-là) et les ranger **telles quelles**, sans les
+   retoucher, dans `analyse/mesures/rew/` :
+   `AAAA-MM-JJ_sub_events_ouverts.txt`, `AAAA-MM-JJ_sub_events_bouches.txt`,
+   `AAAA-MM-JJ_mediums_tel_que_cable.txt` (la date est celle de la manipulation).
+2. **Ouvrir un des fichiers** et vérifier ce que le § 1 suppose : lignes d'en-tête
+   en `*`, trois colonnes, séparateur, signe décimal, module en ohms (et non un
+   niveau en dB), phase en degrés. Adapter la lecture si besoin.
+3. **Toi** : changer les noms de fichiers dans tes scripts (a), (b), (c) ; les
+   lancer ; regarder d'abord les résidus (§ 8).
+4. **Claude** : `python analyse/controle.py --ouverts … --bouches … --mediums …
+   --sortie analyse/controles/AAAA-MM-JJ`, qui écrit une fiche de tous les nombres
+   et quatre figures. Un exemple, sur des courbes fabriquées, est dans
+   `analyse/repetition/fiche-resultats.md`.
+5. **Comparer** tes nombres et ceux de la fiche. Un désaccord de plus de 1 à 2 % se
+   cherche avant d'écrire quoi que ce soit.
+6. **Reporter** : le rapport max/min de $|Z|$ dans la problématique, $f_b$ et sa
+   comparaison à ta prédiction signée, la bosse du filtre de catalogue (la porte du
+   projet : plus de 5 dB ?), puis `ETAT.md` et `JOURNAL.md`.

@@ -171,13 +171,23 @@ Détail des phases, portes de validation, critères et calendrier :
   ajustement → optimisation → figures), ses garde-fous et sa commande gelée.
   **Depuis le 09/12/2026 ce n'est plus l'outil du TIPE** (Thomas calcule sur MATLAB) :
   elle sert à Claude pour contrôler.
+- **analyse/controle.py** (16/12/2026) — **le contrôle de Claude pour le plan du
+  09/12**, en un seul script : trois exports REW en entrée (caisson évents ouverts,
+  évents bouchés, bloc médiums), en sortie une fiche de tous les nombres
+  (identification des huit composants, validation, passe-bas, réseau de correction,
+  raccord), un JSON et quatre figures. `analyse/fabriquer_courbes.py` produit les
+  courbes publiques ; `analyse/repetition/` est la répétition de bout en bout sur
+  ces courbes (**aucune mesure**). Les sorties obtenues sur les deux courbes de
+  l'essai à l'aveugle **ne se versionnent pas** : elles révèlent les valeurs cachées.
 - **matlab/** — le calcul du TIPE **sur MATLAB, écrit par Thomas** (décision du
   09/12/2026). `LISEZMOI.md` (rédigé par Claude) : le circuit à huit composants, les
   dix étapes du script d'identification, des valeurs de contrôle, et l'**essai à
   l'aveugle** — deux courbes fabriquées par Claude (`essai-aveugle/`, évents ouverts
   et bouchés) dont les valeurs sont scellées dans `reponse-scellee.txt` (base64 +
   SHA-256). **Ne pas décoder ni citer ces valeurs avant que Thomas ait annoncé les
-  siennes.**
+  siennes.** Depuis le 16/12/2026 : les énoncés (b) le passe-bas sur la charge et
+  (c) le raccord (§ 6 et 7, avec une courbe de bloc médiums inventée), la variante
+  « bobine à pertes » (§ 8) et la marche à suivre du jour de la mesure (§ 9).
 - **protocole/PROTOCOLE-EXPERIENCES.html** — le **livret de manipulations** (23
   manips, groupes A étalonnage, B impédances, C banc électrique, D acoustique et
   énergie ; 28 schémas de câblage ; page de sécurité à signer ; fiche de séance).

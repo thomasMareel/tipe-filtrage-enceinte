@@ -12,6 +12,27 @@
 > cités à l'oral, les figures, les netlists LTspice et un journal daté portant les
 > versions, les graines et les empreintes SHA-256 des fichiers d'entrée.
 
+> ### Depuis le 09/12/2026 : ce dossier n'est plus l'outil du TIPE
+>
+> Le calcul du TIPE se fait sur **MATLAB**, par des scripts que Thomas écrit dans
+> `matlab/` (décision D12). Ce dossier reste le moyen de **contrôle de Claude**, qui
+> n'a pas MATLAB. Pour le plan du 09/12 (le caisson en détail, le raccord en
+> conclusion), tout tient en un script, écrit le 16/12/2026 :
+>
+> ```
+> python analyse/controle.py --ouverts F1 --bouches F2 --mediums F3 --sortie DOSSIER
+> ```
+>
+> `F1`, `F2`, `F3` sont les exports texte de REW (caisson évents ouverts, évents
+> bouchés, bloc médiums tel qu'il est câblé). `DOSSIER` reçoit `fiche-resultats.md`
+> (tous les nombres, dans l'ordre de l'exposé), `resultats.json` et quatre figures.
+> `python analyse/fabriquer_courbes.py` refabrique les courbes publiques d'essai ;
+> `repetition/` contient la répétition de bout en bout sur ces courbes — **aucune
+> mesure**. Les sorties obtenues sur les courbes de l'essai à l'aveugle
+> (`matlab/essai-aveugle/z-events-*.txt`) ne se versionnent pas : elles révèlent les
+> valeurs cachées. Le reste de ce fichier décrit la chaîne d'avant le 09/12
+> (`tout_refaire.py`), qui n'est plus tenue à jour.
+
 > ### ⚠ Statut des données au 2026-09-16
 >
 > **Aucune mesure de l'enceinte n'existe.** La chaîne tourne aujourd'hui sur
