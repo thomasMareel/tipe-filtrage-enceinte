@@ -461,7 +461,8 @@ def _forme(dB, dB_cible, m, niveau='cible'):
     """Ecart quadratique moyen (dB) entre une reponse et sa cible sur le masque m.
 
     niveau='cible' : la cible porte son niveau, rien n'est retire (definition
-                     PROVISOIRE du 16/12/2026 -- la decision D5 n'est pas gelee) ;
+                     proposee le 16/12/2026, RETENUE par Thomas le 19/12/2026 :
+                     decision D5, terme par voie -- DECISIONS-PHASE-0.md) ;
     niveau='libre' : la moyenne de l'ecart est retiree (on ne juge que la forme).
                      C'etait la definition de la presentation du 03/12/2026 ; elle
                      est MAL POSEE pour un passe-haut : elle couronne 1 mH / 10 uF,
@@ -991,7 +992,8 @@ def fiche(R, titre='Fiche de résultats'):
     L.append('')
     L.append('*Écart à la cible* : écart quadratique moyen, sur 40 – 250 Hz, entre la réponse '
              'et la cible de Butterworth abaissée de la perte en continu dans la bobine '
-             '(ici %s dB). Définition **provisoire** : la décision D5 n\'est pas gelée.'
+             '(ici %s dB). Définition du terme par voie de la décision D5 '
+             '(`DECISIONS-PHASE-0.md`).'
              % fr(pb['catalogue_sur_la_courbe']['perte_en_continu_dB'], 1))
 
     # --- 5. correction

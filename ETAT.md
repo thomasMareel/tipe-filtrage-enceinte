@@ -1,7 +1,7 @@
 # ÉTAT DU PROJET — où on en est, ce qui vient
 
 > **Source unique** pour l'état, le calendrier et les prochaines actions. Mis à jour
-> à chaque session (dernière mise à jour : **16 décembre 2026** ; audit complet puis
+> à chaque session (dernière mise à jour : **19 décembre 2026** ; audit complet puis
 > étude d'amélioration le 2, présentation de la version recentrée le 3 ; le 9 :
 > exposé centré sur le caisson, sujet inchangé, MATLAB comme outil de calcul). Les autres documents y renvoient ; ce qui a été *fait* se
 > consigne dans `JOURNAL.md`. Rapport d'audit : `audit/AUDIT-2026-12-02.md` ; étude :
@@ -57,7 +57,7 @@ Elles valent quel que soit le périmètre retenu ensuite : tout scénario commen
 par mesurer Z(f). Détail des gestes : `fiches/etape-1-mesurer-z.pdf`, puis le
 livret (groupes A et B).
 
-**Tout de suite (prévu avant le 6 décembre ; aucune nouvelle de ces quatre points au 16)**
+**Tout de suite (prévu avant le 6 décembre ; aucune nouvelle de ces quatre points au 19)**
 
 1. **Passer la commande de l'étape 1** — liste de la fiche (page 1), qui reprend
    `PARCOURS.md` 1-B4. Vérifier d'abord chez toi : **un multimètre à toi** et un
@@ -101,7 +101,8 @@ livret (groupes A et B).
   15 novembre pour le carnet de bord (item 4) ; les signatures du registre.
 - **REW** : l'installer, y déclarer la carte son, lire la fiche de l'étape 1.
 
-**Avant les vacances (18 décembre)**
+**Avant les vacances (18 décembre)** — *date passée ; aucune nouvelle au 19/12 : ce
+qui n'a pas été fait glisse à la rentrée du 4 janvier.*
 
 5. Inventaire du matériel du lycée et **essai d'export de l'oscilloscope**
    (`PARCOURS.md` 1-B1, 1-B2).
@@ -155,7 +156,8 @@ bobines faites ; **14 mars**, trois filtres mesurés.
    industrielles) est recommandé — tous les examinateurs de PT le couvrent, et son
    libellé cite « électroacoustique » et « filtres » (étude, annexe A.3).
 4. **Signer les décisions déjà prises** dans `DECISIONS-PHASE-0.md` (D2, option E
-   de D5, D6, D9) — aucune ne l'est — ou les amender après l'étude.
+   et terme par voie de D5, D6, D9, D11, D12) — aucune ne l'est — ou les amender
+   après l'étude.
 5. **Le niveau fort** : la borne de ≈ 41 V eff tirée de D6 dépasse le plafond de
    20 V eff du livret et la tenue de condensateurs de 250 V ; et dès 9 V le champ
    proche atteint ≈ 125 dB (calcul du livret, sensibilité supposée), au-dessus du
@@ -167,18 +169,20 @@ bobines faites ; **14 mars**, trois filtres mesurés.
    **construit et mesuré** — une bobine et un condensateur de plus. Dans les deux
    cas, le dire tel quel à l'oral.
 7. **Comment on chiffre « tenir la cible »** (ouvert le 16/12 ; c'est le terme par
-   voie de D5). La présentation du 03/12 jugeait la forme de la réponse en laissant
-   son niveau libre : essayé sur un passe-haut, ce critère couronne un filtre
-   absurde (1 mH / 10 µF, 10 dB sous la cible partout). Les énoncés MATLAB utilisent
-   donc, **à titre provisoire**, l'écart à une cible qui porte son niveau
-   (Butterworth, abaissé pour le passe-bas de la perte dans la résistance de la
-   bobine). Autres possibilités : garder le niveau libre et écarter les filtres
-   qui perdent plus de 3 dB ; ne juger que la somme des deux voies (mais un fil à la
-   place du passe-bas la satisfait). À geler **avant** la première courbe mesurée.
+   voie de D5) — **tranché par toi le 19/12/2026, avant toute mesure** : l'écart à
+   une cible qui porte son niveau (Butterworth d'ordre 2 à 100 Hz, abaissé pour le
+   passe-bas de la perte dans la résistance de la bobine ; moyenne quadratique des
+   écarts en dB de 40 à 250 Hz, sans retirer leur moyenne). C'est la définition des
+   énoncés MATLAB ; elle avait été proposée par Claude le 16/12. Écartées : le niveau
+   libre de la présentation du 03/12 (sur un passe-haut il couronne 1 mH / 10 µF,
+   10 dB sous la cible partout) et le jugement sur la seule somme (un fil à la place
+   du passe-bas la satisfait). **Reste à toi** : ta signature et ton motif dans le
+   registre (D5), et un détail à écrire avant la première courbe — où on lit $R_e$
+   sur la mesure ($R_e$ identifié, ou minimum de $|Z|$).
 
 ## 5. État des décisions (résumé — `DECISIONS-PHASE-0.md` fait foi)
 
-| | État au 09/12/2026 |
+| | État au 19/12/2026 |
 |---|---|
 | D11 plan de l'étude | sujet : **le raccord** ; exposé : **le caisson** ; voie médium en conclusion — Thomas, 09/12, non signé |
 | D12 outil de calcul | **MATLAB seul** (R2025), scripts écrits par Thomas — 09/12, non signé |
@@ -186,7 +190,7 @@ bobines faites ; **14 mars**, trois filtres mesurés.
 | D2 cible de sommation | **Butterworth 2**, médium inversé — tranchée le 15/11, non signée |
 | D3 niveaux d'écoute | ouverte |
 | D4 critères | ouverte (les n° 6 et 8 sont à reprendre) |
-| D5 fonction de coût | ouverte, sauf **option E : un canal d'ampli par filtre** (15/11, non signée) |
+| D5 fonction de coût | ouverte, sauf **option E : un canal d'ampli par filtre** (15/11, non signée) et le **terme par voie : écart à une cible qui porte son niveau** (19/12, non signé) |
 | D6 selfs | **provisoire** : 1,5 Ω, 3 A/mm², deux selfs à prise ; prix sans devis |
 | D7 gabarit 4/3 | appliqué, non signé |
 | D8 type de caisse | répondue : bass-reflex, deux évents |
@@ -222,8 +226,9 @@ présente la chaîne Python `analyse/` comme l'outil du projet (`FEUILLE-DE-ROUT
 `PARCOURS.md`, `REFERENCE-TECHNIQUE.md`, `NOTES-TIPE.md`, `MCOT.md`, les maquettes)
 est à relire dans ce sens, et rien de cela n'est réécrit. `presentation-proposition.html`
 ne contient ni l'identification du circuit équivalent ni le plan « caisson en
-détail, raccord en conclusion » ; ses écarts de forme sont calculés à niveau libre
-(voir § 4, point 7).
+détail, raccord en conclusion » ; ses écarts de forme sont calculés à niveau libre,
+définition écartée le 19/12 (voir § 4, point 7) : ses nombres d'écart sont à
+recalculer quand elle sera reprise.
 
 **Constaté le 16/12/2026, sur courbes fabriquées.** Le circuit à huit composants
 suppose une bobine idéale. Avec une bobine à pertes — le cas d'un vrai

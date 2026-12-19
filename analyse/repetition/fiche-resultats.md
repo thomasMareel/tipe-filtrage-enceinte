@@ -73,7 +73,7 @@ Les mêmes sous l'autre forme : f_s = 40,01 Hz, Q_ms = 6,14, Q_es = 0,33, Q_ts =
 
 Balayage des 576 couples E12 : 351 laissent au moins 4 Ω à l'amplificateur, dont 17 à moins de 0,3 dB du meilleur. Le même balayage fait sur le circuit ajusté désigne 27,0 mH / 10 µF.
 
-*Écart à la cible* : écart quadratique moyen, sur 40 – 250 Hz, entre la réponse et la cible de Butterworth abaissée de la perte en continu dans la bobine (ici −2,1 dB). Définition **provisoire** : la décision D5 n'est pas gelée.
+*Écart à la cible* : écart quadratique moyen, sur 40 – 250 Hz, entre la réponse et la cible de Butterworth abaissée de la perte en continu dans la bobine (ici −2,1 dB). Définition du terme par voie de la décision D5 (`DECISIONS-PHASE-0.md`).
 
 ## 5. Corriger la charge : réseau tiré des composants
 

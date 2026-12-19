@@ -68,7 +68,7 @@ même l'intérêt du format, à condition d'écrire pourquoi dans le champ `moti
 | D2 | Cible de sommation (Butterworth 2 / LR2) | **La fonction de coût entière**, le câblage, les valeurs de composants | 1ᵉʳ achat de composants du filtre, et MCOT | **TRANCHÉE le 15/11/2026 (Thomas) : Butterworth 2**, voie médium inversée ; le report du 13/09/2026 est levé ; motif : près de moitié moins de cuivre, budget cohérent pour comparer actif (ALI) et passifs — signature `[[à signer]]` |
 | D3 | Les deux niveaux d'écoute | Le critère « robustesse », la tenue en tension, la sécurité | Phase 4 | `[[ouvert]]` |
 | D4 | Les 8 critères de comparaison | Toute la conclusion du TIPE | 1ʳᵉ mesure comparative | `[[ouvert]]` |
-| D5 | Bande et pondérations de la fonction de coût | Le design optimisé lui-même | Phase 3 | `[[ouvert]]`, sauf l'**option E** (montage de la contrainte $\min\lvert Z_{in}\rvert \ge 4\ \Omega$) : **voie par voie**, un canal du E-800 par filtre — Thomas, 15/11/2026 |
+| D5 | Bande et pondérations de la fonction de coût | Le design optimisé lui-même | Phase 3 | `[[ouvert]]`, sauf l'**option E** (montage de la contrainte $\min\lvert Z_{in}\rvert \ge 4\ \Omega$) : **voie par voie**, un canal du E-800 par filtre — Thomas, 15/11/2026 ; et le **terme par voie** : écart à une cible de Butterworth qui porte son niveau, 40 – 250 Hz — Thomas, 19/12/2026, non signé |
 | D6 | $r_{max}$ de la self | Le budget cuivre, les pertes, le critère « robustesse » | Achats phase 4 | **Provisoire, 15/11/2026 (Thomas)** : $r_{max} = 1{,}5\ \Omega$, $J_{max} = 3$ A/mm², **2 selfs à prise intermédiaire** ; $J_{max}$ s'applique au niveau fort de D3, borné à ≈ 211 W permanents par canal ; à confirmer au devis de fil |
 | D7 | Gabarit 4/3 des figures et des slides | Toutes les figures des phases 2 à 4 | 1ʳᵉ figure | **Recommandation appliquée** de fait (decks et figures en 1024 × 768 depuis la refonte v2 ; le 4/3 est imposé par le SCEI) — **gel non signé** `[[à signer]]` ; `criteres_geles.json` ne porte pas encore D7 |
 | D8 | Type de caisse du sub (**constat**) | Le modèle à ajuster en phase 2, la sécurité au niveau fort, la sommation acoustique | Phase 1 | **RÉPONDUE le 16/09/2026 — bass-reflex, deux évents** |
@@ -513,7 +513,40 @@ l'objet du TIPE.
 > située 10 dB sous la cible (test `analyse/tests/test_controle.py`, classe
 > `TestCritere`). Juger la seule somme des deux voies est mal posé aussi : un fil à
 > la place du passe-bas la satisfait. **À trancher par Thomas** (`ETAT.md` § 4,
-> point 7), avant la première courbe mesurée.
+> point 7), avant la première courbe mesurée. — **Tranché le 19/12/2026 : voir
+> la décision ci-dessous.**
+
+> **DÉCISION (terme par voie) : l'écart à une cible qui porte son niveau** — date :
+> `19/12/2026` — décidée par : Thomas (« On garde ta définition provisoire pour le
+> critère ») — signé : `[[à signer]]` — motif : `[[à écrire par Thomas]]`
+>
+> **Avant toute mesure** : aucune courbe de l'enceinte n'existe à cette date. La
+> définition a été **proposée par Claude** le 16/12/2026 ; Thomas la retient.
+>
+> **Ce qui est retenu, mot pour mot** (c'est ce que font les énoncés
+> `matlab/LISEZMOI.md` § 6 et 7) :
+>
+> - **bande** : 40 – 250 Hz, sur les points de la courbe mesurée (pas de
+>   rééchantillonnage) ;
+> - **cible** : Butterworth d'ordre 2 à 100 Hz (D2). Pour le **passe-bas**,
+>   $1/(1 + \sqrt2\,jx - x^2)$ avec $x = f/100$, **abaissé de la perte en continu**
+>   $R_e/(R_e + r)$ ; pour le **passe-haut**, $-x^2/(1 + \sqrt2\,jx - x^2)$, **sans
+>   perte** (un condensateur en série ne dissipe rien en continu) ;
+> - **écart** : moyenne quadratique, sur ces points, de la différence en dB entre
+>   le module de la réponse et celui de la cible. La moyenne de l'écart **n'est pas
+>   retirée** ; ni plancher, ni pondération.
+>
+> **Ce que la décision ne tranche pas** : les cinq pondérations et les autres termes
+> de la fonction ci-dessous (l'écart de la **somme** des deux voies, calculé dans les
+> énoncés à niveau global libre, n'est pas couvert) ; la valeur de $r$ (1,5 Ω,
+> provisoire, D6) ; la façon de lire $R_e$ sur la courbe mesurée — $R_e$ identifié,
+> ou minimum de $|Z|$. Sur la courbe fabriquée les deux coïncident (0,001 dB sur la
+> cible) ; sur une vraie courbe, un minimum de $|Z|$ supérieur à $R_e$ de 0,2 à
+> 0,4 Ω déplacerait la cible de 0,07 à 0,13 dB (calcul pour $R_e = 5{,}4\ \Omega$) :
+> c'est peu, mais à écrire avant la première courbe.
+>
+> **Non reporté** dans `analyse/criteres_geles.json` : ce fichier décrit l'ancienne
+> fonction à cinq termes de la chaîne Python, et la décision n'est pas signée.
 
 ### Énoncé
 

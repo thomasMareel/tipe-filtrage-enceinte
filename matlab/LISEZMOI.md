@@ -153,7 +153,8 @@ ici $r = 1{,}5\ \Omega$ (valeur provisoire, décision D6).
    perte en continu $R_e/(R_e + r)$ que la résistance de la bobine impose quels que
    soient $L$ et $C$. L'écart : la moyenne quadratique, sur les points de 40 à
    250 Hz, de la différence en dB entre la réponse et cette cible. (Définition
-   **provisoire** : elle se gèle avec la décision D5, et c'est toi qui la gèles.)
+   **que tu as retenue le 19/12/2026**, avant toute mesure — décision D5, terme par
+   voie ; il reste à la signer dans `DECISIONS-PHASE-0.md`.)
 5. **Balayer les valeurs normalisées** : $L$ parmi les 24 valeurs E12 de 1 à 82 mH,
    $C$ parmi les 24 de 10 à 820 µF, soit 576 couples. Garder ceux qui laissent
    $|Z_{in}| \ge 4\ \Omega$ à toute fréquence ; parmi eux, le plus petit écart.

@@ -13,6 +13,27 @@
 >
 > Journal de la v1 (mai – juin 2026) : `archive-v1/CLAUDE.md`.
 
+## 19/12/2026 — le critère « tenir la cible » est tranché (D5, terme par voie)
+
+**Décision de Thomas**, 15 h 10 (UTC), avant toute mesure : on garde la définition
+que Claude avait proposée le 16/12 à titre provisoire. L'écart d'une voie à sa cible
+est la moyenne quadratique, de 40 à 250 Hz, de la différence en dB entre la réponse
+et la cible de Butterworth d'ordre 2 à 100 Hz — abaissée, pour le passe-bas, de la
+perte en continu $R_e/(R_e + r)$ ; la moyenne de l'écart n'est pas retirée.
+
+**Consigné** dans `DECISIONS-PHASE-0.md` (D5 : décision datée, « décidée par :
+Thomas », signature et motif laissés à Thomas), `ETAT.md` (§ 4 point 7, § 5),
+`matlab/LISEZMOI.md` (§ 6, étape 4), `analyse/controle.py` et la fiche de la
+répétition (le mot « provisoire » disparaît ; aucun nombre ne change : c'était déjà
+la définition calculée). **Non signé**, donc pas encore gelé au sens du registre.
+
+**Reste ouvert** : les autres termes de D5 (somme, pondérations) ; où on lit $R_e$
+sur la courbe mesurée. Les nombres d'écart de `presentation-proposition.html`
+(03/12) viennent de la définition écartée : à recalculer quand elle sera reprise.
+
+**Par ailleurs** : le lycée est fermé depuis ce jour ; aucune nouvelle de la
+commande de l'étape 1, du rendez-vous avec M. Chevalier ni de l'essai à l'aveugle.
+
 ## 16/12/2026 — avancer sans mesure : contrôle de Claude, énoncés (b) et (c), répétition
 
 **Demande de Thomas** : commencer dès maintenant ce qui ne demande aucune expérience,
